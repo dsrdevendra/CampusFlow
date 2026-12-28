@@ -771,7 +771,7 @@ hr{border:0}
 /* The one line the first-run window carries. With no heading above it, it is the
    first thing in the box and would otherwise run under the close button, which sits
    absolutely in that corner; the padding is the 34px button and its 14px margin. */
-.guide__line{color:#cfd3e2; font-size:14px; line-height:1.6; margin-bottom:4px;
+.guide__line{color:var(--text); font-size:16.5px; line-height:1.55; margin-bottom:4px;
   padding-right:48px}
 
 /* The instruction above the bar, where the bar itself is too narrow to hold it and the
