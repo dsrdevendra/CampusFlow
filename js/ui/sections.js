@@ -21,6 +21,26 @@ export function slotLabel(section) {
 }
 
 
+/* The singular of each kind, for a tab that has settled on one section ("Lecture L2")
+   and for the line that asks for the next one ("Now pick your practical"). */
+const KIND_ONE = { L: 'Lecture', T: 'Tutorial', P: 'Practical', Q: 'Q section', S: 'S section' };
+
+/** The section of this kind the student will actually be in: the one they picked, or
+ *  the only one on offer. Null while the choice is still open. Same rule the gate in
+ *  front of "Add More Courses" uses, so a tab ticked here is a course that gate lets
+ *  through. */
+function settledId(c, code, k) {
+  const picked = allowedFor(code, k);
+  if (picked.length) return picked[0];
+  const pool = sectionsOfKind(c, k);
+  return pool.length === 1 ? pool[0].id : null;
+}
+
+/** The next kind still waiting on a choice, so picking a lecture can carry the student
+ *  on to the practical instead of leaving them to notice the second tab. */
+const nextOpen = (c, code, from) =>
+  c.kinds.find(k => k !== from && !settledId(c, code, k)) ?? null;
+
 export function openSections(code, { onDone } = {}) {
   let current = code;
   let kind = null;
@@ -60,14 +80,24 @@ function body(code, kind, actions) {
 
   const sub = el('p', { class: 'sectsub' }, `${c.title} \u00b7 ${unitsLabel(c)}`);
 
-  const tabs = el('div', { class: 'kindtabs' }, [
-    ...c.kinds.map(k => el('button', {
-      class: 'kindtab' + (k === kind ? ' is-on' : ''), type: 'button',
-      onclick: () => actions.setKind(k)
-    }, KIND_NAME[k] ?? k)),
-    el('span', { class: 'kindhint' },
-      'Pick one. Pick none and the generator chooses the one that fits.')
-  ]);
+  /* The tab says how many sections it holds, and once one is settled it says which,
+     with a tick. Both halves answer the thing that was going wrong: a student picked a
+     lecture and left, never seeing that "Practicals" was a second tab with three more
+     choices behind it. A count makes the tab look like it holds something; a tick makes
+     the one still outstanding the only one without. */
+  const tabs = el('div', { class: 'kindtabs' },
+    c.kinds.map(k => {
+      const id = settledId(c, code, k);
+      const n = sectionsOfKind(c, k).length;
+      return el('button', {
+        class: 'kindtab' + (k === kind ? ' is-on' : '') + (id ? ' is-set' : ''),
+        type: 'button',
+        onclick: () => actions.setKind(k)
+      }, id
+        ? [el('span', { class: 'kindtab__tick', 'aria-hidden': 'true' }, '\u2713'),
+           `${KIND_ONE[k] ?? k} ${id}`]
+        : [`${KIND_NAME[k] ?? k} `, el('span', { class: 'kindtab__n' }, String(n))]);
+    }));
 
   const pool = kind ? sectionsOfKind(c, kind) : [];
   const picked = kind ? allowedFor(code, kind) : [];
@@ -80,8 +110,13 @@ function body(code, kind, actions) {
       onclick: () => {
         if (onlyOne) return;
         // One per kind: this section replaces the last pick, or clears it if it was already picked.
-        setAllowed(code, kind, picked.includes(s.id) ? [] : [s.id]);
-        actions.redraw();
+        const taking = !picked.includes(s.id);
+        setAllowed(code, kind, taking ? [s.id] : []);
+        /* Having just settled one kind, move to the one still open rather than sitting
+           on the answered tab. Only on taking a section -- letting one go means they
+           are still working on this kind. */
+        const on = taking ? nextOpen(c, code, kind) : null;
+        if (on) actions.setKind(on); else actions.redraw();
       }
     }, [
       el('div', { class: 'sect__id' }, [
@@ -95,21 +130,43 @@ function body(code, kind, actions) {
     ]);
   }));
 
-  const msg = el('p', { class: 'sectmsg' },
-    !pool.length ? 'No sections listed for this course.'
-      : onlyOne ? 'Only one section runs, so this is the one you get.'
-      : picked.length ? `You are in ${picked[0]}. Tap it again to let the generator choose instead.`
-      : `Nothing picked, so the generator will put you in whichever of the ${pool.length} fits best.`);
+  /* Said once, in the footer, about the course rather than the open tab: what is
+     settled so far and what is still wanted. A line that only described the tab in
+     front of you was no help to someone who did not know the other tab was there. */
+  const chose = [], forced = [], waiting = [];
+  for (const k of c.kinds) {
+    const mine = allowedFor(code, k);
+    const pool = sectionsOfKind(c, k);
+    if (mine.length) chose.push(mine[0]);
+    else if (pool.length === 1) forced.push(pool[0].id);   // settled, but not by them
+    else waiting.push(k);
+  }
+  const hit = t => el('span', { class: 'sectsay__hit' }, t);
+  const next = () => ` Now pick your ${(KIND_ONE[waiting[0]] ?? waiting[0]).toLowerCase()}.`;
+  /* "Picked" is only said of a section the student chose. A course with one section on
+     offer settles without them, and telling them they picked it would be untrue of the
+     one case where they did nothing at all. */
+  const say = !c.kinds.length ? ['No sections listed for this course.']
+    : chose.length && waiting.length ? [hit(`${chose.join(' and ')} picked.`), next()]
+    : chose.length ? [hit(`${chose.join(' and ')} picked.`), ' You are all set.']
+    : forced.length && !waiting.length
+      ? [`Only one section runs, so this is the one you get.`]
+    : waiting.length ? ['Nothing picked? The generator will choose.']
+    : ['Nothing picked? The generator will choose.'];
 
   const codes = list => list.length
     ? list.map(x => el('span', { class: 'tagcode' + (takenCodes().includes(x) ? ' tagcode--ok' : '') }, x))
     : 'None.';
 
+  /* The prerequisite is always stated, because "None." is the answer a student came to
+     check. Alongside and Unlocks appear only when there is something in them: three rows
+     of "None." stood taller than the tabs beside them and pushed the sections down the
+     dialog to say nothing. */
+  const row = (k, v) => el('div', { class: 'rel__row' }, [el('span', { class: 'rel__k' }, k), el('span', {}, v)]);
   const rel = el('div', { class: 'rel' }, [
-    el('div', { class: 'rel__row' }, [el('span', { class: 'rel__k' }, 'Requires'), el('span', {}, codes(c.requires))]),
-    el('div', { class: 'rel__row' }, [el('span', { class: 'rel__k' }, 'Alongside'), el('span', {}, codes(c.alongside))]),
-    el('div', { class: 'rel__row' }, [el('span', { class: 'rel__k' }, 'Unlocks'),
-      el('span', {}, c.unlocks.length ? codes(c.unlocks) : 'Nothing in the catalogue.')]),
+    row('Prerequisite', codes(c.requires)),
+    c.alongside.length ? row('Alongside', codes(c.alongside)) : null,
+    c.unlocks.length ? row('Unlocks', codes(c.unlocks)) : null,
     c.requires.length ? el('p', { class: 'rel__note' }, 'As printed in the bulletin: ' + c.requires.join(', ')) : null
   ]);
 
@@ -118,8 +175,12 @@ function body(code, kind, actions) {
       class: 'linkish', type: 'button',
       onclick: () => { clearAllowed(code); actions.redraw(); }
     }, 'Clear my picks'),
+    el('p', { class: 'sectsay' }, say),
     el('button', { class: 'btn btn--primary', type: 'button', onclick: actions.close }, 'Done')
   ]);
 
-  return el('div', {}, [head, sub, tabs, grid, msg, rel, foot]);
+  /* Tabs and the course's relations share the top line, which is what puts the two
+     tabs beside something rather than alone above a grid, and gives the panel a place
+     that does not push the sections down the dialog. */
+  return el('div', {}, [head, sub, el('div', { class: 'secttop' }, [tabs, rel]), grid, foot]);
 }
