@@ -22,7 +22,7 @@ const SEEN = 'ttgen:v1:guided';
 /* One line on both layouts. It had a longer twin for the laptop, but a sentence this
    short says the same thing on any screen, and two versions of one instruction is two
    things to keep in step. */
-const LINE = 'Choose the ERP-allotted sections of your core courses first.';
+const LINE = 'Choose the ERP-allotted sections of your CORE courses first.';
 
 function openGuide() {
   openModal(close => el('div', {}, [
