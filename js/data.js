@@ -158,6 +158,20 @@ export function cdcsFor(branches, semester) {
 /** The discipline electives of these branches: a course that counts as a DEL for one
  *  branch is only an open elective for another, so this is never pooled across branches.
  *  Project courses count too, but only inside the student's own discipline. */
+/* A thesis and Practice School are arranged with a department, not chosen from a list.
+   They carry no sections, no hours and no exam, so they would never reach the timetable
+   or the exam calendar, and one of them alone eats most of a semester's units: BITS F412
+   is 20 of the 25, BITS C799T is 40. They stay in the catalogue, because a share link
+   addresses a course by its place in it and dropping them would shift every index, but
+   they are left out of what a student is offered.
+
+   Matched on the title rather than a list of codes, so next semester's file brings its
+   own theses and its Practice School I without an edit here. The word boundary is what
+   keeps a course like "Organic Synthesis" out of it -- there is none this semester, but
+   there is nothing stopping one arriving in the next file. */
+const ARRANGED_NOT_CHOSEN = /\b(thesis|practice school)\b/i;
+export const choosable = c => !!c && !ARRANGED_NOT_CHOSEN.test(c.title ?? '');
+
 export function delsFor(branches) {
   const table = db.dels?.byBranch ?? {};
   const out = new Set();

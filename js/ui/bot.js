@@ -11,7 +11,7 @@
    topmost thing always closes first. */
 
 import { el, $ } from '../dom.js';
-import { db, course, delsFor, unitsOf } from '../data.js';
+import { db, course, choosable, delsFor, unitsOf } from '../data.js';
 import { state, takenCodes, addCourse, unitsTaken, LIMIT } from '../state.js';
 import { fitOf } from '../fit.js';
 
@@ -118,6 +118,7 @@ function candidates(kind) {
   return db.courses.filter(c =>
     !held.has(c.code) &&
     !state.dropped.includes(c.code) &&
+    choosable(c) &&
     c.sections.some(s => s.slots.length) &&
     (mine ? mine.has(c.code) : c.tags.includes('HUEL')));
 }

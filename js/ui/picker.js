@@ -1,7 +1,7 @@
 /* "Add More Courses": search the catalogue and add a course. */
 
 import { el, openModal } from '../dom.js';
-import { db, unitsLabel, delsFor, prereqsOf, minorCourses,
+import { choosable, db, unitsLabel, delsFor, prereqsOf, minorCourses,
          KIND_NAME, KIND_ORDER, prettyDate } from '../data.js';
 import { slotLabel } from './sections.js';
 import { state, takenCodes, addCourse } from '../state.js';
@@ -178,6 +178,7 @@ export function openPicker(onAdded) {
       }
 
       let list = db.courses.filter(c =>
+        choosable(c) &&
         tabDef.match(c) &&
         (!pool || pool.offered.has(c.code)) &&
         (!dept || c.dept === dept) &&
@@ -298,7 +299,8 @@ export function openPicker(onAdded) {
     };
 
     // Tags come from the imported file; a tab nobody can fill is only a dead end.
-    const usable = TABS.filter(t => t.key === 'all' || db.courses.some(t.match));
+    const usable = TABS.filter(t =>
+      t.key === 'all' || db.courses.some(c => choosable(c) && t.match(c)));
     const tabRow = el('div', { class: 'tabs' }, (usable.length > 1 ? usable : []).map(t =>
       el('button', {
         class: 'tab' + (t.key === tab ? ' is-on' : ''), type: 'button',
