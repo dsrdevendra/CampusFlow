@@ -27,33 +27,33 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A week of classes laid out Monday to Friday">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="data/meta.json?v=52279a110a" as="fetch" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=52279a110a">
+<link rel="preload" href="data/meta.json?v=862700d729" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/app.css?v=862700d729">
 <!-- build:start -->
-<meta name="build" content="52279a110a">
+<meta name="build" content="862700d729">
 <script type="importmap">
 {
   "imports": {
-    "./js/data.js": "./js/data.js?v=52279a110a",
-    "./js/dom.js": "./js/dom.js?v=52279a110a",
-    "./js/fit.js": "./js/fit.js?v=52279a110a",
-    "./js/id.js": "./js/id.js?v=52279a110a",
-    "./js/main.js": "./js/main.js?v=52279a110a",
-    "./js/share.js": "./js/share.js?v=52279a110a",
-    "./js/solver.js": "./js/solver.js?v=52279a110a",
-    "./js/state.js": "./js/state.js?v=52279a110a",
-    "./js/ui/courses.js": "./js/ui/courses.js?v=52279a110a",
-    "./js/ui/dropdown.js": "./js/ui/dropdown.js?v=52279a110a",
-    "./js/ui/exams.js": "./js/ui/exams.js?v=52279a110a",
-    "./js/ui/examshot.js": "./js/ui/examshot.js?v=52279a110a",
-    "./js/ui/guide.js": "./js/ui/guide.js?v=52279a110a",
-    "./js/ui/limit.js": "./js/ui/limit.js?v=52279a110a",
-    "./js/ui/menu.js": "./js/ui/menu.js?v=52279a110a",
-    "./js/ui/picker.js": "./js/ui/picker.js?v=52279a110a",
-    "./js/ui/pins.js": "./js/ui/pins.js?v=52279a110a",
-    "./js/ui/sections.js": "./js/ui/sections.js?v=52279a110a",
-    "./js/ui/snapshot.js": "./js/ui/snapshot.js?v=52279a110a",
-    "./js/ui/timetable.js": "./js/ui/timetable.js?v=52279a110a"
+    "./js/data.js": "./js/data.js?v=862700d729",
+    "./js/dom.js": "./js/dom.js?v=862700d729",
+    "./js/fit.js": "./js/fit.js?v=862700d729",
+    "./js/id.js": "./js/id.js?v=862700d729",
+    "./js/main.js": "./js/main.js?v=862700d729",
+    "./js/share.js": "./js/share.js?v=862700d729",
+    "./js/solver.js": "./js/solver.js?v=862700d729",
+    "./js/state.js": "./js/state.js?v=862700d729",
+    "./js/ui/courses.js": "./js/ui/courses.js?v=862700d729",
+    "./js/ui/dropdown.js": "./js/ui/dropdown.js?v=862700d729",
+    "./js/ui/exams.js": "./js/ui/exams.js?v=862700d729",
+    "./js/ui/examshot.js": "./js/ui/examshot.js?v=862700d729",
+    "./js/ui/guide.js": "./js/ui/guide.js?v=862700d729",
+    "./js/ui/limit.js": "./js/ui/limit.js?v=862700d729",
+    "./js/ui/menu.js": "./js/ui/menu.js?v=862700d729",
+    "./js/ui/picker.js": "./js/ui/picker.js?v=862700d729",
+    "./js/ui/pins.js": "./js/ui/pins.js?v=862700d729",
+    "./js/ui/sections.js": "./js/ui/sections.js?v=862700d729",
+    "./js/ui/snapshot.js": "./js/ui/snapshot.js?v=862700d729",
+    "./js/ui/timetable.js": "./js/ui/timetable.js?v=862700d729"
   }
 }
 </script>
@@ -145,6 +145,26 @@
         <div class="prefs__body" id="prefs-body"></div>
       </details>
     </div>
+
+    <!-- The elective helper. It floats above the dock and is pinned to the window's
+         own corner rather than the page column the dock lines up with, so the two never
+         run into each other however wide the window is. One button, not two: the
+         wording and the circle both open it, which is the whole hit area a student
+         will aim at. Inert for now -- the picker behind it comes next. -->
+    <button class="bothint" id="btn-bot" type="button">
+      <span class="bothint__say">Need help with electives?</span>
+      <span class="bothint__ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="2.7" r="1.15" fill="currentColor" stroke="none"/>
+          <path d="M12 3.9v2.1"/>
+          <rect x="4" y="6" width="16" height="13" rx="4.2"/>
+          <path d="M2 11.2v2.6M22 11.2v2.6"/>
+          <circle cx="9.2" cy="12.3" r="1.45" fill="currentColor" stroke="none"/>
+          <circle cx="14.8" cy="12.3" r="1.45" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+    </button>
 
     <div class="dock">
       <div class="dock__left">
@@ -303,6 +323,6 @@
   </symbol>
 </svg>
 
-<script type="module" src="js/main.js?v=52279a110a"></script>
+<script type="module" src="js/main.js?v=862700d729"></script>
 </body>
 </html>

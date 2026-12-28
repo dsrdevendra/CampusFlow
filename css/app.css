@@ -199,6 +199,44 @@ hr{border:0}
           calc(12px + env(safe-area-inset-bottom));
   background:rgba(58,62,82,.93); backdrop-filter:blur(10px); border-top:1px solid rgba(255,255,255,.08);
 }
+
+/* ───────── Elective helper ─────────
+   A floating button sitting above the dock. It is pinned to the window's own corner,
+   unlike the dock, whose contents line up with the page column; keeping the two on
+   different anchors is what stops them colliding as the window narrows.
+
+   The whole thing is one button. The wording and the circle are spans inside it, so a
+   student can aim at either and there is no second control to keep in step. */
+.bothint{
+  position:fixed; right:26px; bottom:calc(var(--dock-h) + 18px); z-index:7;
+  display:flex; align-items:center; gap:10px;
+  background:none; border:0; padding:0; margin:0;
+  font:inherit; color:inherit; cursor:pointer;
+}
+.bothint__say{
+  padding:9px 15px; border-radius:999px; white-space:nowrap;
+  background:rgba(58,62,82,.93); backdrop-filter:blur(10px);
+  border:1px solid var(--line); font-size:13px; color:var(--text);
+  transition:border-color .15s, color .15s;
+}
+.bothint__ico{
+  display:grid; place-items:center; width:52px; height:52px; border-radius:50%;
+  background:var(--accent); color:var(--accent-ink);
+  box-shadow:0 6px 18px rgba(0,0,0,.32);
+  transition:transform .15s, box-shadow .15s;
+}
+.bothint:hover .bothint__say{border-color:var(--accent); color:var(--accent)}
+.bothint:hover .bothint__ico{transform:translateY(-2px); box-shadow:0 9px 22px rgba(0,0,0,.4)}
+.bothint:active .bothint__ico{transform:translateY(0)}
+/* Keyboard users get the ring on the circle, where the eye already is. */
+.bothint:focus-visible{outline:none}
+.bothint:focus-visible .bothint__ico{outline:2px solid var(--accent); outline-offset:3px}
+
+/* Not on a phone yet: that corner already carries the footer's three buttons, and the
+   layout there is settled. Desktop first, by itself. */
+@media (max-width:640px){
+  .bothint{display:none}
+}
 .dock__left{display:flex; flex-direction:column; align-items:flex-start; gap:3px; margin-right:6px}
 .dock__counts{display:flex; align-items:baseline; gap:7px}
 /* The rule most students have never been told, kept in the corner where the counts are.
