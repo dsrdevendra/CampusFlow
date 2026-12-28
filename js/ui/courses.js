@@ -261,12 +261,6 @@ export function renderCourses() {
   $('#count-units').textContent = units;
   $('#count-courses').classList.toggle('dock__num--full', real.length > LIMIT.courses);
   $('#count-units').classList.toggle('dock__num--full', units > LIMIT.units);
-  /* Worked out once above and written twice, so the phone's copy cannot drift from
-     the footer's -- including the turn gold once a cap is passed. */
-  $('#top-courses').textContent = real.length;
-  $('#top-units').textContent = units;
-  $('#top-courses').classList.toggle('topcount__num--full', real.length > LIMIT.courses);
-  $('#top-units').classList.toggle('topcount__num--full', units > LIMIT.units);
   $('#btn-generate').disabled = real.length === 0;
 
   // Which timetable file this is: a student must never pick courses from last term's.

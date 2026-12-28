@@ -1489,11 +1489,16 @@ hr{border:0}
 
 /* ============ small screens ============ */
 @media (max-width:640px){
-  /* One row, three buttons, no wrapping: the footer is the one strip a phone
-     cannot scroll away from, so it holds actions and nothing else. The counts
-     and the dashed box give up their room to make the three fit on a line. */
+  /* One row: the two numbers, then the two buttons that act. Exam calendar has gone
+     up to the corner, which buys the counts their place back down here -- under the
+     courses they count, where a student reads them against the cards rather than
+     against the back arrow. */
   :root{--dock-h:64px}
-  .dock__left{display:none}
+  .dock__left{margin-right:0; flex:0 0 auto}
+  .dock__counts{gap:5px}
+  .dock__num{font-size:16px}
+  .dock__lbl{font-size:10.5px; margin-right:7px}
+  .dock__acts #btn-exams{display:none}
   .dock__acts .dock__add{display:inline-flex; align-items:center}
   #extra-cards:has(.card) .addbox{display:none}
   .addbox{min-height:84px; padding:14px 15px; font-size:14.5px}
@@ -1555,17 +1560,15 @@ hr{border:0}
     position:static; justify-self:end; margin:10px 10px 0 0; gap:8px;
     max-width:none; padding-right:0;
   }
-  /* The count takes this corner here: it says something that changes as they work,
-     and the footer copy it doubles is not drawn on a phone. */
+  /* The exam calendar takes this corner. It is a button, so it carries the font and
+     the pointer a button needs; the pill it sits in is the one the counts had. */
   #screen-courses .topcount{
-    display:inline-flex; align-items:baseline; gap:5px; margin:0;
-    padding:8px 13px; border-radius:11px; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:6px; margin:0;
+    padding:8px 13px; border-radius:11px; white-space:nowrap; cursor:pointer;
     background:rgba(255,255,255,.055); border:1px solid var(--line);
-    font-size:12.5px; color:var(--muted);
+    font-family:inherit; font-size:12.5px; font-weight:600; color:var(--text);
   }
-  .topcount__num{font-size:15px; font-weight:700; color:var(--text)}
-  .topcount__dot{color:var(--muted-2); margin:0 1px}
-  .topcount__num--full{color:var(--accent)}
+  #screen-courses .topcount svg{flex:0 0 auto; color:var(--muted)}
   /* The auto side margins .page carries are harmless on an ordinary block, but this
      screen is a grid here, and auto margins on a grid item make it shrink to its own
      content and sit centred. That is why the whole column narrowed the moment the
@@ -1581,7 +1584,7 @@ hr{border:0}
     gap:4px; flex-wrap:nowrap; justify-content:center;
     padding:9px 8px calc(9px + env(safe-area-inset-bottom));
   }
-  .dock__acts{gap:6px; flex-wrap:nowrap; width:100%}
+  .dock__acts{gap:6px; flex-wrap:nowrap; flex:1 1 auto; min-width:0}
   .dock__acts .btn{
     flex:1 1 auto; min-width:0; white-space:nowrap; gap:0;
     justify-content:center; text-align:center;
@@ -1591,9 +1594,22 @@ hr{border:0}
   /* The icon's 17px buys nothing next to its own label and costs a button. */
   .dock__acts #btn-exams svg{display:none}
   .dock__plus{font-size:12px; line-height:inherit; margin-right:3px}
-  @media (max-width:340px){
+  /* Below 360px the counts have to give way too: at their ordinary size they took
+     125px and clipped both button labels, and a button whose words are cut is worse
+     than small numbers. 360 is where the side-by-side pair fits, and it is the
+     narrowest phone the rest of this footer is sized for. */
+  @media (max-width:359px){
     .dock__acts{gap:4px}
     .dock__acts .btn{padding:0 4px}
+    /* Stacked, each number over its own word. Side by side they still took 107px of
+       304 and both buttons lost the ends of their labels; in two rows the pair comes
+       to about 80 and every word is whole again. */
+    .dock__counts{
+      display:grid; grid-auto-flow:column; grid-template-rows:auto auto;
+      gap:0 9px; align-items:center; justify-items:center;
+    }
+    .dock__num{font-size:14px}
+    .dock__lbl{font-size:9.5px; margin-right:0}
   }
   /* One card to a row: two would break a code like BITS F311 over two lines and
      push the Added pill off the card. */

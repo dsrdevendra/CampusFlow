@@ -27,34 +27,34 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A week of classes laid out Monday to Friday">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="data/meta.json?v=bb6a35136f" as="fetch" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=bb6a35136f">
+<link rel="preload" href="data/meta.json?v=fee4a1e4c0" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/app.css?v=fee4a1e4c0">
 <!-- build:start -->
-<meta name="build" content="bb6a35136f">
+<meta name="build" content="fee4a1e4c0">
 <script type="importmap">
 {
   "imports": {
-    "./js/data.js": "./js/data.js?v=bb6a35136f",
-    "./js/dom.js": "./js/dom.js?v=bb6a35136f",
-    "./js/fit.js": "./js/fit.js?v=bb6a35136f",
-    "./js/id.js": "./js/id.js?v=bb6a35136f",
-    "./js/main.js": "./js/main.js?v=bb6a35136f",
-    "./js/share.js": "./js/share.js?v=bb6a35136f",
-    "./js/solver.js": "./js/solver.js?v=bb6a35136f",
-    "./js/state.js": "./js/state.js?v=bb6a35136f",
-    "./js/ui/bot.js": "./js/ui/bot.js?v=bb6a35136f",
-    "./js/ui/courses.js": "./js/ui/courses.js?v=bb6a35136f",
-    "./js/ui/dropdown.js": "./js/ui/dropdown.js?v=bb6a35136f",
-    "./js/ui/exams.js": "./js/ui/exams.js?v=bb6a35136f",
-    "./js/ui/examshot.js": "./js/ui/examshot.js?v=bb6a35136f",
-    "./js/ui/guide.js": "./js/ui/guide.js?v=bb6a35136f",
-    "./js/ui/limit.js": "./js/ui/limit.js?v=bb6a35136f",
-    "./js/ui/menu.js": "./js/ui/menu.js?v=bb6a35136f",
-    "./js/ui/picker.js": "./js/ui/picker.js?v=bb6a35136f",
-    "./js/ui/pins.js": "./js/ui/pins.js?v=bb6a35136f",
-    "./js/ui/sections.js": "./js/ui/sections.js?v=bb6a35136f",
-    "./js/ui/snapshot.js": "./js/ui/snapshot.js?v=bb6a35136f",
-    "./js/ui/timetable.js": "./js/ui/timetable.js?v=bb6a35136f"
+    "./js/data.js": "./js/data.js?v=fee4a1e4c0",
+    "./js/dom.js": "./js/dom.js?v=fee4a1e4c0",
+    "./js/fit.js": "./js/fit.js?v=fee4a1e4c0",
+    "./js/id.js": "./js/id.js?v=fee4a1e4c0",
+    "./js/main.js": "./js/main.js?v=fee4a1e4c0",
+    "./js/share.js": "./js/share.js?v=fee4a1e4c0",
+    "./js/solver.js": "./js/solver.js?v=fee4a1e4c0",
+    "./js/state.js": "./js/state.js?v=fee4a1e4c0",
+    "./js/ui/bot.js": "./js/ui/bot.js?v=fee4a1e4c0",
+    "./js/ui/courses.js": "./js/ui/courses.js?v=fee4a1e4c0",
+    "./js/ui/dropdown.js": "./js/ui/dropdown.js?v=fee4a1e4c0",
+    "./js/ui/exams.js": "./js/ui/exams.js?v=fee4a1e4c0",
+    "./js/ui/examshot.js": "./js/ui/examshot.js?v=fee4a1e4c0",
+    "./js/ui/guide.js": "./js/ui/guide.js?v=fee4a1e4c0",
+    "./js/ui/limit.js": "./js/ui/limit.js?v=fee4a1e4c0",
+    "./js/ui/menu.js": "./js/ui/menu.js?v=fee4a1e4c0",
+    "./js/ui/picker.js": "./js/ui/picker.js?v=fee4a1e4c0",
+    "./js/ui/pins.js": "./js/ui/pins.js?v=fee4a1e4c0",
+    "./js/ui/sections.js": "./js/ui/sections.js?v=fee4a1e4c0",
+    "./js/ui/snapshot.js": "./js/ui/snapshot.js?v=fee4a1e4c0",
+    "./js/ui/timetable.js": "./js/ui/timetable.js?v=fee4a1e4c0"
   }
 }
 </script>
@@ -96,11 +96,17 @@
     </button>
 
     <div class="topright">
-      <!-- The same two numbers the footer carries on a laptop. The footer's copy is
-           not drawn on a phone, so this takes that corner instead. -->
-      <p class="topcount"><span class="topcount__num" id="top-courses">0</span> Courses <span
-         class="topcount__dot" aria-hidden="true">·</span> <span class="topcount__num"
-         id="top-units">0</span> Units</p>
+      <!-- The exam calendar takes this corner on a phone. The footer down there fits
+           three things at most, and the two numbers say more sitting under the courses
+           they count than a button does. Hidden on a laptop, where the footer has room
+           for its own Exam calendar and these numbers both. -->
+      <button class="topcount" id="btn-exams-top" type="button">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>
+        </svg>
+        Exam calendar
+      </button>
       <button class="dots" id="menu-open" type="button" aria-label="More" aria-haspopup="menu"
               aria-expanded="false">
         <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
@@ -324,6 +330,6 @@
   </symbol>
 </svg>
 
-<script type="module" src="js/main.js?v=bb6a35136f"></script>
+<script type="module" src="js/main.js?v=fee4a1e4c0"></script>
 </body>
 </html>

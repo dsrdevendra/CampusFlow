@@ -164,6 +164,8 @@ function wire() {
   // numbers for now; acting on them is the next piece of work.
   $('#btn-bot').addEventListener('click', openBot);
   $('#btn-exams').addEventListener('click', () => openExams('midsem'));
+  // The phone's copy, up in the corner where the counts used to be.
+  $('#btn-exams-top').addEventListener('click', () => openExams('midsem'));
   $('#btn-exams-2').addEventListener('click', () => openExams('midsem'));
 
   $('#btn-save').addEventListener('click', () => {
