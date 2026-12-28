@@ -73,7 +73,7 @@ Then open http://127.0.0.1:8765. It must be served over http, not opened as a
 | File | What it does |
 |---|---|
 | `index.html` | The three screens (ID, courses, timetable) as empty shells |
-| `css/app.css` | All styling, including the print layout and the mobile layout |
+| `css/app.css` | All styling, including the phone layout below 640px |
 | `js/id.js` | Parses a BITS ID into admission year, branch codes and campus |
 | `js/data.js` | Loads and normalises the four data files |
 | `js/state.js` | What the student has picked; saved per ID in `localStorage` |
