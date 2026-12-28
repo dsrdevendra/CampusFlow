@@ -1,10 +1,11 @@
-/* The walkthrough a student meets once, right after their ID.
+/* The one thing a student meets once, right after their ID.
 
    The order this app wants is not the order a student expects. Most arrive meaning to
    add their electives first, tap Add More Courses, and find it shut: the picker cannot
    say which electives fit until the core courses have stopped moving. That rule is
-   sound, but met cold it reads as the app being broken. So it is explained before it
-   is enforced, in the order it happens.
+   sound, but met cold it reads as the app being broken. So the one sentence that heads
+   it off is said before it is enforced, and nothing else is: a window in front of an
+   app a student has not seen yet is read at a glance or not at all.
 
    Shown once per browser rather than at every visit: it is an introduction, and a
    student who already knows the order should not have to dismiss it each time they
@@ -18,39 +19,15 @@ import { el, openModal } from '../dom.js';
    everything else, rather than leaving one stray key behind. */
 const SEEN = 'ttgen:v1:guided';
 
-/* Each step twice: the full account, and a line for a phone. Nobody reads three
-   paragraphs on a 375px screen before they have seen the app do anything, and this
-   window stands between them and it. The short one is not a summary of the long one
-   -- it is the instruction with everything explanatory taken out, because on a phone
-   the student will find out why by doing it. */
-const STEPS = [
-  ['Pick your sections first',
-   'Start with your core courses and choose the sections ERP has allotted you \u2014 the '
-   + 'lecture, and the practical where there is one. Do this for every core course.',
-   'Choose the ERP-allotted sections of your core courses first.'],
-  ['Then add what you want',
-   'Add More Courses opens once your core is settled. It shows the electives that '
-   + 'still fit your week, and sinks the ones that cannot to the bottom.',
-   'Add More Courses opens once your core is settled.'],
-];
+/* One line on both layouts. It had a longer twin for the laptop, but a sentence this
+   short says the same thing on any screen, and two versions of one instruction is two
+   things to keep in step. */
+const LINE = 'Choose the ERP-allotted sections of your core courses first.';
 
 function openGuide() {
   openModal(close => el('div', {}, [
     el('h3', { class: 'clash__title' }, 'How this works'),
-
-    /* Both are in the page and CSS picks one, rather than JS reading the width: this
-       window opens once, at startup, and a width measured then would be wrong for
-       anyone who turns the phone before pressing OK. */
-    el('ol', { class: 'guide__steps' }, STEPS.map(([title, body, brief], i) =>
-      el('li', { class: 'guide__step' }, [
-        el('span', { class: 'guide__num' }, String(i + 1)),
-        el('div', {}, [
-          el('b', { class: 'guide__title' }, title),
-          el('span', { class: 'guide__body' }, body),
-          el('span', { class: 'guide__body guide__body--brief' }, brief)
-        ])
-      ]))),
-
+    el('p', { class: 'guide__line' }, LINE),
     el('div', { class: 'modal__foot' },
       el('button', { class: 'btn btn--primary', type: 'button', onclick: close }, 'OK'))
   ]));
