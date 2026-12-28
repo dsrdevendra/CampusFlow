@@ -52,7 +52,7 @@ const SECTIONS = [
 
 function openHelp() {
   openModal(close => el('div', {}, [
-    el('h3', { class: 'clash__title' }, 'Help and shortcuts'),
+    el('h3', { class: 'clash__title' }, 'Help'),
 
     el('h4', { class: 'help__head' }, 'Getting a timetable'),
     el('ol', { class: 'help__steps' }, STEPS.map(([title, body]) =>
@@ -163,7 +163,7 @@ function openReset() {
 /* ── The menu itself ──────────────────────────────────────────────────────── */
 
 const ITEMS = [
-  ['Help and shortcuts', 'ico-help', openHelp],
+  ['Help', 'ico-help', openHelp],
   ['Your course requirement', 'ico-card', openRequirement],
   ['Reset saved data', 'ico-trash', openReset]
 ];

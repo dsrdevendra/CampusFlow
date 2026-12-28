@@ -977,7 +977,16 @@ hr{border:0}
   /* A long title must not run under the close button in the corner. */
   .clash__title{padding-right:34px; font-size:23px}
   .dots{top:12px; right:10px; width:42px; height:42px}
-  .menu{top:62px; right:10px; left:10px; width:auto}
+  /* Hangs from the dots, as wide as its longest row. Pinned to both edges it was the
+     full screen: three labels filling 240px of 355 and the rest empty, which reads as
+     a panel that failed to finish loading rather than a menu. The cap is there for a
+     label longer than the screen, which none is today. */
+  .menu{top:62px; right:10px; left:auto; width:max-content; max-width:calc(100vw - 20px)}
+  /* 44px rows still -- 11 and 11 around a 22px icon -- so nothing is harder to hit. */
+  .menu__item{padding:11px 12px}
+  /* The timetable's menu is left where it was: its rows carry a label and a pair of
+     buttons, so it is sized by its own rule further down and not by its text. */
+  .menu--full{left:10px}
   /* Label and figure on one line. Stacked, the four rows alone ran to 200px and the
      dialog to 562px of an 812px screen, for text that fits across easily: the longest
      value in the bulletin is "4 (at least) \u00b7 15 units", and even beside the longest
