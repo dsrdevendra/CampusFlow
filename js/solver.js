@@ -241,8 +241,12 @@ export function examPairs(codes, which) {
 }
 
 /** Codes that share an exam day with another chosen course. */
-export function sameDayExamCodes(codes, which) {
-  const flagged = new Set();
-  for (const [a, b] of examPairs(codes, which).sameDay) { flagged.add(a); flagged.add(b); }
-  return flagged;
+/** Which other courses each one shares an exam day with, rather than only that it
+ *  shares with something. A course can collide with a different course at midsem than
+ *  at compre, so this is asked once per exam and the two answers are kept apart. */
+export function sameDayExamPartners(codes, which) {
+  const met = new Map();
+  const add = (x, y) => met.set(x, [...(met.get(x) ?? []), y]);
+  for (const [a, b] of examPairs(codes, which).sameDay) { add(a, b); add(b, a); }
+  return met;
 }

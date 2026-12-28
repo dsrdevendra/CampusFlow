@@ -144,6 +144,10 @@ hr{border:0}
 /* Settled: the same pill, saying which sections were chosen rather than asking. */
 .card__flag--set{letter-spacing:.3px}
 .card--cdc .card__flag--warn{background:rgba(0,0,0,.82); color:#ffc9c9}
+/* One warning told two ways. On a laptop the row wraps and hands the pills a line of
+   their own, so they can name the courses that collide. The phone's row does not wrap
+   and its cards are held to one height, so there it stays the short form it was. */
+.card__flag--brief{display:none}
 /* Until a section is chosen its hours are not held, so nothing can be judged against
    them: the card asks for the choice first. It wears the same pill as the exam flag,
    which already reads on the gold card and the plain one. */
@@ -1486,6 +1490,11 @@ hr{border:0}
   .card__row{margin-top:6px; gap:7px; font-size:13.5px; flex-wrap:nowrap}
   .card__row .card__flag{order:0; margin-top:0; font-size:10.5px; padding:3px 8px;
     min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  /* The named pills go: this row does not wrap, and a course title here would push the
+     code or the units off the card. The short pill takes their place, one of it however
+     many exams collide, and the exam calendar carries the detail. */
+  .card__flag--named{display:none}
+  .card__flag--brief{display:inline-flex}
   /* Neither the code nor the units give ground: squeezed, the code broke across two
      lines inside its own pill-less span and took the card's height with it. The badge
      is the only thing here that may be cut short, and it is the one that can spare it. */

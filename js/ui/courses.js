@@ -5,7 +5,7 @@ import { course as getCourse, sectionsOfKind, unitsOf, unitsLabel,
          choicesFor, db, KIND_NAME } from '../data.js';
 import { state, takenCodes, addCourse, removeCourse, restoreCourse, setPref, allowedFor,
          LIMIT } from '../state.js';
-import { sameDayExamCodes } from '../solver.js';
+import { sameDayExamPartners } from '../solver.js';
 import { openSections } from './sections.js';
 
 const firstHour = () => db.meta?.hours?.[0];
@@ -64,7 +64,41 @@ function restoreCard(code) {
   ]);
 }
 
-function card(code, { cdc, flagged }) {
+const EXAM_WORD = { midsem: 'Midsem', compre: 'Compre' };
+
+/* Named by title rather than code, to match how the card names itself: a student
+   reading "Image Processing" is told it meets "Foundation of Data Science", not a
+   code they then have to look up. Past two the names would outrun the card, so the
+   rest are counted instead. */
+function nameList(codes) {
+  const names = codes.map(c => getCourse(c)?.title ?? c);
+  if (names.length === 1) return names[0];
+  if (names.length === 2) return `${names[0]} and ${names[1]}`;
+  return `${names[0]} and ${names.length - 1} others`;
+}
+
+/** The warning, said twice over where it needs to be: once naming the courses, for a
+ *  card with a line to spare, and once in the old short form for the phone, whose row
+ *  does not wrap and whose cards are held to one height. CSS shows whichever fits. */
+function warnPills(clash) {
+  const out = [];
+  for (const which of ['midsem', 'compre']) {
+    const others = clash?.[which] ?? [];
+    if (others.length) {
+      out.push(el('span', { class: 'card__flag card__flag--warn card__flag--named' },
+        `\u26a0 ${EXAM_WORD[which]} with ${nameList(others)}`));
+    }
+  }
+  /* One pill on the phone however many collisions there are -- the row has no room
+     for a second, and the detail is a tap away in the exam calendar. */
+  if (out.length) {
+    out.push(el('span', { class: 'card__flag card__flag--warn card__flag--brief' },
+      '\u26a0 Same-day exam'));
+  }
+  return out;
+}
+
+function card(code, { cdc, clash }) {
   const c = getCourse(code);
 
   if (!c) {
@@ -97,7 +131,7 @@ function card(code, { cdc, flagged }) {
         ? el('span', { class: 'card__flag' + (open.length ? ' card__flag--pick' : ' card__flag--set') },
             open.length ? 'Pick your ' + open.join(' and ').toLowerCase() : chosenLabel(code))
         : null,
-      flagged && el('span', { class: 'card__flag card__flag--warn' }, '\u26a0 Same-day exam'),
+      ...warnPills(clash),
       el('span', { class: 'card__units' }, unitsLabel(c))
     ]),
     c.requires.length ? el('div', { class: 'card__needs' }, 'needs ' + c.requires.join(', ')) : null
@@ -179,9 +213,10 @@ function renderPrefs() {
 
 export function renderCourses() {
   const taken = takenCodes();
-  const flagged = state.prefs.warnCompre
-    ? new Set([...sameDayExamCodes(taken, 'midsem'), ...sameDayExamCodes(taken, 'compre')])
-    : new Set();
+  const met = state.prefs.warnCompre
+    ? { midsem: sameDayExamPartners(taken, 'midsem'), compre: sameDayExamPartners(taken, 'compre') }
+    : { midsem: new Map(), compre: new Map() };
+  const clashOf = c => ({ midsem: met.midsem.get(c) ?? [], compre: met.compre.get(c) ?? [] });
 
   // Core courses are already filtered to this semester, so one the timetable file does not
   // list is a gap in the file itself, not a course from the other half of the year.
@@ -191,7 +226,7 @@ export function renderCourses() {
   const cdcBox = $('#cdc-cards');
   cdcBox.replaceChildren(...running.map(c => state.dropped.includes(c)
     ? restoreCard(c)
-    : card(c, { cdc: true, flagged: flagged.has(c) })));
+    : card(c, { cdc: true, clash: clashOf(c) })));
   /* Nothing of this student's is compulsory this semester, so the heading, the
      either-or choice and the line all collapse to the one statement of fact. The
      choice stays in the code and in the picker: it is theirs to add. */
@@ -215,7 +250,7 @@ export function renderCourses() {
   const extraBox = $('#extra-cards');
   const addBox = $('#btn-add');
   extraBox.replaceChildren(
-    ...state.extra.map(c => card(c, { cdc: false, flagged: flagged.has(c) })),
+    ...state.extra.map(c => card(c, { cdc: false, clash: clashOf(c) })),
     addBox
   );
 
