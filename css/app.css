@@ -1514,10 +1514,10 @@ hr{border:0}
      The figures keep their size; they are read down instead of across. */
   .dock__counts{
     display:grid; grid-auto-flow:column; grid-template-rows:auto auto;
-    gap:0 9px; align-items:center; justify-items:center;
+    gap:0 16px; align-items:center; justify-items:center;
   }
-  .dock__num{font-size:19px}
-  .dock__lbl{font-size:11.5px; margin-right:0}
+  .dock__num{font-size:21px}
+  .dock__lbl{font-size:12.5px; margin-right:0}
   .dock__acts #btn-exams{display:none}
   .dock__acts .dock__add{display:inline-flex; align-items:center}
   #extra-cards:has(.card) .addbox{display:none}
@@ -1608,8 +1608,8 @@ hr{border:0}
   .dock__acts .btn{
     flex:1 1 auto; min-width:0; white-space:nowrap; gap:0;
     justify-content:center; text-align:center;
-    height:44px; padding:0 8px; line-height:1.25; letter-spacing:-.1px;
-    font-size:clamp(10.5px, 3.3vw, 13.5px);
+    height:42px; padding:0 7px; line-height:1.25; letter-spacing:-.1px;
+    font-size:clamp(10px, 3.1vw, 12.8px);
   }
   /* The icon's 17px buys nothing next to its own label and costs a button. */
   .dock__acts #btn-exams svg{display:none}
