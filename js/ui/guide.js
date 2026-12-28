@@ -18,16 +18,24 @@ import { el, openModal } from '../dom.js';
    everything else, rather than leaving one stray key behind. */
 const SEEN = 'ttgen:v1:guided';
 
+/* Each step twice: the full account, and a line for a phone. Nobody reads three
+   paragraphs on a 375px screen before they have seen the app do anything, and this
+   window stands between them and it. The short one is not a summary of the long one
+   -- it is the instruction with everything explanatory taken out, because on a phone
+   the student will find out why by doing it. */
 const STEPS = [
   ['Pick your sections first',
    'Tap one of your core courses and choose its lecture, and its practical where it '
-   + 'has one. Do this for every core course.'],
+   + 'has one \u2014 the same sections ERP has allotted you. Do this for every core course.',
+   'Choose the sections ERP allotted you, for every core course.'],
   ['Then add what you want',
    'Add More Courses opens once your core is settled. It shows the electives that '
-   + 'still fit your week, and sinks the ones that cannot to the bottom.'],
+   + 'still fit your week, and sinks the ones that cannot to the bottom.',
+   'Add More Courses opens once your core is settled.'],
   ['Generate your timetable',
    'The grid is built without clashes. Where two classes truly cannot be separated, '
-   + 'the hour is marked rather than one of them quietly dropped.']
+   + 'the hour is marked rather than one of them quietly dropped.',
+   'The grid comes out clash-free.']
 ];
 
 export function openGuide() {
@@ -35,17 +43,25 @@ export function openGuide() {
     el('h3', { class: 'clash__title' }, 'How this works'),
     el('p', { class: 'guide__lead' }, 'Three steps, and they have to happen in this order.'),
 
-    el('ol', { class: 'guide__steps' }, STEPS.map(([title, body], i) =>
+    /* Both are in the page and CSS picks one, rather than JS reading the width: this
+       window opens once, at startup, and a width measured then would be wrong for
+       anyone who turns the phone before pressing OK. */
+    el('ol', { class: 'guide__steps' }, STEPS.map(([title, body, brief], i) =>
       el('li', { class: 'guide__step' }, [
         el('span', { class: 'guide__num' }, String(i + 1)),
         el('div', {}, [
           el('b', { class: 'guide__title' }, title),
-          el('span', { class: 'guide__body' }, body)
+          el('span', { class: 'guide__body' }, body),
+          el('span', { class: 'guide__body guide__body--brief' }, brief)
         ])
       ]))),
 
-    el('p', { class: 'guide__note' },
-      'You can read this again at any time under Help and shortcuts.'),
+    el('p', { class: 'guide__note' }, [
+      el('span', { class: 'guide__body' },
+        'You can read this again at any time under Help and shortcuts.'),
+      el('span', { class: 'guide__body guide__body--brief' },
+        'It is under Help any time.')
+    ]),
 
     el('div', { class: 'modal__foot' },
       el('button', { class: 'btn btn--primary', type: 'button', onclick: close }, 'OK'))
