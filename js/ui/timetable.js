@@ -392,21 +392,17 @@ export function drawGrid(result) {
     // shared timetable can be drawn while the selection has moved on.
     const shown = Object.keys(result.assignment ?? {});
     const bare = withoutHours(shown.length ? shown : takenCodes());
-    // Absent from the file and listed-but-without-hours are different faults, and a
-    // student chasing a missing course deserves to be told which one it is.
+    /* A course the file does not carry at all is still worth saying, because it means
+       the import went wrong and the student is owed an explanation for the gap. A
+       course the file carries with no hours is not: projects, seminars and theses are
+       registered and simply never meet at a fixed time, which is normal and not news. */
     const absent = bare.filter(code => !getCourse(code));
-    const noHours = bare.filter(code => getCourse(code));
 
     const says = [];
     if (offGrid.length) {
       says.push(`${offGrid.join(', ')} ${offGrid.length === 1 ? 'has a class' : 'have classes'} `
         + 'on a day or at a period this timetable does not cover, so '
         + `${offGrid.length === 1 ? 'it is' : 'they are'} not shown.`);
-    }
-    if (noHours.length) {
-      says.push(`${noHours.join(', ')} ${noHours.length === 1 ? 'is' : 'are'} not on the `
-        + `grid \u2014 ${noHours.length === 1 ? 'its' : 'their'} hours and days were empty `
-        + 'in the timetable we were given.');
     }
     if (absent.length) {
       says.push(`${absent.join(', ')} ${absent.length === 1 ? 'is' : 'are'} not in the `
