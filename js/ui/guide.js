@@ -25,9 +25,9 @@ const SEEN = 'ttgen:v1:guided';
    the student will find out why by doing it. */
 const STEPS = [
   ['Pick your sections first',
-   'Tap one of your core courses and choose its lecture, and its practical where it '
-   + 'has one \u2014 the same sections ERP has allotted you. Do this for every core course.',
-   'Choose the sections ERP allotted you, for every core course.'],
+   'Start with your core courses and choose the sections ERP has allotted you \u2014 the '
+   + 'lecture, and the practical where there is one. Do this for every core course.',
+   'Choose the ERP-allotted sections of your core courses first.'],
   ['Then add what you want',
    'Add More Courses opens once your core is settled. It shows the electives that '
    + 'still fit your week, and sinks the ones that cannot to the bottom.',
