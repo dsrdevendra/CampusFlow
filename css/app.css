@@ -18,33 +18,6 @@ button,input,select{font:inherit;color:inherit}
 h1,h2,h3,p{margin:0}
 hr{border:0}
 
-/* ============ doodle backdrop ============ */
-.doodles{
-  position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
-  background-repeat:repeat; background-size:520px 520px;
-  background-image:url("data:image/svg+xml;utf8,\
-<svg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'>\
-<g fill='none' stroke='%23c9b96a' stroke-opacity='.3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>\
-<circle cx='70' cy='70' r='34'/><path d='M44 70h52M70 44v52'/>\
-<path d='M180 40l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z'/>\
-<rect x='300' y='36' width='72' height='56' rx='6'/><path d='M312 56h40M312 70h28'/>\
-<path d='M430 44c14 0 24 10 24 22s-10 22-24 22-24-10-24-22'/><path d='M430 88v14'/>\
-<path d='M60 190c16-18 44-18 60 0s44 18 60 0'/>\
-<circle cx='250' cy='200' r='26'/><path d='M250 174v52M224 200h52'/>\
-<rect x='340' y='170' width='60' height='60' rx='10'/><path d='M356 200h28M370 186v28'/>\
-<path d='M448 176l16 28h-32z'/><circle cx='464' cy='214' r='10'/>\
-<path d='M48 330c0-20 16-36 36-36s36 16 36 36-16 36-36 36'/><path d='M84 366v16'/>\
-<path d='M170 300h60l-12 60h-36z'/><path d='M176 318h48'/>\
-<circle cx='300' cy='330' r='30'/><path d='M288 330l10 10 18-20'/>\
-<rect x='380' y='304' width='70' height='46' rx='8'/><path d='M396 326h38'/>\
-<path d='M60 450l24-30 24 30z'/><path d='M60 466h48'/>\
-<path d='M170 440c0-14 12-26 26-26s26 12 26 26-12 26-26 26h-26z'/>\
-<circle cx='300' cy='452' r='22'/><path d='M300 430v44M278 452h44'/>\
-<path d='M372 430h56v44h-56z'/><path d='M372 444h56'/><path d='M400 444v30'/>\
-<path d='M470 420c12 6 12 24 0 30s-24-6-24-18'/>\
-</g></svg>");
-}
-
 /* ============ layout ============ */
 #app{position:relative; z-index:1}
 .screen{display:none; min-height:100dvh}
@@ -1721,7 +1694,7 @@ hr{border:0}
 @media print{
   :root{--bg:#fff; --text:#111}
   body{background:#fff; color:#111}
-  .doodles,.back,.dock,.ttbar__acts,.note,.modal,.ttlist,.ttside{display:none !important}
+  .back,.dock,.ttbar__acts,.note,.modal,.ttlist,.ttside{display:none !important}
   /* Paper is wide even when the screen was not: print the grid, never the list. */
   #screen-timetable .tt__scroll{display:block !important}
   .page{padding:0}

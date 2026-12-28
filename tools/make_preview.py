@@ -4,7 +4,7 @@
     python3 -I tools/make_preview.py
 
 The card is what WhatsApp, Telegram and the rest show beside a shared link. It is the
-timetable and nothing else: no app name, no logo, none of the background doodles. A
+timetable and nothing else: no app name and no logo. A
 student scrolling a group chat should see a week of classes and know what the link is.
 
 It cannot be the sender's own week. A share link carries the picks in the part after

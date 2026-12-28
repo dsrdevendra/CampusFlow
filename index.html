@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <!-- What a chat app shows when a student sends the link on. The picture is the
-     timetable and nothing else: no name, no logo, none of the background doodles.
+     timetable and nothing else: no name and no logo.
      It cannot be the sender's own week -- a share link keeps the picks after the
      '#', and that part never reaches a server, so nothing serving this preview can
      read it. The URLs must be absolute, or WhatsApp will not fetch them; tools/
@@ -27,42 +27,40 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A week of classes laid out Monday to Friday">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="data/meta.json?v=4d8d42608f" as="fetch" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=4d8d42608f">
+<link rel="preload" href="data/meta.json?v=348e261fee" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/app.css?v=348e261fee">
 <!-- build:start -->
-<meta name="build" content="4d8d42608f">
+<meta name="build" content="348e261fee">
 <script type="importmap">
 {
   "imports": {
-    "./js/data.js": "./js/data.js?v=4d8d42608f",
-    "./js/dom.js": "./js/dom.js?v=4d8d42608f",
-    "./js/fit.js": "./js/fit.js?v=4d8d42608f",
-    "./js/id.js": "./js/id.js?v=4d8d42608f",
-    "./js/main.js": "./js/main.js?v=4d8d42608f",
-    "./js/share.js": "./js/share.js?v=4d8d42608f",
-    "./js/solver.js": "./js/solver.js?v=4d8d42608f",
-    "./js/state.js": "./js/state.js?v=4d8d42608f",
-    "./js/ui/bot.js": "./js/ui/bot.js?v=4d8d42608f",
-    "./js/ui/courses.js": "./js/ui/courses.js?v=4d8d42608f",
-    "./js/ui/dropdown.js": "./js/ui/dropdown.js?v=4d8d42608f",
-    "./js/ui/exams.js": "./js/ui/exams.js?v=4d8d42608f",
-    "./js/ui/examshot.js": "./js/ui/examshot.js?v=4d8d42608f",
-    "./js/ui/guide.js": "./js/ui/guide.js?v=4d8d42608f",
-    "./js/ui/limit.js": "./js/ui/limit.js?v=4d8d42608f",
-    "./js/ui/menu.js": "./js/ui/menu.js?v=4d8d42608f",
-    "./js/ui/picker.js": "./js/ui/picker.js?v=4d8d42608f",
-    "./js/ui/pins.js": "./js/ui/pins.js?v=4d8d42608f",
-    "./js/ui/sections.js": "./js/ui/sections.js?v=4d8d42608f",
-    "./js/ui/snapshot.js": "./js/ui/snapshot.js?v=4d8d42608f",
-    "./js/ui/timetable.js": "./js/ui/timetable.js?v=4d8d42608f"
+    "./js/data.js": "./js/data.js?v=348e261fee",
+    "./js/dom.js": "./js/dom.js?v=348e261fee",
+    "./js/fit.js": "./js/fit.js?v=348e261fee",
+    "./js/id.js": "./js/id.js?v=348e261fee",
+    "./js/main.js": "./js/main.js?v=348e261fee",
+    "./js/share.js": "./js/share.js?v=348e261fee",
+    "./js/solver.js": "./js/solver.js?v=348e261fee",
+    "./js/state.js": "./js/state.js?v=348e261fee",
+    "./js/ui/bot.js": "./js/ui/bot.js?v=348e261fee",
+    "./js/ui/courses.js": "./js/ui/courses.js?v=348e261fee",
+    "./js/ui/dropdown.js": "./js/ui/dropdown.js?v=348e261fee",
+    "./js/ui/exams.js": "./js/ui/exams.js?v=348e261fee",
+    "./js/ui/examshot.js": "./js/ui/examshot.js?v=348e261fee",
+    "./js/ui/guide.js": "./js/ui/guide.js?v=348e261fee",
+    "./js/ui/limit.js": "./js/ui/limit.js?v=348e261fee",
+    "./js/ui/menu.js": "./js/ui/menu.js?v=348e261fee",
+    "./js/ui/picker.js": "./js/ui/picker.js?v=348e261fee",
+    "./js/ui/pins.js": "./js/ui/pins.js?v=348e261fee",
+    "./js/ui/sections.js": "./js/ui/sections.js?v=348e261fee",
+    "./js/ui/snapshot.js": "./js/ui/snapshot.js?v=348e261fee",
+    "./js/ui/timetable.js": "./js/ui/timetable.js?v=348e261fee"
   }
 }
 </script>
 <!-- build:end -->
 </head>
 <body>
-<div class="doodles" aria-hidden="true"></div>
-
 <main id="app">
 
   <!-- ───────────── Landing ───────────── -->
@@ -324,6 +322,6 @@
   </symbol>
 </svg>
 
-<script type="module" src="js/main.js?v=4d8d42608f"></script>
+<script type="module" src="js/main.js?v=348e261fee"></script>
 </body>
 </html>
