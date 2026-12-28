@@ -219,11 +219,6 @@ export function dayLabel(key) {
   return db.meta.days.find(d => d.key === key)?.label ?? key;
 }
 
-/** "1 L - 7 P" style summary of what a course meets as. */
-export function structureLabel(c) {
-  return c.kinds.map(k => `${sectionsOfKind(c, k).length} ${k}`).join(' \u00b7 ');
-}
-
 /** What the catalogue says a student must have done before this course, in the order
  *  it prints them. PRE must be cleared first; CO may be taken alongside. `any` marks
  *  one of a set of alternatives. Empty when the catalogue asks for nothing. */

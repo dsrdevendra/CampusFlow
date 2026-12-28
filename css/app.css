@@ -921,9 +921,7 @@ hr{border:0}
   background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
   font-size:15px; font-weight:700; letter-spacing:.3px; color:var(--text);
 }
-.legend__tag{font-size:15px; font-weight:700; letter-spacing:.3px; color:var(--text)}
 .legend__text{font-size:14px; line-height:1.45; color:#cfd3e2}
-.legend__rule{height:1px; background:rgba(255,255,255,.14); margin:3px 0}
 .legend__note{margin:2px 0 1px; font-size:12px; line-height:1.5; color:var(--muted)}
 
 /* ============ what the degree asks for ============ */
