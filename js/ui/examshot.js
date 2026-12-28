@@ -2,47 +2,37 @@
 
    One image carries both sittings, midsem above compre, because a student saving
    their exam week wants the whole run of papers in the thing they keep, not the half
-   that happened to be on screen when they pressed the button. The grids are redrawn
-   on a canvas rather than screenshotted out of the page, for the same reasons the
-   timetable is: no library, nothing that depends on the window's width, and a phone
-   gets the same readable picture a laptop does -- which matters more here, since on a
-   phone the calendar on screen is a list and the picture is still the full grid.
+   that happened to be on screen when they pressed the button. It is drawn on a canvas
+   rather than screenshotted out of the page: no library, nothing that depends on the
+   window's width, and a phone gets the same picture a laptop does.
 
-   Both calendars are drawn to one width, so their day columns line up down the image
-   even though midsem spans fewer days than compre. */
+   It is drawn as the dialog's list -- a row per day, the papers of that day beside it
+   -- and not as the day-by-day grid it used to be. The grid put the days across the
+   page, so the picture came out wide and short, and a student who opened it on the
+   phone they saved it from had to pan sideways to read their own exam week. Down the
+   page the whole run is read at a glance, and it says the same thing the student just
+   saw on screen. */
 
 import { state } from '../state.js';
 import { db, prettyDate } from '../data.js';
 import { toast } from '../dom.js';
 import { examModel } from './exams.js';
-import { BG, CELL, HEAD, MUTED, ACCENT, INK, clip, wrap, roundRect } from './snapshot.js';
+import { BG, CELL, HEAD, MUTED, ACCENT, clip, roundRect } from './snapshot.js';
 
-const PAD = 34;               // margin round the whole picture
-const SLOT_W = 132;           // the left column naming each half of the day
-const HEAD_H = 44;            // the row of dates over each grid
-const ROW_H = 78;             // a slot's row: a code pill and up to two lines of name
-const GAP = 3;                // the hairline between cells
-const TITLE_H = 54;           // "Exam calendar" and the semester
-const SECT_H = 34;            // "Midsem · 30 Mar–2 Apr · 3 papers"
-const STATUS_H = 32;          // the clash line under a grid
-const SECT_GAP = 26;          // between the two calendars
+const W_IMG = 760;            // the whole picture, portrait rather than wide
+const PAD = 34;               // margin round it
+const TITLE_H = 58;           // "Exam calendar" and the semester
+const SECT_H = 36;            // "Midsem · 30 Mar-7 Apr · 6 papers"
+const DAY_W = 118;            // the date column down the left of each row
+const PAPER_H = 46;           // one paper: its name over when it sits
+const ROW_GAP = 10;           // between two days
+const STATUS_H = 56;          // the bar under a sitting
+const SECT_GAP = 30;          // between the two sittings
 
-const WARN = '#ff9a9a';
 const OK = '#8fe3b0';
 
 const FONT = 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
 const font = (weight, size) => `${weight} ${size}px ${FONT}`;
-
-/* The largest of these at which the text still fits the width, so a cell holding two
-   codes shrinks only as far as it must. Clipping a course code is worse than small
-   type: "AN F3..." names a course that does not exist, while 10px is still read. */
-function fitFont(ctx, text, max, weight, sizes) {
-  for (const size of sizes) {
-    ctx.font = font(weight, size);
-    if (ctx.measureText(text).width <= max) return size;
-  }
-  return sizes[sizes.length - 1];
-}
 
 /** Weekday over date, the two lines the grid's own headings use. */
 const partsOf = iso => {
@@ -65,26 +55,42 @@ const partOfDay = slot => {
    the same thing about the same week. */
 function clashLines(model) {
   const out = model.backToBack.map(([a, b, date]) =>
-    `${a} and ${b} are back-to-back on ${prettyDate(date)}`);
+    `${a} and ${b} are back-to-back on ${prettyDate(date)}.`);
   for (const [a, b, date] of model.sameDay) {
     if (model.backToBack.some(([x, y]) => x === a && y === b)) continue;
-    out.push(`${a} and ${b} are both on ${prettyDate(date)}`);
+    out.push(`${a} and ${b} are both on ${prettyDate(date)}.`);
   }
   return out;
 }
 
-/** How tall one calendar is, grid plus its heading and status line. */
-const sectionHeight = model =>
-  SECT_H + HEAD_H + model.slots.length * ROW_H + STATUS_H;
+/* The days that carry a paper, each with its papers, which is what the list shows:
+   an empty day says nothing a student reads a calendar for. */
+function daysOf(model) {
+  const seen = [];
+  for (const iso of model.dates) {
+    const here = model.mine.filter(e => e.ex.date === iso);
+    if (here.length) seen.push({ iso, here });
+  }
+  return seen;
+}
 
-/* One calendar: the band naming it, the row of dates, a row per slot, and the line
-   underneath saying whether anything collides. */
-function paintSection(ctx, model, x, y, dayW, cols) {
+const rowHeight = day => Math.max(74, day.here.length * PAPER_H + 26);
+
+/** How tall one sitting is: its band, a row per day with papers, and the bar under it. */
+function sectionHeight(model) {
+  const days = daysOf(model);
+  const rows = days.reduce((n, d) => n + rowHeight(d), 0)
+    + Math.max(0, days.length - 1) * ROW_GAP;
+  return SECT_H + (days.length ? rows : 46) + STATUS_H;
+}
+
+/* One sitting: the band naming it, a panel per day, and the line underneath saying
+   whether anything collides. */
+function paintSection(ctx, model, x, y, w) {
   const label = `${model.win.label ?? model.which}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
 
-  // the band: which sitting this is, over what span, and how many papers
   ctx.font = font(800, 17);
   ctx.fillStyle = ACCENT;
   ctx.fillText(label, x, y + 18);
@@ -95,107 +101,87 @@ function paintSection(ctx, model, x, y, dayW, cols) {
   ctx.fillStyle = MUTED;
   ctx.fillText(tail, x + ctx.measureText(label).width + 52, y + 18);
 
-  const gridTop = y + SECT_H;
-  const gridW = SLOT_W + cols * dayW;
+  const days = daysOf(model);
+  let ry = y + SECT_H;
 
-  // the dates across the top
-  ctx.textAlign = 'center';
-  model.dates.forEach((iso, i) => {
-    const cx = x + SLOT_W + i * dayW + dayW / 2;
-    const { wk, dt } = partsOf(iso);
+  for (const day of days) {
+    const h = rowHeight(day);
+    ctx.fillStyle = CELL;
+    roundRect(ctx, x, ry, w, h, 14);
+    ctx.fill();
+
+    // the day, down the left: weekday over the date
+    const { wk, dt } = partsOf(day.iso);
     ctx.font = font(700, 12);
     ctx.fillStyle = MUTED;
-    ctx.fillText(wk, cx, gridTop + 17);
-    ctx.font = font(800, 14);
-    ctx.fillStyle = HEAD;
-    ctx.fillText(dt, cx, gridTop + 34);
-  });
-  ctx.textAlign = 'left';
+    ctx.fillText(wk, x + 18, ry + h / 2 - 7);
+    ctx.font = font(800, 18);
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(dt, x + 18, ry + h / 2 + 15);
 
-  // a row for every slot the campus runs, empty or not
-  model.slots.forEach((slot, r) => {
-    const top = gridTop + HEAD_H + r * ROW_H;
+    // its papers, stacked beside it
+    const px = x + DAY_W;
+    const pw = w - DAY_W - 22;
+    let py = ry + (h - day.here.length * PAPER_H) / 2 + 17;
+    for (const e of day.here) {
+      const clash = model.clashing.has(e.code);
+      ctx.font = font(700, 15.5);
+      ctx.fillStyle = clash ? ACCENT : HEAD;
+      ctx.fillText(clip(ctx, e.title || e.code, pw), px, py);
 
-    ctx.font = font(800, 13.5);
-    ctx.fillStyle = HEAD;
-    ctx.fillText(clip(ctx, `${partOfDay(slot)} (${slot.key})`, SLOT_W - 14), x, top + ROW_H / 2 - 3);
-    if (slot.hours) {
-      ctx.font = font(600, 12);
+      const slot = model.slots.find(sl => (sl.key ?? sl.label) === e.ex.slot);
+      const when = slot
+        ? `${partOfDay(slot)}${slot.hours ? ` \u00b7 ${slot.hours}` : ''}`
+        : `${e.ex.slot ?? ''}`;
+      ctx.font = font(600, 13);
       ctx.fillStyle = MUTED;
-      ctx.fillText(clip(ctx, slot.hours, SLOT_W - 14), x, top + ROW_H / 2 + 14);
+      ctx.fillText(clip(ctx, when, pw), px, py + 19);
+      py += PAPER_H;
     }
+    ry += h + ROW_GAP;
+  }
 
-    model.dates.forEach((iso, i) => {
-      const cx = x + SLOT_W + i * dayW;
-      const here = model.mine.filter(e =>
-        e.ex.date === iso && e.ex.slot === (slot.key ?? slot.label));
-      const clash = here.some(e => model.clashing.has(e.code));
+  if (!days.length) {
+    ctx.font = font(600, 13.5);
+    ctx.fillStyle = MUTED;
+    ctx.fillText('No paper of yours is dated in this window yet.', x, ry + 20);
+    ry += 46;
+  } else {
+    ry -= ROW_GAP;
+  }
 
-      ctx.fillStyle = CELL;
-      roundRect(ctx, cx + GAP, top + GAP, dayW - GAP * 2, ROW_H - GAP * 2, 9);
-      ctx.fill();
-      if (!here.length) return;
-
-      // a paper sits on a lit tile, red when it shares its day with another
-      ctx.fillStyle = clash ? 'rgba(255,154,154,.22)' : ACCENT;
-      roundRect(ctx, cx + GAP, top + GAP, dayW - GAP * 2, ROW_H - GAP * 2, 9);
-      ctx.fill();
-      if (clash) {
-        ctx.strokeStyle = WARN;
-        ctx.lineWidth = 1.5;
-        roundRect(ctx, cx + GAP, top + GAP, dayW - GAP * 2, ROW_H - GAP * 2, 9);
-        ctx.stroke();
-      }
-
-      const inner = dayW - GAP * 2 - 20;
-      const many = here.length > 1;
-      const codes = here.map(e => e.code).join(', ');
-      let ty = top + 26;
-      // Sized to hold every code whole; one paper never needs less than its 14px.
-      ctx.font = font(800, fitFont(ctx, codes, inner, 800, [14, 12.5, 11.5, 10.5, 9.5]));
-      ctx.fillStyle = clash ? WARN : INK;
-      ctx.fillText(clip(ctx, codes, inner), cx + GAP + 10, ty);
-      ty += 17;
-      ctx.font = font(600, many ? 10.5 : 11.5);
-      ctx.fillStyle = clash ? 'rgba(255,154,154,.85)' : 'rgba(32,36,47,.78)';
-      for (const line of wrap(ctx, here.map(e => e.title).filter(Boolean).join(', '),
-                              inner, 2)) {
-        ctx.fillText(line, cx + GAP + 10, ty);
-        ty += many ? 12 : 14;
-      }
-    });
-  });
-
-  // the line underneath: what collides, or that nothing does
+  /* The bar underneath, in the dialog's own two colourways: gold when papers collide,
+     green when none do. It says so either way, because a student who finds no warning
+     cannot otherwise tell whether it checked and found nothing or never checked. */
   const lines = clashLines(model);
-  const sy = gridTop + HEAD_H + model.slots.length * ROW_H + 20;
-  ctx.font = font(700, 13);
+  const barY = ry + 14;
+  const barH = 38;
+  const warn = lines.length > 0;
+  ctx.fillStyle = !model.mine.length ? 'rgba(255,255,255,.05)'
+    : warn ? 'rgba(242,223,133,.1)' : 'rgba(127,209,166,.09)';
+  roundRect(ctx, x, barY, w, barH, 11);
+  ctx.fill();
+  ctx.font = font(700, 13.5);
   if (!model.mine.length) {
     ctx.fillStyle = MUTED;
-    ctx.fillText('No paper of yours is dated in this window yet.', x, sy);
-  } else if (lines.length) {
-    ctx.fillStyle = WARN;
-    ctx.fillText(clip(ctx, `\u26a0 ${lines.join('  \u00b7  ')}`, gridW), x, sy);
+    ctx.fillText('No paper of yours is dated in this window yet.', x + 18, barY + 24);
+  } else if (warn) {
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(clip(ctx, lines.join('  \u00b7  '), w - 36), x + 18, barY + 24);
   } else {
     ctx.fillStyle = OK;
-    ctx.fillText('No two exams on the same day', x, sy);
+    ctx.fillText('No two exams on the same day', x + 18, barY + 24);
   }
 }
 
-/** Both calendars on one canvas. `scale` is for a sharp picture on a dense screen. */
+/** Both sittings on one canvas. `scale` is for a sharp picture on a dense screen. */
 export function paintExams(scale = 2) {
   const models = ['midsem', 'compre'].map(examModel);
 
-  /* One width for both grids, set by whichever spans more days, so a column means the
-     same thing in each. Past ten days the columns narrow instead of the picture
-     growing without end. */
-  const cols = Math.max(1, ...models.map(m => m.dates.length));
-  const dayW = cols > 10 ? Math.max(96, Math.round(1500 / cols)) : 150;
-
-  const W = PAD * 2 + SLOT_W + cols * dayW;
+  const W = W_IMG;
   const H = PAD * 2 + TITLE_H
     + models.reduce((sum, m) => sum + sectionHeight(m), 0)
-    + SECT_GAP + 22;
+    + SECT_GAP;
 
   const cv = document.createElement('canvas');
   cv.width = W * scale;
@@ -217,7 +203,7 @@ export function paintExams(scale = 2) {
 
   let y = PAD + TITLE_H;
   for (const m of models) {
-    paintSection(ctx, m, PAD, y, dayW, cols);
+    paintSection(ctx, m, PAD, y, W - PAD * 2);
     y += sectionHeight(m) + SECT_GAP;
   }
 
