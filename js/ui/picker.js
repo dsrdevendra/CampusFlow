@@ -7,6 +7,7 @@ import { slotLabel } from './sections.js';
 import { state, takenCodes, addCourse } from '../state.js';
 import { fitOf, unpinned } from '../fit.js';
 import { blockedByPins } from './pins.js';
+import { blockedByRoom } from './limit.js';
 import { dropdown } from './dropdown.js';
 
 const TABS = [
@@ -128,6 +129,10 @@ function placeWhy(card, band, sel = '.result__why') {
 }
 
 export function openPicker(onAdded) {
+  // Asked before the pins gate: a full semester is the whole answer, while that gate
+  // asks for work that would only lead back here to be refused.
+  if (blockedByRoom()) return;
+
   // Electives are chosen against the gaps the core courses leave. While a core
   // course can still move, there are no gaps to choose against.
   if (blockedByPins()) return;
