@@ -32,7 +32,6 @@ const STEPS = [
 /* The last two are the marks themselves, drawn exactly as the cards draw them, so a
    student recognises the thing rather than a description of it. */
 const CARD = [
-  ['4 L \u00b7 4 P', 'how many lectures and practicals the course runs', 'kbd'],
   ['L1 + P1', 'the sections you have picked', 'kbd'],
   ['i', 'Prerequisite \u2014 what the catalogue asks you to have done first', 'badge'],
   ['\u26a0', 'Exam clash, or a class timing clash', 'flag']
@@ -49,12 +48,6 @@ const SECTIONS = [
   ['L1', 'Lecture'],
   ['P1', 'Practical'],
   ['Q1', 'Q section \u2014 on BITS F103 only']
-];
-
-const TAGS = [
-  ['CDC', 'Compulsory for your branch'],
-  ['DEL', 'Discipline elective'],
-  ['HUEL', 'Humanities elective']
 ];
 
 function openHelp() {
@@ -81,12 +74,7 @@ function openHelp() {
       ])),
       el('p', { class: 'legend__note' }, 'In the timetable every course gets its own '
         + 'colour, so a colour tells you which course an hour belongs to \u2014 not '
-        + 'whether it is a lecture or a practical.'),
-      el('div', { class: 'legend__rule' }),
-      ...TAGS.map(([tag, meaning]) => el('div', { class: 'legend__row' }, [
-        el('span', { class: 'legend__tag' }, tag),
-        el('span', { class: 'legend__text' }, meaning)
-      ]))
+        + 'whether it is a lecture or a practical.')
     ]),
 
     el('div', { class: 'modal__foot' },

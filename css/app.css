@@ -144,6 +144,10 @@ hr{border:0}
 /* Settled: the same pill, saying which sections were chosen rather than asking. */
 .card__flag--set{letter-spacing:.3px}
 .card--cdc .card__flag--warn{background:rgba(0,0,0,.82); color:#ffc9c9}
+/* One warning told two ways. On a laptop the row wraps and hands the pills a line of
+   their own, so they can name the courses that collide. The phone's row does not wrap
+   and its cards are held to one height, so there it stays the short form it was. */
+.card__flag--brief{display:none}
 /* Until a section is chosen its hours are not held, so nothing can be judged against
    them: the card asks for the choice first. It wears the same pill as the exam flag,
    which already reads on the gold card and the plain one. */
@@ -198,6 +202,169 @@ hr{border:0}
   padding:12px max(20px, calc((100% - 1180px) / 2 + 20px))
           calc(12px + env(safe-area-inset-bottom));
   background:rgba(58,62,82,.93); backdrop-filter:blur(10px); border-top:1px solid rgba(255,255,255,.08);
+}
+
+/* ───────── Elective helper ─────────
+   A floating button sitting above the dock. It is pinned to the window's own corner,
+   unlike the dock, whose contents line up with the page column; keeping the two on
+   different anchors is what stops them colliding as the window narrows.
+
+   The whole thing is one button. The wording and the circle are spans inside it, so a
+   student can aim at either and there is no second control to keep in step. */
+.bothint{
+  position:fixed; right:26px; bottom:calc(var(--dock-h) + 18px); z-index:7;
+  display:flex; align-items:center; gap:10px;
+  background:none; border:0; padding:0; margin:0;
+  font:inherit; color:inherit; cursor:pointer;
+}
+.bothint__say{
+  padding:9px 15px; border-radius:999px; white-space:nowrap;
+  background:rgba(58,62,82,.93); backdrop-filter:blur(10px);
+  border:1px solid var(--line); font-size:13px; color:var(--text);
+  transition:border-color .15s, color .15s;
+}
+.bothint__ico{
+  display:grid; place-items:center; width:52px; height:52px; border-radius:50%;
+  background:var(--accent); color:var(--accent-ink);
+  box-shadow:0 6px 18px rgba(0,0,0,.32);
+  transition:transform .15s, box-shadow .15s;
+}
+.bothint:hover .bothint__say{border-color:var(--accent); color:var(--accent)}
+.bothint:hover .bothint__ico{transform:translateY(-2px); box-shadow:0 9px 22px rgba(0,0,0,.4)}
+.bothint:active .bothint__ico{transform:translateY(0)}
+/* Keyboard users get the ring on the circle, where the eye already is. */
+.bothint:focus-visible{outline:none}
+.bothint:focus-visible .bothint__ico{outline:2px solid var(--accent); outline-offset:3px}
+
+/* Not on a phone yet: that corner already carries the footer's three buttons, and the
+   layout there is settled. Desktop first, by itself. */
+@media (max-width:640px){
+  .bothint{display:none}
+}
+
+/* ───────── Elective assistant ─────────
+   The panel the helper opens, standing in the same corner the button was in. It is
+   not a dialog: nothing behind it is covered or disabled, so a student can read the
+   cards they already hold while answering. A fixed height is deliberate -- the
+   transcript grows as questions are answered, and a panel that grew with it would
+   walk up the screen while being read. */
+.bot{
+  position:fixed; right:26px; bottom:calc(var(--dock-h) + 18px); z-index:8;
+  width:300px; height:420px; display:flex; flex-direction:column;
+  background:var(--panel); border:1px solid var(--line); border-radius:15px;
+  box-shadow:0 18px 44px rgba(0,0,0,.46); overflow:hidden;
+}
+.bot__top{display:flex; align-items:center; gap:10px; padding:13px 13px 10px}
+.bot__badge{
+  display:grid; place-items:center; width:31px; height:31px; border-radius:50%;
+  background:var(--accent); color:var(--accent-ink); flex:none;
+}
+.bot__id{flex:1; min-width:0}
+.bot__name{margin:0; font-size:14px; font-weight:650; color:var(--text)}
+.bot__step{margin:1px 0 0; font-size:11.5px; color:var(--muted)}
+.bot__x{
+  flex:none; display:grid; place-items:center; width:26px; height:26px;
+  background:none; border:0; border-radius:7px; color:var(--muted); cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.bot__x:hover{background:rgba(255,255,255,.08); color:var(--text)}
+
+/* One segment a question, filling as they are answered. */
+.bot__bars{display:flex; gap:5px; padding:0 13px 11px}
+.bot__bar{flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,.13); transition:background .2s}
+.bot__bar.is-on{background:var(--accent)}
+
+.bot__log{flex:1; overflow-y:auto; padding:0 13px 12px}
+.bot__intro{text-align:center; padding:4px 0 14px}
+.bot__face{
+  display:grid; place-items:center; width:44px; height:44px; margin:0 auto 9px;
+  border-radius:50%; background:var(--accent); color:var(--accent-ink);
+}
+.bot__title{margin:0; font-size:14.5px; font-weight:650; color:var(--text)}
+.bot__sub{margin:3px 0 0; font-size:12px; color:var(--muted)}
+
+/* What it asks, and what the student answered: the two sides of the transcript. */
+.bot__ask{
+  margin:0 0 9px; max-width:88%; width:fit-content;
+  padding:10px 12px; border-radius:12px 12px 12px 4px;
+  background:var(--line); color:var(--text); font-size:12.5px; line-height:1.45;
+}
+.bot__said{
+  margin:0 0 11px auto; width:fit-content;
+  padding:5px 13px; border-radius:999px;
+  background:var(--accent); color:var(--accent-ink); font-size:12.5px; font-weight:650;
+}
+.bot__nudge{margin:-3px 0 9px; font-size:11.5px; color:var(--danger); line-height:1.4}
+
+.bot__chips{display:flex; gap:7px; margin-top:2px}
+.bot__chip{
+  flex:1; padding:8px 0; border-radius:9px; cursor:pointer;
+  background:none; border:1px solid var(--accent); color:var(--accent);
+  font-size:13px; font-weight:600; font-family:inherit;
+  transition:background .15s, color .15s;
+}
+.bot__chip:hover{background:var(--accent); color:var(--accent-ink)}
+
+/* The read-back. A table, because three numbers in a column are checked at a glance
+   in a way three numbers in a sentence are not. */
+.bot__sum{
+  margin-top:2px; border:1px solid var(--line); border-radius:11px;
+  background:rgba(0,0,0,.18); overflow:hidden;
+}
+.bot__row{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:11px 14px; border-bottom:1px solid var(--line);
+}
+.bot__row:last-child{border-bottom:0}
+.bot__rowname{font-size:12.5px; color:var(--text)}
+.bot__rownum{font-size:13px; font-weight:700; color:var(--accent)}
+/* The same table, used again to list what was actually added: name on the left,
+   code on the right where the count sits in the other one. */
+.bot__rowcode{font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap}
+
+/* Takes the box's place along the bottom once there is nothing left to answer.
+   Both of these carry their own display, which outranks what the hidden attribute
+   asks for, so each needs telling again -- marking them hidden in script is not by
+   itself enough to put them away. */
+.bot__foot[hidden],
+.bot__acts[hidden]{display:none}
+.bot__acts{display:flex; gap:8px; align-items:center; padding:10px 13px 13px}
+.bot__change{
+  flex:none; padding:10px 16px; border-radius:10px; cursor:pointer; font-family:inherit;
+  background:rgba(255,255,255,.07); border:1px solid var(--line);
+  color:var(--text); font-size:12.5px;
+  transition:background .15s, border-color .15s;
+}
+.bot__change:hover{background:rgba(255,255,255,.12); border-color:var(--line-2)}
+.bot__pick{
+  flex:1; padding:10px 12px; border-radius:10px; cursor:pointer; font-family:inherit;
+  background:var(--accent); color:var(--accent-ink); border:0;
+  font-size:12.5px; font-weight:650;
+  transition:transform .15s;
+}
+.bot__pick:hover{transform:translateY(-1px)}
+
+.bot__foot{
+  display:flex; gap:8px; align-items:center;
+  padding:10px 13px 13px; border-top:1px solid rgba(255,255,255,.07);
+}
+.bot__in{
+  flex:1; min-width:0; padding:9px 12px; border-radius:10px;
+  background:rgba(0,0,0,.22); border:1px solid var(--line);
+  color:var(--text); font-size:12.5px; font-family:inherit;
+}
+.bot__in::placeholder{color:var(--muted-2)}
+.bot__in:focus{outline:none; border-color:var(--accent)}
+.bot__go{
+  flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:50%;
+  background:var(--accent); color:var(--accent-ink); border:0; cursor:pointer;
+  transition:transform .15s;
+}
+.bot__go:hover{transform:translateY(-1px)}
+
+/* Desktop only, the same as the button that opens it. */
+@media (max-width:640px){
+  .bot{display:none}
 }
 .dock__left{display:flex; flex-direction:column; align-items:flex-start; gap:3px; margin-right:6px}
 .dock__counts{display:flex; align-items:baseline; gap:7px}
@@ -455,10 +622,31 @@ hr{border:0}
 .secthead .nav{width:26px; height:26px; border-radius:50%; border:0; background:var(--accent); color:var(--accent-ink); cursor:pointer; font-size:13px; line-height:1}
 .secthead .nav[disabled]{opacity:.3; cursor:not-allowed}
 .sectsub{color:var(--muted); font-size:12.5px; letter-spacing:.4px; text-transform:uppercase; margin:6px 0 16px}
-.kindtabs{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px}
-.kindtab{padding:7px 16px; border-radius:8px; border:0; background:var(--panel); cursor:pointer; font-size:14px; font-weight:600}
+/* One frame holding both, so the pair reads as two places to be rather than two
+   loose buttons with a gap -- a student skipped the second one when it looked like a
+   label sitting beside the first. */
+.kindtabs{display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap;
+  background:rgba(0,0,0,.3); border-radius:12px; padding:4px; margin-bottom:16px}
+.kindtab{padding:7px 17px; border-radius:9px; border:0; background:transparent;
+  color:var(--text); cursor:pointer; font-size:14px; font-weight:600; font-family:inherit}
+.kindtab:hover{background:rgba(255,255,255,.07)}
 .kindtab.is-on{background:var(--accent); color:var(--accent-ink)}
-.kindhint{color:var(--muted); font-size:13px}
+/* A tab that has settled reads "\2713 Lecture L2" and steps back in weight; the one
+   still wanting an answer keeps the count, so an unanswered tab is the loud one. */
+.kindtab.is-set{color:var(--ok)}
+.kindtab.is-set.is-on{background:var(--accent); color:var(--accent-ink)}
+.kindtab__tick{margin-right:6px; font-weight:800}
+/* Tabs on the left, what the course needs on the right, so neither pushes the sections
+   further down the dialog than they were. */
+.secttop{display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:16px}
+.secttop .kindtabs{flex:0 0 auto; margin-bottom:0}
+/* Wide enough that three codes still sit on one line, which is the common worst case:
+   only four courses this semester ask for more than three. */
+.secttop .rel{flex:0 1 clamp(240px, 38%, 400px); margin-top:0; padding:11px 14px; gap:7px}
+.secttop .rel__row{grid-template-columns:auto 1fr; gap:10px; font-size:13px}
+/* The footer says where the course stands, next to the button that closes on it. */
+.sectsay{margin:0; text-align:right; color:var(--muted); font-size:13.5px}
+.sectsay__hit{color:var(--accent); font-weight:650}
 .sections{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; justify-content:center}
 .sect{
   border-radius:var(--radius-sm); padding:14px; cursor:pointer; text-align:left;
@@ -470,19 +658,18 @@ hr{border:0}
 .sect.is-on .sect__pick{border-color:var(--accent-ink); background:radial-gradient(circle, var(--accent-ink) 0 4px, transparent 4px)}
 .sect__who{font-size:12.5px; line-height:1.35; opacity:.85}
 .sect__when{font-size:13px; font-weight:600}
-.sect__days{display:flex; gap:4px; flex-wrap:wrap}
-.day{font-size:10.5px; padding:3px 7px; border-radius:5px; background:rgba(255,255,255,.12); color:var(--muted)}
-.day.is-on{background:#4e9e74; color:#fff}
-.sect.is-on .day{background:rgba(0,0,0,.12); color:rgba(0,0,0,.45)}
-.sect.is-on .day.is-on{background:#4e9e74; color:#fff}
-.sectmsg{text-align:center; color:var(--muted); font-size:14px; margin-top:16px}
 .rel{margin-top:22px; background:rgba(255,255,255,.05); border-radius:var(--radius-sm); padding:14px 16px; display:grid; gap:10px}
 .rel__row{display:grid; grid-template-columns:110px 1fr; gap:12px; align-items:center; font-size:14px}
+.rel__row > span:last-child{display:block; line-height:1.9}
 .rel__k{color:var(--muted)}
-.tagcode{display:inline-block; font-size:12px; padding:3px 9px; border-radius:6px; background:rgba(255,255,255,.12); margin:2px 4px 2px 0}
+.tagcode{display:inline-block; font-size:12px; padding:3px 9px; border-radius:6px; background:rgba(255,255,255,.12); margin:2px 4px 2px 0; white-space:nowrap}
 .tagcode--ok{background:rgba(127,209,166,.2); color:#9fe3c0}
 .rel__note{font-size:11.5px; color:var(--muted)}
-.sectfoot{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:20px; flex-wrap:wrap}
+/* Code first, because that is what a student checks against their transcript, then the
+   name so they do not have to look it up. They run along one line and only drop to the
+   next when the line will not hold them, rather than taking a row each by default. */
+
+.sectfoot{display:flex; justify-content:flex-end; align-items:center; gap:14px; margin-top:20px; flex-wrap:wrap}
 
 /* exam calendar */
 /* The exam window as a grid: a column a day, a row for each half of the day the
@@ -754,9 +941,7 @@ hr{border:0}
   background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
   font-size:15px; font-weight:700; letter-spacing:.3px; color:var(--text);
 }
-.legend__tag{font-size:15px; font-weight:700; letter-spacing:.3px; color:var(--text)}
 .legend__text{font-size:14px; line-height:1.45; color:#cfd3e2}
-.legend__rule{height:1px; background:rgba(255,255,255,.14); margin:3px 0}
 .legend__note{margin:2px 0 1px; font-size:12px; line-height:1.5; color:var(--muted)}
 
 /* ============ what the degree asks for ============ */
@@ -789,8 +974,17 @@ hr{border:0}
   .clash__title{padding-right:34px; font-size:23px}
   .dots{top:12px; right:10px; width:42px; height:42px}
   .menu{top:62px; right:10px; left:10px; width:auto}
-  .req__row{flex-direction:column; gap:2px}
-  .req__name{flex-wrap:wrap}
+  /* Label and figure on one line. Stacked, the four rows alone ran to 200px and the
+     dialog to 562px of an 812px screen, for text that fits across easily: the longest
+     value in the bulletin is "4 (at least) \u00b7 15 units", and even beside the longest
+     label it leaves room to spare. wrap is the safety net, so a longer pattern in some
+     future bulletin drops its figure to the next line rather than losing it. */
+  .req__row{flex-direction:row; flex-wrap:wrap; gap:3px 14px; padding:8px 0}
+  .req__name{flex-wrap:wrap; margin-bottom:8px}
+  .req__card{padding:13px 15px}
+  .req__intro{margin-bottom:12px; font-size:13px}
+  .req__held{margin-top:10px}
+  .req__source{margin-top:11px}
 }
 
 /* The core courses still waiting on a section choice, listed in the gate that holds
@@ -1323,6 +1517,11 @@ hr{border:0}
   .card__row{margin-top:6px; gap:7px; font-size:13.5px; flex-wrap:nowrap}
   .card__row .card__flag{order:0; margin-top:0; font-size:10.5px; padding:3px 8px;
     min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  /* The named pills go: this row does not wrap, and a course title here would push the
+     code or the units off the card. The short pill takes their place, one of it however
+     many exams collide, and the exam calendar carries the detail. */
+  .card__flag--named{display:none}
+  .card__flag--brief{display:inline-flex}
   /* Neither the code nor the units give ground: squeezed, the code broke across two
      lines inside its own pill-less span and took the card's height with it. The badge
      is the only thing here that may be cut short, and it is the one that can spare it. */
@@ -1476,8 +1675,36 @@ hr{border:0}
     padding-bottom:calc(16px + env(safe-area-inset-bottom));
     animation:sheetup .28s cubic-bezier(.22,.68,.3,1);
   }
-  .sections{grid-template-columns:1fr}
+  /* Two across. One per row meant a course with seven practicals scrolled most of a
+     screen before the last one; side by side they are read at a glance, as on a laptop.
+     A little less padding and gap so each still holds its slot line without breaking. */
+  .sections{grid-template-columns:1fr 1fr; gap:10px}
+  .sect{padding:12px 11px; gap:5px}
+  .sect__id{font-size:15px}
+  .sect__when{font-size:12.5px}
   .rel__row{grid-template-columns:90px 1fr}
+  /* No room for two columns, so the panel goes back under the tabs, and the footer
+     line takes its own full-width row rather than squeezing against Done. */
+  /* Tabs, then the sections, then the prerequisite underneath. display:contents lifts
+     the tabs and the panel out of their row so all four can be ordered as one column;
+     head and sub keep the default order of 0 and stay on top. */
+  .sectwrap{display:flex; flex-direction:column}
+  .secttop{display:contents}
+  /* align-self, because a flex column stretches its items by default: that is what made
+     a single Lectures tab, and a bare "None.", each claim the full width of the dialog.
+     The sections keep stretching -- they are a two-column grid and want the room. */
+  .secttop .kindtabs{order:1; margin-bottom:12px; align-self:flex-start}
+  .sections{order:2}
+  .secttop .rel{order:3; margin-top:16px; margin-bottom:2px; align-self:flex-start; max-width:100%}
+  .sectfoot{order:4}
+  .secttop .rel__row{grid-template-columns:90px 1fr}
+  .sectsay{margin:0; flex:1 1 140px; text-align:left}
+  /* A dialog's footer button is the one thing in it a finger has to hit, and at 15px
+     type with 12px of padding it was under the size a thumb reliably finds. The section
+     dialog keeps its Done in .sectfoot rather than .modal__foot, so both are named here
+     to stop the two drifting apart again. */
+  .modal__foot .btn,
+  .sectfoot .btn{padding:14px 30px; font-size:16.5px; min-height:50px; border-radius:12px}
   /* Narrower labels and days, so more than one day of the exam week is in view at a
      time; the row titles stay pinned while the rest scrolls. */
   .excode{display:none}
