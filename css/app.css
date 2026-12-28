@@ -1691,8 +1691,11 @@ hr{border:0}
   .secttop .rel__row{grid-template-columns:90px 1fr}
   .sectsay{margin:0; flex:1 1 140px; text-align:left}
   /* A dialog's footer button is the one thing in it a finger has to hit, and at 15px
-     type with 12px of padding it was under the size a thumb reliably finds. */
-  .modal__foot .btn{padding:14px 30px; font-size:16.5px; min-height:50px; border-radius:12px}
+     type with 12px of padding it was under the size a thumb reliably finds. The section
+     dialog keeps its Done in .sectfoot rather than .modal__foot, so both are named here
+     to stop the two drifting apart again. */
+  .modal__foot .btn,
+  .sectfoot .btn{padding:14px 30px; font-size:16.5px; min-height:50px; border-radius:12px}
   /* Narrower labels and days, so more than one day of the exam week is in view at a
      time; the row titles stay pinned while the rest scrolls. */
   .excode{display:none}
