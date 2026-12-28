@@ -57,9 +57,11 @@ export function blockedByPins() {
 
   openModal(close => el('div', {}, [
     el('h3', { class: 'clash__title' }, 'Pick your core sections first'),
-    el('p', {}, 'Please select or pick up your lectures and practicals of these core '
-      + 'courses. Then only we will be able to analyze the free slots, and we will be '
-      + 'able to take the electives properly.'),
+    /* The reason the gate exists is worth one line, not four: the student is held up,
+       and the list below says exactly which courses are holding them. The wording is
+       the first-run window's, so the instruction a student met on arriving is the one
+       they meet again here. */
+    el('p', {}, 'Choose the ERP-allotted lectures and practicals for core courses.'),
     el('div', { class: 'pins' }, waiting.map(w => el('div', { class: 'pins__row' }, [
       el('span', { class: 'pins__code' }, w.code),
       el('span', { class: 'pins__title' }, w.title),
