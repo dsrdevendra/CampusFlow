@@ -82,9 +82,27 @@ function restart() {
   draw();
 }
 
-/** The closing summary, once all three have been answered. */
-const summary = () =>
-  QUESTIONS.map(q => `${answers[q.key]} ${WORD[q.key]}`).join(', ').replace(/, ([^,]*)$/, ' and $1');
+const LABEL = {
+  huel: 'Humanities electives',
+  del:  'Discipline electives',
+  open: 'Open electives'
+};
+
+/* What the student asked for, read back as a table rather than a sentence. Three
+   numbers in a row are easier to check at a glance than three numbers in prose, and
+   checking is the whole point of showing them again before anything is chosen. */
+const summaryCard = () => el('div', { class: 'bot__sum' },
+  QUESTIONS.map(q => el('div', { class: 'bot__row' }, [
+    el('span', { class: 'bot__rowname' }, LABEL[q.key]),
+    el('span', { class: 'bot__rownum' }, String(answers[q.key]))
+  ])));
+
+/* Nothing is chosen yet. This is where the picker will hook in: it has the three
+   counts in `answers` and the branch on hand, and everything else it needs -- the
+   pools, what fits, the cap -- the app already knows. */
+function choose() {
+  /* deliberately empty until the picker exists */
+}
 
 function draw() {
   if (!panel) return;
@@ -109,10 +127,8 @@ function draw() {
   });
 
   if (done()) {
-    rows.push(el('p', { class: 'bot__ask' },
-      `Thanks — ${summary()}. Finding ones that fit your week comes next.`));
-    rows.push(el('div', { class: 'bot__again' },
-      el('button', { class: 'bot__restart', type: 'button', onclick: restart }, 'Start again')));
+    rows.push(el('p', { class: 'bot__ask' }, "All set! Here's what you want this semester:"));
+    rows.push(summaryCard());
   } else {
     if (nudge) rows.push(el('p', { class: 'bot__nudge' }, nudge));
     rows.push(el('div', { class: 'bot__chips' },
@@ -126,12 +142,14 @@ function draw() {
 
   // The header counts questions, and the bars under it fill as they are answered.
   panel.querySelector('.bot__step').textContent =
-    done() ? 'All three answered' : `Question ${step + 1} of ${QUESTIONS.length}`;
+    done() ? 'All done' : `Question ${step + 1} of ${QUESTIONS.length}`;
   [...panel.querySelectorAll('.bot__bar')].forEach((b, i) =>
     b.classList.toggle('is-on', done() || i <= step));
 
-  // Nothing left to type once every question has an answer.
+  /* One or the other along the bottom: the box while there is a question standing,
+     the two actions once there is not. */
   panel.querySelector('.bot__foot').hidden = done();
+  panel.querySelector('.bot__acts').hidden = !done();
 }
 
 function onKey(e) {
@@ -201,7 +219,14 @@ export function openBot() {
     el('div', { class: 'bot__bars', 'aria-hidden': 'true' },
       QUESTIONS.map(() => el('span', { class: 'bot__bar' }))),
     el('div', { class: 'bot__log' }),
-    foot
+    foot,
+    /* Change walks the three questions again from the start rather than stepping back
+       one: there are only three, and re-answering them all is quicker than working out
+       which one was wrong. */
+    el('div', { class: 'bot__acts', hidden: true }, [
+      el('button', { class: 'bot__change', type: 'button', onclick: restart }, 'Change'),
+      el('button', { class: 'bot__pick', type: 'button', onclick: choose }, 'Choose my electives')
+    ])
   ]);
 
   document.body.append(panel);

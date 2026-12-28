@@ -301,13 +301,41 @@ hr{border:0}
 }
 .bot__chip:hover{background:var(--accent); color:var(--accent-ink)}
 
-.bot__again{display:flex; justify-content:center; padding-top:4px}
-.bot__restart{
-  padding:7px 15px; border-radius:9px; cursor:pointer; font-family:inherit;
-  background:none; border:1px solid var(--line-2); color:var(--muted); font-size:12.5px;
-  transition:border-color .15s, color .15s;
+/* The read-back. A table, because three numbers in a column are checked at a glance
+   in a way three numbers in a sentence are not. */
+.bot__sum{
+  margin-top:2px; border:1px solid var(--line); border-radius:11px;
+  background:rgba(0,0,0,.18); overflow:hidden;
 }
-.bot__restart:hover{border-color:var(--accent); color:var(--accent)}
+.bot__row{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:11px 14px; border-bottom:1px solid var(--line);
+}
+.bot__row:last-child{border-bottom:0}
+.bot__rowname{font-size:12.5px; color:var(--text)}
+.bot__rownum{font-size:13px; font-weight:700; color:var(--accent)}
+
+/* Takes the box's place along the bottom once there is nothing left to answer.
+   Both of these carry their own display, which outranks what the hidden attribute
+   asks for, so each needs telling again -- marking them hidden in script is not by
+   itself enough to put them away. */
+.bot__foot[hidden],
+.bot__acts[hidden]{display:none}
+.bot__acts{display:flex; gap:8px; align-items:center; padding:10px 13px 13px}
+.bot__change{
+  flex:none; padding:10px 16px; border-radius:10px; cursor:pointer; font-family:inherit;
+  background:rgba(255,255,255,.07); border:1px solid var(--line);
+  color:var(--text); font-size:12.5px;
+  transition:background .15s, border-color .15s;
+}
+.bot__change:hover{background:rgba(255,255,255,.12); border-color:var(--line-2)}
+.bot__pick{
+  flex:1; padding:10px 12px; border-radius:10px; cursor:pointer; font-family:inherit;
+  background:var(--accent); color:var(--accent-ink); border:0;
+  font-size:12.5px; font-weight:650;
+  transition:transform .15s;
+}
+.bot__pick:hover{transform:translateY(-1px)}
 
 .bot__foot{
   display:flex; gap:8px; align-items:center;
