@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Cloudflare: local cache holding the account id and project name
+.wrangler/
+
+# Machine-local Claude Code permissions (launch.json is kept, it's project config)
+.claude/settings.local.json
+
+# Build output -- regenerated from source by tools/build.sh, so never committed
+dist/
+
+# Just in case
+node_modules/
+*.log

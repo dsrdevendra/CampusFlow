@@ -1,0 +1,245 @@
+{
+ "source": "Academic-Bulletin-2025-26.pdf, pages 205-232 and the twinning footnotes",
+ "note": "Discipline electives are per programme. Open and humanities electives are the same for every branch. Counts marked as a minimum are printed that way in the bulletin: there the unit total binds, not the number of courses.",
+ "caution": "Read from the BITS Pilani bulletin. Check against a Dubai handbook before treating these as final.",
+ "openElectives": 5,
+ "humanitiesElectives": 3,
+ "byBranch": {
+  "A1": {
+   "name": "B.E. Chemical",
+   "bulletin": [
+    "B.E. Chemical"
+   ],
+   "del": 5,
+   "delUnits": 15,
+   "delIsMin": false
+  },
+  "A2": {
+   "name": "B.E. Civil",
+   "bulletin": [
+    "B.E. Civil"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "A3": {
+   "name": "B.E. Electrical & Electronics",
+   "bulletin": [
+    "B.E. Electrical & Electronics"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "A4": {
+   "name": "B.E. Mechanical",
+   "bulletin": [
+    "B.E. Mechanical"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "A5": {
+   "name": "B.Pharm.",
+   "bulletin": [
+    "B. Pharm."
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "A7": {
+   "name": "B.E. Computer Science",
+   "bulletin": [
+    "B.E. Computer Science"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "A8": {
+   "name": "B.E. Electronics and Instrumentation",
+   "bulletin": [
+    "B.E. Electronics and Instrumentation"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "A9": {
+   "name": "B.E. Biotechnology",
+   "bulletin": [
+    "B.E. Biotechnology"
+   ],
+   "del": 5,
+   "delUnits": 15,
+   "delIsMin": false
+  },
+  "AA": {
+   "name": "B.E. Electronics and Communication",
+   "bulletin": [
+    "B.E. Electronics & Communication"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "AB": {
+   "name": "B.E. Manufacturing",
+   "bulletin": [
+    "B.E. Manufacturing"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "AC": {
+   "name": "B.E. Electronics and Computer Engineering",
+   "bulletin": [
+    "B.E. Electronics & Computer Engineering"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "AD": {
+   "name": "B.E. Mathematics and Computing",
+   "bulletin": [
+    "B.E. Mathematics and Computing"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "AE": {
+   "name": "B.E. Architectural and Urban Engineering",
+   "bulletin": [
+    "B.E. Architecture and Urban Engineering"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "AF": {
+   "name": "B.E. Chemical with specialization in Energy, Environment and Sustainability",
+   "bulletin": [
+    "B.E. Chemical with Specialization in Energy"
+   ],
+   "del": 5,
+   "delUnits": 15,
+   "delIsMin": false
+  },
+  "AG": {
+   "name": "B.E. Mechanical with specialization in Aerospace",
+   "bulletin": [
+    "B.E. Mechanical with Specialization in Aerospace"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "AH": {
+   "name": "B.E. Biotechnology with specialization in Applied Molecular Biology",
+   "bulletin": [
+    "B.E. Biotechnology with Specialization in Applied"
+   ],
+   "del": 5,
+   "delUnits": 15,
+   "delIsMin": false
+  },
+  "AJ": {
+   "name": "B.E. Environmental and Sustainability Engineering",
+   "bulletin": [
+    "B.E. Environmental and Sustainability Engineering"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "B1": {
+   "name": "M.Sc. Biological Sciences",
+   "bulletin": [
+    "M.Sc. Biological Sciences"
+   ],
+   "del": 4,
+   "delUnits": 15,
+   "delIsMin": true
+  },
+  "B2": {
+   "name": "M.Sc. Chemistry",
+   "bulletin": [
+    "M.Sc. Chemistry"
+   ],
+   "del": 4,
+   "delUnits": 12,
+   "delIsMin": false
+  },
+  "B3": {
+   "name": "M.Sc. Economics",
+   "bulletin": [
+    "M.Sc. Economics"
+   ],
+   "del": 6,
+   "delUnits": 18,
+   "delIsMin": false
+  },
+  "B4": {
+   "name": "M.Sc. Mathematics",
+   "bulletin": [
+    "M.Sc. Mathematics"
+   ],
+   "del": 5,
+   "delUnits": 15,
+   "delIsMin": false
+  },
+  "B5": {
+   "name": "M.Sc. Physics",
+   "bulletin": [
+    "M.Sc. Physics"
+   ],
+   "del": 4,
+   "delUnits": 15,
+   "delIsMin": true
+  },
+  "B6": {
+   "name": "M.Sc. Physics with specialization in Space Science and Technology",
+   "bulletin": [
+    "M.Sc. Physics specialization in Space Science and"
+   ],
+   "del": 4,
+   "delUnits": 15,
+   "delIsMin": true
+  },
+  "B7": {
+   "name": "M.Sc. Semiconductor and Nanoscience",
+   "bulletin": [
+    "M.Sc. Semiconductor and Nanoscience"
+   ],
+   "del": 4,
+   "delUnits": 15,
+   "delIsMin": true
+  },
+  "C2": {
+   "name": "M.Sc. General Studies",
+   "bulletin": [
+    "M.Sc. General Studies \u2013 Communication and Media",
+    "M.Sc. General Studies \u2013 Development Studies Stream"
+   ],
+   "del": 5,
+   "delUnits": 15,
+   "delIsMin": false,
+   "delMax": 7
+  },
+  "C8": {
+   "name": "Bachelor of Business Administration (Honours)",
+   "bulletin": [
+    "Bachelor of Business Administration (Honours)"
+   ],
+   "del": 6,
+   "delUnits": 18,
+   "delIsMin": false
+  }
+ }
+}

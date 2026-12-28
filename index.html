@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Build a clash-free timetable: enter your ID, your core courses load automatically, add electives, pick sections, generate.">
+<meta name="theme-color" content="#2b2e3f">
+<title>Timetable Generator</title>
+
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- What a chat app shows when a student sends the link on. The picture is the
+     timetable and nothing else: no name, no logo, none of the background doodles.
+     It cannot be the sender's own week -- a share link keeps the picks after the
+     '#', and that part never reaches a server, so nothing serving this preview can
+     read it. The URLs must be absolute, or WhatsApp will not fetch them; tools/
+     build.sh rewrites the host when SITE_URL names a different one. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Timetable Generator">
+<meta property="og:url" content="https://bpdctt.pages.dev/">
+<meta property="og:title" content="Timetable Generator">
+<meta property="og:description" content="Clash-free timetables for BITS Pilani Dubai. Enter your ID, pick your sections, generate.">
+<meta property="og:image" content="https://bpdctt.pages.dev/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A week of classes laid out Monday to Friday">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="data/meta.json?v=52279a110a" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/app.css?v=52279a110a">
+<!-- build:start -->
+<meta name="build" content="52279a110a">
+<script type="importmap">
+{
+  "imports": {
+    "./js/data.js": "./js/data.js?v=52279a110a",
+    "./js/dom.js": "./js/dom.js?v=52279a110a",
+    "./js/fit.js": "./js/fit.js?v=52279a110a",
+    "./js/id.js": "./js/id.js?v=52279a110a",
+    "./js/main.js": "./js/main.js?v=52279a110a",
+    "./js/share.js": "./js/share.js?v=52279a110a",
+    "./js/solver.js": "./js/solver.js?v=52279a110a",
+    "./js/state.js": "./js/state.js?v=52279a110a",
+    "./js/ui/courses.js": "./js/ui/courses.js?v=52279a110a",
+    "./js/ui/dropdown.js": "./js/ui/dropdown.js?v=52279a110a",
+    "./js/ui/exams.js": "./js/ui/exams.js?v=52279a110a",
+    "./js/ui/examshot.js": "./js/ui/examshot.js?v=52279a110a",
+    "./js/ui/guide.js": "./js/ui/guide.js?v=52279a110a",
+    "./js/ui/limit.js": "./js/ui/limit.js?v=52279a110a",
+    "./js/ui/menu.js": "./js/ui/menu.js?v=52279a110a",
+    "./js/ui/picker.js": "./js/ui/picker.js?v=52279a110a",
+    "./js/ui/pins.js": "./js/ui/pins.js?v=52279a110a",
+    "./js/ui/sections.js": "./js/ui/sections.js?v=52279a110a",
+    "./js/ui/snapshot.js": "./js/ui/snapshot.js?v=52279a110a",
+    "./js/ui/timetable.js": "./js/ui/timetable.js?v=52279a110a"
+  }
+}
+</script>
+<!-- build:end -->
+</head>
+<body>
+<div class="doodles" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- ───────────── Landing ───────────── -->
+  <section class="screen is-active" id="screen-landing">
+    <div class="landing">
+      <h1 class="landing__title">Timetable Generator</h1>
+      <p class="landing__sem" id="sem-landing"></p>
+      <label class="idlabel" for="id-input">Enter your BITS ID</label>
+      <form class="idbar" id="id-form" autocomplete="off">
+        <span class="idbar__badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5 3h14v16l-7-4-7 4V3z" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <input class="idbar__input" id="id-input" name="id" type="text" inputmode="text"
+               placeholder="Enter your BITS ID" aria-label="Your BITS ID number" spellcheck="false" required>
+        <button class="idbar__go" id="id-go" type="submit" aria-label="Continue">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2v6z"/></svg>
+        </button>
+      </form>
+      <p class="landing__error" id="id-error" role="alert" hidden></p>
+      <button class="linkish" id="reset-data" type="button">Showing old courses? Reset saved data</button>
+    </div>
+  </section>
+
+  <!-- ───────────── Courses ───────────── -->
+  <section class="screen" id="screen-courses">
+    <button class="back" data-nav="landing" type="button" aria-label="Back">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    </button>
+
+    <div class="topright">
+      <!-- The same two numbers the footer carries on a laptop. The footer's copy is
+           not drawn on a phone, so this takes that corner instead. -->
+      <p class="topcount"><span class="topcount__num" id="top-courses">0</span> Courses <span
+         class="topcount__dot" aria-hidden="true">·</span> <span class="topcount__num"
+         id="top-units">0</span> Units</p>
+      <button class="dots" id="menu-open" type="button" aria-label="More" aria-haspopup="menu"
+              aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+          <circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="page page--courses">
+      <header class="pagehead">
+        <h2 class="pagehead__title">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>
+          Your Courses
+        </h2>
+        <p class="pagehead__meta" id="updated-on"></p>
+      </header>
+
+      <h3 class="group" id="cdc-head">Core Courses</h3>
+      <div class="cards" id="cdc-cards"></div>
+      <!-- A final-year student has none of these. Rather than a heading over nothing,
+           an apology under it and a choice they can make from the picker anyway, the
+           whole block becomes this one line. -->
+      <p class="nocdc" id="cdc-empty" hidden>No core courses registered for this year, this semester.</p>
+      <p class="notrunning" id="cdc-missing" hidden></p>
+      <div id="cdc-choices"></div>
+
+      <h3 class="group">Electives</h3>
+      <div class="cards" id="extra-cards">
+        <button class="addbox" id="btn-add" type="button">
+          <span class="addbox__plus" aria-hidden="true">+</span>
+          <span class="addbox__text">Add More Courses</span>
+        </button>
+      </div>
+
+      <!-- Off the screen, not out of the app: the body below still renders, and
+           warnCompre still defaults on, so same-day exams are still flagged. Dropping
+           the hidden attribute is the whole of putting it back. -->
+      <details class="prefs" id="prefs" hidden>
+        <summary class="prefs__summary">
+          <span class="prefs__caret" aria-hidden="true">▾</span> Preferences
+          <span class="prefs__chips" id="prefs-chips"></span>
+        </summary>
+        <div class="prefs__body" id="prefs-body"></div>
+      </details>
+    </div>
+
+    <div class="dock">
+      <div class="dock__left">
+        <div class="dock__counts">
+          <span class="dock__num" id="count-courses">0</span><span class="dock__lbl">Courses</span>
+          <span class="dock__num" id="count-units">0</span><span class="dock__lbl">Units</span>
+        </div>
+        <!-- Hidden the way Preferences is, and for the same reason: the cap is still
+             enforced at Generate, so nothing here is load-bearing. -->
+        <p class="dock__rule" id="dock-rule" hidden>
+          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor"
+            d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 4.6a1.3 1.3 0 110 2.6 1.3 1.3 0 010-2.6zM13.2 17h-2.4v-6.4h2.4V17z"/></svg>
+          <span>A semester allows <b>8 courses</b> and <b>25 units</b> at most.</span>
+        </p>
+      </div>
+      <div class="dock__acts">
+        <button class="btn btn--ghost" id="btn-exams" type="button">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>
+          </svg>
+          Exam calendar
+        </button>
+        <button class="btn btn--ghost dock__add" id="btn-add-dock" type="button">
+          <span class="dock__plus" aria-hidden="true">+</span>Add More Courses
+        </button>
+        <button class="btn btn--primary" id="btn-generate" type="button">Generate Timetable</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Timetable ───────────── -->
+  <section class="screen" id="screen-timetable">
+    <div class="ttshell">
+      <!-- Everything that is not the week itself lives on this bar, so the grid below
+           gets the whole window rather than sharing it with headings and buttons. -->
+      <header class="ttbar">
+        <button class="back back--bar" data-nav="courses" type="button" aria-label="Back to courses">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="ttbar__main">
+        <p class="ttbar__counts">
+          <span class="ttbar__num" id="tt-courses">0</span><span class="ttbar__lbl">Courses</span>
+          <span class="ttbar__num" id="tt-units">0</span><span class="ttbar__lbl">Units</span>
+        </p>
+        <div class="ttbar__acts">
+          <button class="btn btn--soft" id="btn-exams-2" type="button">Exam calendar</button>
+          <button class="btn btn--primary" id="btn-save" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4h12a1 1 0 011 1v15l-7-4-7 4V5a1 1 0 011-1z"/>
+            </svg>
+            <span class="btn__label">Save<span class="btn__more"> Timetable</span></span>
+          </button>
+          <button class="btn btn--soft" id="btn-share" type="button"><span class="btn__label">Share<span class="btn__more"> Timetable</span></span></button>
+          <button class="dots" id="menu-open-2" type="button" aria-label="More" aria-haspopup="menu"
+                  aria-expanded="false" data-controls="timetable">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/>
+            </svg>
+          </button>
+        </div>
+        </div>
+      </header>
+
+      <!-- The same setting the menu carries, brought onto the screen: on a phone a
+           student swaps between the week and the day list often enough that it should
+           not be two taps inside a menu. The two stay in step because both write the
+           one setting and applyView restyles whatever is on screen. -->
+      <div class="viewseg" role="group" aria-label="View">
+        <button class="viewseg__btn" type="button" data-view="week">Week</button>
+        <button class="viewseg__btn" type="button" data-view="list">Day by day</button>
+      </div>
+
+      <div class="ttbody">
+        <aside class="ttside">
+          <div class="ttside__panel">
+            <div class="ttside__head">
+              <span class="ttside__sem" id="sem-timetable"></span>
+            </div>
+            <div class="ttside__list" id="tt-courselist"></div>
+            <button class="ttside__add" id="btn-addcourse" type="button">
+              <span class="ttside__plus" aria-hidden="true">+</span>Add a course
+            </button>
+          </div>
+          <div class="tt__shows">
+            <label class="show show--who"><input type="checkbox" id="show-who"><span>Show Instructors</span></label>
+            <label class="show show--names"><input type="checkbox" id="show-names"><span>Show Course Name</span></label>
+            <label class="show"><input type="checkbox" id="show-ramadan"><span>Ramadan timings</span></label>
+          </div>
+        </aside>
+
+        <div class="ttmain">
+          <p class="ramnote" id="tt-ramadan" hidden></p>
+          <div class="tt__clashnote" id="tt-clashnote" hidden></div>
+          <div class="tt__scroll"><div id="tt-grid" class="tt"></div></div>
+          <!-- The same week, day by day. A phone cannot hold a six-column grid without
+               pinching it, so below 700px this takes the grid's place. -->
+          <div id="tt-list" class="ttlist" aria-label="Your week, day by day"></div>
+        </div>
+      </div>
+      <footer class="ttfoot">
+        <p class="note" id="tt-note" hidden></p>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<div id="modal-root"></div>
+
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ico-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/>
+  </symbol>
+  <symbol id="ico-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M5 4h11a2 2 0 012 2v14H7a2 2 0 01-2-2V4z"/><path d="M5 16h13"/>
+  </symbol>
+  <!-- the three-dot menu -->
+  <symbol id="ico-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M9.6 9.3a2.5 2.5 0 114.9.7c-.3 1.4-2.5 1.6-2.5 3.3"/>
+    <path d="M12 16.6h.01"/>
+  </symbol>
+  <symbol id="ico-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.6" y="5" width="18.8" height="14" rx="2.6"/>
+    <circle cx="8.9" cy="10.8" r="1.9"/>
+    <path d="M5.9 15.9c.5-1.5 1.6-2.3 3-2.3s2.5.8 3 2.3"/>
+    <path d="M14.9 10.2h3.6M14.9 13.6h3.6"/>
+  </symbol>
+  <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.2 12S5.8 5.6 12 5.6 21.8 12 21.8 12 18.2 18.4 12 18.4 2.2 12 2.2 12z"/>
+    <circle cx="12" cy="12" r="2.9"/>
+  </symbol>
+  <symbol id="ico-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.2a8.8 8.8 0 000 17.6c1.3 0 1.9-.8 1.9-1.7 0-.9-.7-1.4-.7-2.2 0-.8.6-1.4 1.5-1.4h1.6a4.5 4.5 0 004.5-4.5c0-4.3-4-7.8-8.8-7.8z"/>
+    <circle cx="7.4" cy="11.6" r="1.1" fill="currentColor" stroke="none"/>
+    <circle cx="10.2" cy="7.6" r="1.1" fill="currentColor" stroke="none"/>
+    <circle cx="14.8" cy="7.9" r="1.1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="ico-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 17v2.5h16V17"/>
+  </symbol>
+  <symbol id="ico-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 6.8h16"/>
+    <path d="M9.6 6.8V5.1a1.2 1.2 0 011.2-1.2h2.4a1.2 1.2 0 011.2 1.2v1.7"/>
+    <path d="M6.6 6.8l.8 11.6A1.7 1.7 0 009.1 20h5.8a1.7 1.7 0 001.7-1.6l.8-11.6"/>
+    <path d="M10.4 10.6v5.6M13.6 10.6v5.6"/>
+  </symbol>
+</svg>
+
+<script type="module" src="js/main.js?v=52279a110a"></script>
+</body>
+</html>

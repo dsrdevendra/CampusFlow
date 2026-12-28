@@ -1,0 +1,687 @@
+{
+ "note": "Minor programmes and the courses that count towards each. Titles here are only a fallback: the app shows the catalogue's own title for any course it can offer. Core and elective are not separated -- the PDF divides them with merged cells whose labels cannot be placed reliably against rows of uneven height, so the list is every course that counts towards the minor. A minor the PDF names but prints no table for is not offered on this campus and is left out.",
+ "source": "Minor Programme.pdf",
+ "minors": [
+  {
+   "name": "Aeronautics",
+   "req": {
+    "courses": 6,
+    "units": 18
+   },
+   "courses": [
+    {
+     "code": "AN F311",
+     "title": "Principles of Aerodynamics"
+    },
+    {
+     "code": "AN F312",
+     "title": "Aircraft Propulsion"
+    },
+    {
+     "code": "AN F313",
+     "title": "Flight Mechanics and Controls"
+    },
+    {
+     "code": "AN F314",
+     "title": "Intro duction to Flight"
+    },
+    {
+     "code": "AN F315",
+     "title": "Aircraft Structures"
+    },
+    {
+     "code": "ME F415",
+     "title": "Gas Dynamics"
+    },
+    {
+     "code": "ME F418",
+     "title": "Rocket and Spacecraft Propulsion"
+    },
+    {
+     "code": "ME F435",
+     "title": "Shape Memory Alloys: Fundamentals and Applications"
+    },
+    {
+     "code": "ME F452",
+     "title": "Composite Materials and Design"
+    },
+    {
+     "code": "ME F482",
+     "title": "Combustion"
+    },
+    {
+     "code": "ME F485",
+     "title": "Numerical Techniques for Fluid Flow & Heat Transfer"
+    },
+    {
+     "code": "EEE F242",
+     "title": "Control Systems"
+    },
+    {
+     "code": "EEE F417",
+     "title": "Computer Based Control Systems"
+    },
+    {
+     "code": "ME F376",
+     "title": "Design Project"
+    }
+   ]
+  },
+  {
+   "name": "Biomedical Engineering",
+   "req": {
+    "courses": 5,
+    "units": 15
+   },
+   "courses": [
+    {
+     "code": "BITS F418",
+     "title": "Introduction to Biomedical Engineering"
+    },
+    {
+     "code": "PHA F214",
+     "title": "Anatomy Physiology & Hygiene"
+    },
+    {
+     "code": "BIO F215",
+     "title": "Biophysi cs"
+    },
+    {
+     "code": "BITS F315",
+     "title": "Introduction to Cognitive Neuroscience"
+    },
+    {
+     "code": "CHEM F414",
+     "title": "Bio and Chemical Sensors"
+    },
+    {
+     "code": "MST F333",
+     "title": "Introduction to Biomaterials"
+    },
+    {
+     "code": "PHA F215",
+     "title": "Introduction to Molecular Biology and Immunology"
+    },
+    {
+     "code": "BITS F415",
+     "title": "Introduction to MEMS"
+    },
+    {
+     "code": "BITS F417",
+     "title": "Microfluidics and Its Application 4*"
+    },
+    {
+     "code": "BITS F441",
+     "title": "Robotics"
+    },
+    {
+     "code": "BIO G532",
+     "title": "Biostatistics and Biomodelling"
+    },
+    {
+     "code": "CS F320",
+     "title": "Foundations of Data Science"
+    },
+    {
+     "code": "EEE F420",
+     "title": "Biomedical Signal Processing"
+    },
+    {
+     "code": "EEE F435",
+     "title": "Digital Image Processing"
+    },
+    {
+     "code": "EEE/INSTR F432",
+     "title": "Medical Instrumentation"
+    },
+    {
+     "code": "ME F324",
+     "title": "Cell and Tissue Biomechanics"
+    }
+   ]
+  },
+  {
+   "name": "Computing and Intelligence",
+   "req": {
+    "courses": 6,
+    "units": 18
+   },
+   "courses": [
+    {
+     "code": "BITS F232",
+     "title": "Foundations of Data Structures and Algorithms"
+    },
+    {
+     "code": "CS F372",
+     "title": "Operating Systems"
+    },
+    {
+     "code": "CS F407",
+     "title": "Artificial intellig ence"
+    },
+    {
+     "code": "BITS F311",
+     "title": "Image Processing"
+    },
+    {
+     "code": "BITS F452",
+     "title": "Blockchain Technology"
+    },
+    {
+     "code": "BITS F459",
+     "title": "Computer Vision"
+    },
+    {
+     "code": "BITS F463",
+     "title": "Cryptography"
+    },
+    {
+     "code": "BITS F464",
+     "title": "Machine Learning"
+    },
+    {
+     "code": "CS F212",
+     "title": "Database Systems"
+    },
+    {
+     "code": "CS F213",
+     "title": "Object Oriented Pr ogramming"
+    },
+    {
+     "code": "CS F301",
+     "title": "Principles of Programming Languages"
+    },
+    {
+     "code": "CS F303",
+     "title": "Computer Networks"
+    },
+    {
+     "code": "CS F314",
+     "title": "Software Development for Portable Devices"
+    },
+    {
+     "code": "CS F315",
+     "title": "Information and Communication Technologies and Development"
+    },
+    {
+     "code": "CS F321",
+     "title": "System Secu rity"
+    },
+    {
+     "code": "CS F415",
+     "title": "Data Mining"
+    },
+    {
+     "code": "CS F437",
+     "title": "Generative Artificial Intelligence"
+    },
+    {
+     "code": "IS F311",
+     "title": "Computer Graphics"
+    },
+    {
+     "code": "IS F341",
+     "title": "Software Engineering"
+    }
+   ]
+  },
+  {
+   "name": "Data Science",
+   "req": {
+    "courses": 5,
+    "units": 15
+   },
+   "courses": [
+    {
+     "code": "BITS F464",
+     "title": "Machine Learning"
+    },
+    {
+     "code": "CS F320",
+     "title": "Foundations of Data Science"
+    },
+    {
+     "code": "MATH F432",
+     "title": "Applied statistical Methods"
+    },
+    {
+     "code": "BITS F453",
+     "title": "Computational Learning Theory"
+    },
+    {
+     "code": "BITS F454",
+     "title": "Bio - Inspired Intelligence: Algorithms and Applications"
+    },
+    {
+     "code": "BITS F459",
+     "title": "Computer Vision"
+    },
+    {
+     "code": "CS F317",
+     "title": "Reinforcement Learning"
+    },
+    {
+     "code": "CS F407",
+     "title": "Artificial Intelligence"
+    },
+    {
+     "code": "CS F415",
+     "title": "Data Mining"
+    },
+    {
+     "code": "CS F425",
+     "title": "Deep Learning"
+    },
+    {
+     "code": "CS F426",
+     "title": "Graph Mining"
+    },
+    {
+     "code": "CS F429",
+     "title": "Natural Language Processing"
+    },
+    {
+     "code": "CS F432",
+     "title": "B rain - inspired Deep Learning"
+    },
+    {
+     "code": "CS F433",
+     "title": "Computational Neuroscience"
+    },
+    {
+     "code": "CS F434",
+     "title": "Data science for Healthcare 3*"
+    },
+    {
+     "code": "CS F437",
+     "title": "Generative Artificial Intelligence"
+    },
+    {
+     "code": "CS F469",
+     "title": "Information Retrieval"
+    },
+    {
+     "code": "CS G519",
+     "title": "Social Media Analytics"
+    },
+    {
+     "code": "ME F320",
+     "title": "Engineering Optimization"
+    },
+    {
+     "code": "MATH F353",
+     "title": "Statistical Inference and applications"
+    },
+    {
+     "code": "MATH F424",
+     "title": "Applied Stochastic Processes"
+    },
+    {
+     "code": "MATH F471",
+     "title": "Nonlinear Optimization"
+    }
+   ]
+  },
+  {
+   "name": "Data Science in Climate and Health",
+   "req": {
+    "courses": 6,
+    "units": 17
+   },
+   "courses": [
+    {
+     "code": "BITS F329",
+     "title": "3*"
+    },
+    {
+     "code": "BITS F464",
+     "title": "Machine Le arning"
+    },
+    {
+     "code": "CS F320",
+     "title": "Foundations of Data Science"
+    },
+    {
+     "code": "MATH F432",
+     "title": "Applied statistical Methods"
+    },
+    {
+     "code": "CE F326",
+     "title": "Impact of Climate Change on Water"
+    },
+    {
+     "code": "CS F434",
+     "title": "Data science for Healthcare 3*"
+    },
+    {
+     "code": "GS F212",
+     "title": "Environmental Development and C limate Change"
+    },
+    {
+     "code": "MPH G510",
+     "title": "Biostatistics and Computers in Public Health"
+    }
+   ]
+  },
+  {
+   "name": "English Studies",
+   "req": {
+    "courses": 5,
+    "units": 15
+   },
+   "courses": [
+    {
+     "code": "GS F241",
+     "title": "Creative Writing"
+    },
+    {
+     "code": "HSS F337",
+     "title": "English Literary Forms and Movements"
+    },
+    {
+     "code": "GS F221",
+     "title": "Business Communication"
+    },
+    {
+     "code": "GS F244",
+     "title": "Reporting and Writing for Media"
+    }
+   ]
+  },
+  {
+   "name": "Façade Engineering",
+   "req": {
+    "courses": 5,
+    "units": 15
+   },
+   "courses": [
+    {
+     "code": "CAE F221",
+     "title": "Façade Construction and Technology"
+    },
+    {
+     "code": "CAE F222",
+     "title": "Integrated Building Façade Design"
+    },
+    {
+     "code": "CAE F223",
+     "title": "Special Project on Façade Engineering"
+    },
+    {
+     "code": "AUE F342",
+     "title": "Building Acoustics and Lighting Design"
+    },
+    {
+     "code": "AUE F421",
+     "title": "Renewable energy systems in buildings"
+    },
+    {
+     "code": "AUE F423",
+     "title": "Machine Learning in Design Optimization"
+    },
+    {
+     "code": "AUE F425",
+     "title": "Building Information Modelling"
+    },
+    {
+     "code": "CE F230",
+     "title": "Civil Engineering Materials"
+    },
+    {
+     "code": "CE F423",
+     "title": "Green Building and Energy Conservation"
+    },
+    {
+     "code": "ME F433",
+     "title": "Solar Thermal Process Engineering"
+    },
+    {
+     "code": "ME G513",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "name": "Film and Media",
+   "req": {
+    "courses": 6,
+    "units": 18
+   },
+   "courses": [
+    {
+     "code": "GS F223",
+     "title": "Introduction to Mass Communication"
+    },
+    {
+     "code": "GS F244",
+     "title": "Reporting and Writing for Media"
+    },
+    {
+     "code": "GS F322",
+     "title": "Critical Analysis of Literature and Cinema"
+    },
+    {
+     "code": "GS F224",
+     "title": "Print and Audio Visual Advertising"
+    },
+    {
+     "code": "GS F242",
+     "title": "Cultural Studies"
+    },
+    {
+     "code": "GS F321",
+     "title": "Mass Media Content and Design"
+    },
+    {
+     "code": "GS F343",
+     "title": "Short Film and Video Production"
+    },
+    {
+     "code": "HSS F332",
+     "title": "Cinematic Arts"
+    }
+   ]
+  },
+  {
+   "name": "Finance",
+   "req": {
+    "courses": 5,
+    "units": 15
+   },
+   "courses": [
+    {
+     "code": "ECON F212",
+     "title": "Fundamentals of Finance and Accounting"
+    },
+    {
+     "code": "FIN F315",
+     "title": "Financial Management"
+    },
+    {
+     "code": "ECON F241",
+     "title": "Econometric methods"
+    },
+    {
+     "code": "ECON F312",
+     "title": "Money banking and Financial ma rkets"
+    },
+    {
+     "code": "ECON F355",
+     "title": "Business Analysis & Valuation"
+    },
+    {
+     "code": "ECON F411",
+     "title": "Project Appraisal"
+    },
+    {
+     "code": "ECON F413",
+     "title": "Financial Engineering"
+    },
+    {
+     "code": "FIN F242",
+     "title": "Introduction to Financial Mathematics"
+    },
+    {
+     "code": "FIN F243",
+     "title": "Functions & Working of Stock Exchanges"
+    },
+    {
+     "code": "FIN F311",
+     "title": "Derivatives & Risk Management"
+    },
+    {
+     "code": "FIN F312",
+     "title": "Fundamentals of Taxation and Audit"
+    },
+    {
+     "code": "FIN F313",
+     "title": "Security Analysis & Portfolio Management"
+    },
+    {
+     "code": "FIN F314",
+     "title": "Investment Banking & Financial Services"
+    },
+    {
+     "code": "FIN F414",
+     "title": "Financial Risk Analytics and Management"
+    }
+   ]
+  },
+  {
+   "name": "Robotics and Automation",
+   "req": null,
+   "courses": [
+    {
+     "code": "MF F221",
+     "title": ""
+    },
+    {
+     "code": "ME F426",
+     "title": "Industry 4.0 in Manufacturing"
+    },
+    {
+     "code": "ME F432",
+     "title": "Computer Aided Manufacturing"
+    },
+    {
+     "code": "MF F311",
+     "title": "Mechatronics & Automation"
+    },
+    {
+     "code": "MSE G511",
+     "title": "Mechatronics"
+    }
+   ]
+  },
+  {
+   "name": "Semiconductor Devices and Technology",
+   "req": {
+    "courses": 5,
+    "units": 15
+   },
+   "courses": [
+    {
+     "code": "EEE F437",
+     "title": "Semiconductor Fabrication Technology"
+    },
+    {
+     "code": "EEE/ECE/INSTR/ECOM F214",
+     "title": ""
+    },
+    {
+     "code": "BITS F415",
+     "title": "Introduction to MEMS"
+    },
+    {
+     "code": "EEE/ECE/INSTR F216",
+     "title": "Electronic Devices Simulation Laboratory"
+    },
+    {
+     "code": "EEE/ECE/INSTR F423",
+     "title": "Electronic Material Design and Simulation Laboratory"
+    },
+    {
+     "code": "EEE F477",
+     "title": "Modelling of Field - Effect Nano Devices"
+    },
+    {
+     "code": "EEE G595",
+     "title": "Na noelectronics and Nanophotonics"
+    },
+    {
+     "code": "MEL G514",
+     "title": "Nanoelectronic Memories and Technology"
+    },
+    {
+     "code": "MST F331",
+     "title": "Material Characterization"
+    },
+    {
+     "code": "PHY F341",
+     "title": "Solid State Physics"
+    },
+    {
+     "code": "PHY F379",
+     "title": "Thin Film Technology"
+    }
+   ]
+  },
+  {
+   "name": "Supply Chain Analytics",
+   "req": {
+    "courses": 5,
+    "units": 15
+   },
+   "courses": [
+    {
+     "code": "BITS F455",
+     "title": "Analytics for Supply Chain"
+    },
+    {
+     "code": "MF F319",
+     "title": "Supply Chain Management"
+    },
+    {
+     "code": "MF F422",
+     "title": "Supply Chain Modelling and Empirical Analysis"
+    },
+    {
+     "code": "ME F443",
+     "title": "Quality Control Assurance and Reliability"
+    },
+    {
+     "code": "MF F321",
+     "title": "Procurement Management"
+    },
+    {
+     "code": "MF F418",
+     "title": "Lean Manufacturing"
+    },
+    {
+     "code": "MF F485",
+     "title": "Sustainable Manufacturing"
+    },
+    {
+     "code": "MATH F212",
+     "title": "Optimization"
+    },
+    {
+     "code": "ME F320",
+     "title": "Engineering Optimization"
+    },
+    {
+     "code": "MF F320",
+     "title": "Engineering Optimization"
+    },
+    {
+     "code": "MATH F242",
+     "title": "Operations Research"
+    },
+    {
+     "code": "MATH F353",
+     "title": "Statistical Inference and Applications"
+    }
+   ]
+  }
+ ]
+}

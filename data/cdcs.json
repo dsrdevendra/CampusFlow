@@ -1,0 +1,1609 @@
+{
+ "note": "Core courses per programme code, per semester of the programme: \"1\" is the first semester of year 1, \"4\" the second semester of year 2, and so on. Imported from the academic bulletin by tools/import_cdcs.py, which reads the semester straight from the bulletin's two-column pattern table.",
+ "source": "Academic-Bulletin-2025-26.pdf",
+ "bySemester": {
+  "A8": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "INSTR F211",
+    "INSTR F212",
+    "INSTR F215",
+    "INSTR F214"
+   ],
+   "4": [
+    "ECON F211",
+    "MGTS F211",
+    "INSTR F241",
+    "INSTR F242",
+    "INSTR F243",
+    "INSTR F244",
+    "BITS F225"
+   ],
+   "5": [
+    "INSTR F311",
+    "INSTR F312",
+    "INSTR F313"
+   ],
+   "6": [
+    "INSTR F341",
+    "INSTR F342",
+    "INSTR F343"
+   ]
+  },
+  "A7": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "CS F214",
+    "CS F222",
+    "CS F213",
+    "CS F215"
+   ],
+   "4": [
+    "CS F211",
+    "CS F241",
+    "CS F212",
+    "BITS F225"
+   ],
+   "5": [
+    "CS F351",
+    "CS F372",
+    "CS F301",
+    "CS F342"
+   ],
+   "6": [
+    "CS F363",
+    "CS F364",
+    "CS F303"
+   ]
+  },
+  "A5": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "ORPHA F214",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "PHA F216",
+    "BITS F102"
+   ],
+   "3": [
+    "ORPHA F241",
+    "PHA F211",
+    "BITS F219",
+    "PHA F242",
+    "PHA F217",
+    "BITS F225"
+   ],
+   "4": [
+    "BITS F111",
+    "MATH F113",
+    "PHA F215",
+    "PHA F244"
+   ],
+   "5": [
+    "PHA F311",
+    "PHA F312",
+    "PHA F313",
+    "PHA F315"
+   ],
+   "6": [
+    "PHA F341",
+    "PHA F342",
+    "PHA F343",
+    "PHA F344"
+   ]
+  },
+  "AE": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "AUE F211",
+    "AUE F212",
+    "IIAUE F213",
+    "CE F230"
+   ],
+   "4": [
+    "AUE F241",
+    "AUE F242",
+    "AUE F243",
+    "BITS F225"
+   ],
+   "5": [
+    "AUE F311",
+    "AUE F312",
+    "AUE F313",
+    "AUE F314"
+   ],
+   "6": [
+    "AUE F341",
+    "AUE F342",
+    "AUE F343",
+    "AUE F344"
+   ],
+   "7": [
+    "AUE F345"
+   ]
+  },
+  "A9": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "BIOT F211",
+    "BIOT F212",
+    "BIOT F215",
+    "BIOT F213",
+    "BITS F225"
+   ],
+   "4": [
+    "BIOT F241",
+    "BIOT F243",
+    "BIOT F245",
+    "BIOT F244"
+   ],
+   "5": [
+    "BIOT F311",
+    "BIOT F314"
+   ],
+   "6": [
+    "BIOT F342",
+    "BIOT F343"
+   ]
+  },
+  "AH": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "BIOT F211",
+    "BIOT F212",
+    "BIOT F215",
+    "BIOT F213",
+    "BITS F225"
+   ],
+   "4": [
+    "BIOT F241",
+    "BIOT F243",
+    "BIOT F245",
+    "BIOT F244"
+   ],
+   "5": [
+    "BIOT F311",
+    "BIOT F314"
+   ],
+   "6": [
+    "BIOT F342",
+    "BIOT F343",
+    "BIOT F344"
+   ]
+  },
+  "A1": {
+   "1": [
+    "IBITS F111",
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "IIMATH F211",
+    "CHE F211",
+    "CHE F214",
+    "CHE F213",
+    "CHE F212",
+    "BITS F225"
+   ],
+   "4": [
+    "CHE F241",
+    "CHE F242",
+    "CHE F243",
+    "CHE F244"
+   ],
+   "5": [
+    "CHE F312",
+    "CHE F313",
+    "CHE F311",
+    "CHE F314"
+   ],
+   "6": [
+    "CHE F341",
+    "CHE F342",
+    "CHE F343"
+   ]
+  },
+  "AF": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "CHE F211",
+    "CHE F214",
+    "CHE F213",
+    "CHE F212"
+   ],
+   "4": [
+    "CHE F241",
+    "CHE F242",
+    "CHE F243",
+    "CHE F244"
+   ],
+   "5": [
+    "CHE F312",
+    "CHE F313",
+    "CHE F311",
+    "CHE F314"
+   ],
+   "6": [
+    "CHE F341",
+    "CHE F342",
+    "CHE F343"
+   ]
+  },
+  "A2": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "CE F211",
+    "CE F231",
+    "CE F213",
+    "CE F230"
+   ],
+   "4": [
+    "CE F241",
+    "CE F242",
+    "CE F243",
+    "CE F244",
+    "BITS F225"
+   ],
+   "5": [
+    "CE F320",
+    "CE F312",
+    "CE F313"
+   ],
+   "6": [
+    "CE F342",
+    "CE F321",
+    "CE F343"
+   ]
+  },
+  "A3": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "EEE F211",
+    "EEE F212",
+    "EEE F215",
+    "EEE F214"
+   ],
+   "4": [
+    "EEE F241",
+    "EEE F242",
+    "EEE F243",
+    "EEE F244",
+    "BITS F225"
+   ],
+   "5": [
+    "EEE F311",
+    "EEE F313"
+   ],
+   "6": [
+    "EEE F341",
+    "EEE F342",
+    "EEE F312"
+   ]
+  },
+  "AA": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "ECE F211",
+    "ECE F212",
+    "ECE F215",
+    "ECE F214"
+   ],
+   "4": [
+    "ECE F241",
+    "ECE F242",
+    "ECE F243",
+    "ECE F244",
+    "BITS F225"
+   ],
+   "5": [
+    "ECE F311",
+    "ECE F314",
+    "ECE F434"
+   ],
+   "6": [
+    "ECE F341",
+    "ECE F343",
+    "ECE F344"
+   ]
+  },
+  "AC": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "ECOM F213",
+    "ECOM F214",
+    "ECOM F215",
+    "ECOM F222"
+   ],
+   "4": [
+    "ECOM F211",
+    "ECOM F241",
+    "ECOM F242",
+    "ECOM F243",
+    "ECOM F244",
+    "BITS F225"
+   ],
+   "5": [
+    "ECOM F313",
+    "ECOM F342",
+    "ECOM F343"
+   ],
+   "6": [
+    "ECOM F321",
+    "ECOM F462"
+   ]
+  },
+  "AJ": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "BITS F101",
+    "BITS F102"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "EEE F111",
+    "BITS K101"
+   ],
+   "3": [
+    "CHE F211",
+    "ENVS F211",
+    "ENVS F212",
+    "BITS F240",
+    "BITS F225"
+   ],
+   "4": [
+    "ENVS F221",
+    "ENVS F222",
+    "ENVS F223",
+    "ENVS F224"
+   ],
+   "5": [
+    "ENVS F311",
+    "ENVS F312",
+    "ENVS F313",
+    "ENVS F314"
+   ],
+   "6": [
+    "ENVS F321",
+    "ENVS F322",
+    "ENVS F323",
+    "ENVS F324"
+   ]
+  },
+  "AB": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "MF F211",
+    "MF F216",
+    "MF F217",
+    "MF F218"
+   ],
+   "4": [
+    "BITS F225",
+    "MF F219",
+    "MF F220",
+    "MF F221",
+    "MF F222"
+   ],
+   "5": [
+    "MF F314",
+    "MF F315",
+    "MF F316"
+   ],
+   "6": [
+    "MF F317",
+    "MF F318",
+    "MF F319",
+    "MF F320"
+   ]
+  },
+  "AD": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "MAC F211",
+    "MAC F212",
+    "MAC F213",
+    "MAC F214",
+    "BITS F225"
+   ],
+   "4": [
+    "MAC F241",
+    "MAC F242",
+    "MAC F243",
+    "MAC F244",
+    "MAC F245"
+   ],
+   "5": [
+    "MAC F311",
+    "MAC F312",
+    "MAC F313",
+    "MAC F314"
+   ],
+   "6": [
+    "MAC F341",
+    "MAC F342"
+   ]
+  },
+  "A4": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "ME F211",
+    "ME F212",
+    "ME F216",
+    "ME F217"
+   ],
+   "4": [
+    "BITS F225",
+    "ME F218",
+    "ME F219",
+    "ME F220",
+    "ME F221"
+   ],
+   "5": [
+    "ME F314",
+    "ME F315",
+    "ME F316",
+    "ME F317"
+   ],
+   "6": [
+    "ME F318",
+    "ME F319",
+    "ME F320",
+    "ME F341"
+   ]
+  },
+  "AG": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "ME F211",
+    "AN F211",
+    "ME F216",
+    "ME F217"
+   ],
+   "4": [
+    "BITS F225",
+    "AN F315",
+    "AN F221",
+    "ME F220",
+    "ME F221"
+   ],
+   "5": [
+    "ME F314",
+    "AN F311",
+    "ME F316",
+    "ME F317"
+   ],
+   "6": [
+    "ME F318",
+    "ME F319",
+    "AN F321",
+    "AN F312"
+   ]
+  },
+  "C8": {
+   "1": [
+    "MATH F114",
+    "CS F111",
+    "BITS F115",
+    "BITS F330",
+    "MGTS F211"
+   ],
+   "2": [
+    "MATH F113",
+    "BITS F121",
+    "BITS F122",
+    "BBA F121",
+    "ECON F242",
+    "BITS F225",
+    "BITS F123"
+   ],
+   "3": [
+    "MATH F212",
+    "MGTS F351",
+    "GS F221",
+    "BBA F211",
+    "ECON F243"
+   ],
+   "4": [
+    "MGTS F314",
+    "BBA F221",
+    "BBA F222",
+    "MGTS F311",
+    "ECON F241"
+   ],
+   "5": [
+    "ECON F414",
+    "MF F219",
+    "BBA F311"
+   ],
+   "6": [
+    "ECON F434",
+    "BBA F321"
+   ]
+  },
+  "B3": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "ECON F211",
+    "ECON F212",
+    "ECON F213",
+    "ECON F214",
+    "BITS F225"
+   ],
+   "4": [
+    "MGTS F211",
+    "ECON F241",
+    "ECON F242",
+    "ECON F243",
+    "ECON F244"
+   ],
+   "5": [
+    "ECON F311",
+    "ECON F312",
+    "ECON F313"
+   ],
+   "6": [
+    "ECON F341",
+    "ECON F342",
+    "ECON F343"
+   ]
+  },
+  "B5": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "PHY F211",
+    "PHY F212",
+    "PHY F213",
+    "PHY F214",
+    "BITS F225"
+   ],
+   "4": [
+    "PHY F241",
+    "PHY F242",
+    "PHY F243",
+    "PHY F244"
+   ],
+   "5": [
+    "PHY F311",
+    "PHY F312",
+    "PHY F313"
+   ],
+   "6": [
+    "PHY F341",
+    "PHY F342",
+    "PHY F343",
+    "PHY F344"
+   ]
+  },
+  "B6": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "PHY F211",
+    "PHY F212",
+    "PHY F213",
+    "PHY F214",
+    "BITS F225"
+   ],
+   "4": [
+    "PHY F241",
+    "PHY F242",
+    "PHY F243",
+    "PHY F244"
+   ],
+   "5": [
+    "PHY F311",
+    "PHY F312",
+    "PHY F313"
+   ],
+   "6": [
+    "PHY F341",
+    "PHY F342",
+    "PHY F343",
+    "PHY F344"
+   ]
+  },
+  "C2": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "BITS F113",
+    "PHY F102",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "EEE F111",
+    "BITS F114",
+    "MATH F113",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "GS F211",
+    "GS F212",
+    "GS F213",
+    "ECON F211",
+    "BITS F225"
+   ],
+   "4": [
+    "MGTS F211",
+    "GS F231",
+    "GS F232",
+    "GS F233",
+    "GS F234"
+   ],
+   "5": [
+    "GS F311",
+    "GS F312"
+   ],
+   "6": [
+    "GS F331",
+    "GS F332",
+    "GS F333",
+    "GS F334"
+   ]
+  },
+  "B1": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "BIO F211",
+    "BIO F213",
+    "BIO F212",
+    "BIO F214",
+    "BITS F225"
+   ],
+   "4": [
+    "BIO F241",
+    "BIO F242",
+    "BIO F243",
+    "BIO F244"
+   ],
+   "5": [
+    "BIO F311",
+    "BIO F312",
+    "BIO F313"
+   ],
+   "6": [
+    "BIO F341",
+    "BIO F342",
+    "BIO F215"
+   ]
+  },
+  "B2": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "CHEM F211",
+    "CHEM F212",
+    "CHEM F213",
+    "PHY F212",
+    "CHEM F214"
+   ],
+   "4": [
+    "CHEM F241",
+    "CHEM F242",
+    "CHEM F243",
+    "CHEM F244",
+    "BITS F225"
+   ],
+   "5": [
+    "CHEM F313",
+    "CHEM F311",
+    "CHEM F312"
+   ],
+   "6": [
+    "CHEM F341",
+    "CHEM F342",
+    "CHEM F343"
+   ]
+  },
+  "B4": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "MATH F212",
+    "MATH F213",
+    "MATH F214",
+    "MATH F215",
+    "BITS F225"
+   ],
+   "4": [
+    "MATH F241",
+    "MATH F242",
+    "MATH F243",
+    "MATH F244"
+   ],
+   "5": [
+    "MATH F311",
+    "MATH F312",
+    "MATH F313"
+   ],
+   "6": [
+    "MATH F341",
+    "MATH F342",
+    "MATH F343"
+   ]
+  },
+  "B7": {
+   "1": [
+    "BITS F103",
+    "BIO F101",
+    "CHEM F101",
+    "MATH F101",
+    "PHY F101",
+    "BITS F101",
+    "BITS K101"
+   ],
+   "2": [
+    "BITS F111",
+    "BITS F112",
+    "CS F111",
+    "MATH F113",
+    "MATH F102",
+    "EEE F111",
+    "BITS F102"
+   ],
+   "3": [
+    "MATH F211",
+    "SNS F211",
+    "SNS F212",
+    "SNS F213",
+    "SNS F214",
+    "BITS F225"
+   ],
+   "4": [
+    "SNS F241",
+    "SNS F242",
+    "SNS F243",
+    "SNS F244"
+   ],
+   "5": [
+    "SNS F311",
+    "SNS F312",
+    "SNS F313"
+   ],
+   "6": [
+    "SNS F341",
+    "SNS F342",
+    "SNS F343"
+   ]
+  }
+ },
+ "choices": {
+  "A8": {
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "A7": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "A5": {
+   "1": [
+    [
+     "BITS F113",
+     "MATH F101"
+    ],
+    [
+     "PHY F101",
+     "PHY F102"
+    ]
+   ],
+   "2": [
+    [
+     "BITS F114",
+     "MATH F102"
+    ]
+   ],
+   "3": [
+    [
+     "BITS F218",
+     "MATH F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "AE": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "A9": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "AH": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "A1": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "AF": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "A2": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "A3": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "5": [
+    [
+     "MATH F212",
+     "ME F344"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "AA": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "AC": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "AJ": {
+   "1": [
+    [
+     "BITS F113",
+     "MATH F101"
+    ],
+    [
+     "PHY F101",
+     "PHY F102"
+    ]
+   ],
+   "2": [
+    [
+     "BITS F114",
+     "MATH F102"
+    ]
+   ],
+   "3": [
+    [
+     "BITS F218",
+     "MATH F211"
+    ]
+   ],
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "AB": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "AD": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "A4": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "AG": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "B.E. Robotics & Industrial Automation": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "C8": {
+   "1": [
+    [
+     "CHI N101T",
+     "FRE N101T",
+     "HSS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "B3": {
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "B5": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ]
+  },
+  "B6": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "C2": {
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "B1": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "B2": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "B4": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  },
+  "B7": {
+   "4": [
+    [
+     "ECON F211",
+     "MGTS F211"
+    ]
+   ],
+   "8": [
+    [
+     "BITS F412",
+     "BITS F421T"
+    ]
+   ]
+  }
+ },
+ "choicesNote": "Programme code -> semester -> groups of courses the bulletin prints as one OR the other. None of them is loaded as a core course: the student picks one from the course list.",
+ "unmappedProgrammes": {
+  "B.E. Robotics & Industrial Automation": {
+   "1": [
+    "BIO F110",
+    "BIO F111",
+    "CHEM F110",
+    "CHEM F111",
+    "MATH F111",
+    "PHY F110",
+    "PHY F111",
+    "BITS F110"
+   ],
+   "2": [
+    "MATH F112",
+    "ME F112",
+    "CS F111",
+    "EEE F111",
+    "BITS F112",
+    "MATH F113",
+    "BITS F111"
+   ],
+   "3": [
+    "MATH F211",
+    "RIA F211",
+    "RIA F212",
+    "RIA F213",
+    "RIA F214"
+   ],
+   "4": [
+    "RIA F242",
+    "RIA F241",
+    "RIA F244",
+    "RIA F243",
+    "BITS F225"
+   ],
+   "5": [
+    "RIA F311",
+    "RIA F312",
+    "RIA F313"
+   ],
+   "6": [
+    "RIA F341",
+    "RIA F342",
+    "RIA F343",
+    "RIA F344"
+   ]
+  }
+ }
+}

@@ -1,0 +1,2762 @@
+{
+ "source": "Pre-requisite_course_details_catalogue.pdf",
+ "note": "PRE must be cleared before the course; CO may be taken alongside it. 'any' marks a choice: one of the alternatives is enough.",
+ "byCode": {
+  "AN F311": [
+   {
+    "kind": "PRE",
+    "code": "CE F231",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CHE F212",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ME F212",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "MF F218",
+    "any": false
+   }
+  ],
+  "AN F312": [
+   {
+    "kind": "PRE",
+    "code": "CE F231",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CHE F212",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ME F212",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "MF F218",
+    "any": false
+   }
+  ],
+  "AN F315": [
+   {
+    "kind": "PRE",
+    "code": "ME F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CE F211",
+    "any": false
+   }
+  ],
+  "AN F316": [
+   {
+    "kind": "PRE",
+    "code": "PHY F111",
+    "any": false
+   }
+  ],
+  "AUE F241": [
+   {
+    "kind": "PRE",
+    "code": "AUE F211",
+    "any": false
+   }
+  ],
+  "AUE F311": [
+   {
+    "kind": "PRE",
+    "code": "AUE F241",
+    "any": false
+   }
+  ],
+  "AUE F313": [
+   {
+    "kind": "PRE",
+    "code": "AUE F212",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CE F211",
+    "any": false
+   }
+  ],
+  "AUE F343": [
+   {
+    "kind": "PRE",
+    "code": "AUE F212",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CE F211",
+    "any": false
+   }
+  ],
+  "AUE F344": [
+   {
+    "kind": "PRE",
+    "code": "AUE F311",
+    "any": false
+   }
+  ],
+  "AUE F345": [
+   {
+    "kind": "PRE",
+    "code": "AUE F344",
+    "any": false
+   }
+  ],
+  "BIO F211": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIO F212": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIO F213": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIO F214": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIO F215": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIO F242": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIO F243": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIO F244": [
+   {
+    "kind": "PRE",
+    "code": "BIO F110",
+    "any": false
+   }
+  ],
+  "BIO F311": [
+   {
+    "kind": "PRE",
+    "code": "BIO F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHA F242",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "BIO F243",
+    "any": false
+   }
+  ],
+  "BIO F312": [
+   {
+    "kind": "PRE",
+    "code": "BIO F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIO F313": [
+   {
+    "kind": "PRE",
+    "code": "BIO F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIO F341": [
+   {
+    "kind": "PRE",
+    "code": "BIO F243",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "BIO F213",
+    "any": false
+   }
+  ],
+  "BIO F342": [
+   {
+    "kind": "PRE",
+    "code": "BIO F212",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "BIO F213",
+    "any": false
+   }
+  ],
+  "BIO F417": [
+   {
+    "kind": "PRE",
+    "code": "BIO F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHA F242",
+    "any": false
+   }
+  ],
+  "BIO F419": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIO F421": [
+   {
+    "kind": "PRE",
+    "code": "BIO F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHA F242",
+    "any": false
+   }
+  ],
+  "BIO F431": [
+   {
+    "kind": "PRE",
+    "code": "BIO F313",
+    "any": false
+   }
+  ],
+  "BIO G515": [
+   {
+    "kind": "CO",
+    "code": "BIO F341",
+    "any": false
+   }
+  ],
+  "BIO G526": [
+   {
+    "kind": "PRE",
+    "code": "BIO F243",
+    "any": false
+   }
+  ],
+  "BIO G545": [
+   {
+    "kind": "PRE",
+    "code": "BIO F342",
+    "any": false
+   }
+  ],
+  "BIO G561": [
+   {
+    "kind": "PRE",
+    "code": "BIO F311",
+    "any": false
+   }
+  ],
+  "BIO G612": [
+   {
+    "kind": "PRE",
+    "code": "BIO F243",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "BIO F311",
+    "any": false
+   }
+  ],
+  "BIOT F211": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIOT F212": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIOT F215": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIOT F242": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIOT F243": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIOT F244": [
+   {
+    "kind": "PRE",
+    "code": "BIO F110",
+    "any": false
+   }
+  ],
+  "BIOT F245": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "BIOT F212",
+    "any": false
+   }
+  ],
+  "BIOT F311": [
+   {
+    "kind": "PRE",
+    "code": "BIOT F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "BIOT F243",
+    "any": false
+   }
+  ],
+  "BIOT F314": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "BIOT F212",
+    "any": false
+   }
+  ],
+  "BIOT F342": [
+   {
+    "kind": "PRE",
+    "code": "BIOT F212",
+    "any": false
+   }
+  ],
+  "BIOT F343": [
+   {
+    "kind": "PRE",
+    "code": "BIOT F241",
+    "any": false
+   }
+  ],
+  "BIOT F344": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "BIOT F212",
+    "any": false
+   }
+  ],
+  "BIOT F347": [
+   {
+    "kind": "PRE",
+    "code": "BIOT F342",
+    "any": false
+   }
+  ],
+  "BIOT F417": [
+   {
+    "kind": "PRE",
+    "code": "BIOT F211",
+    "any": false
+   }
+  ],
+  "BIOT F422": [
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   }
+  ],
+  "BIOT F423": [
+   {
+    "kind": "PRE",
+    "code": "CHEM F111",
+    "any": false
+   }
+  ],
+  "BIOT F424": [
+   {
+    "kind": "PRE",
+    "code": "BIOT F212",
+    "any": false
+   }
+  ],
+  "BITS F316": [
+   {
+    "kind": "PRE",
+    "code": "MATH F111",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F112",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   }
+  ],
+  "BITS F317": [
+   {
+    "kind": "PRE",
+    "code": "PHY F111",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "BIO F111",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F113",
+    "any": false
+   }
+  ],
+  "BITS F323": [
+   {
+    "kind": "PRE",
+    "code": "ECON F212",
+    "any": false
+   }
+  ],
+  "CE F241": [
+   {
+    "kind": "PRE",
+    "code": "CE F211",
+    "any": false
+   }
+  ],
+  "CE F311": [
+   {
+    "kind": "PRE",
+    "code": "CE F211",
+    "any": false
+   }
+  ],
+  "CE F312": [
+   {
+    "kind": "PRE",
+    "code": "CE F212",
+    "any": false
+   }
+  ],
+  "CE F313": [
+   {
+    "kind": "PRE",
+    "code": "CE F243",
+    "any": false
+   }
+  ],
+  "CE F331": [
+   {
+    "kind": "PRE",
+    "code": "CE F243",
+    "any": false
+   }
+  ],
+  "CE F341": [
+   {
+    "kind": "PRE",
+    "code": "CE F212",
+    "any": false
+   }
+  ],
+  "CE F343": [
+   {
+    "kind": "PRE",
+    "code": "CE F211",
+    "any": false
+   }
+  ],
+  "CE F345": [
+   {
+    "kind": "PRE",
+    "code": "CE F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CE F243",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CE F313",
+    "any": false
+   }
+  ],
+  "CE F411": [
+   {
+    "kind": "PRE",
+    "code": "MATH F113",
+    "any": false
+   }
+  ],
+  "CE F413": [
+   {
+    "kind": "PRE",
+    "code": "CE F311",
+    "any": false
+   },
+   {
+    "kind": "CO",
+    "code": "CE F343",
+    "any": false
+   }
+  ],
+  "CE F415": [
+   {
+    "kind": "CO",
+    "code": "CE F311",
+    "any": false
+   }
+  ],
+  "CE F419": [
+   {
+    "kind": "PRE",
+    "code": "CE F243",
+    "any": false
+   }
+  ],
+  "CE F420": [
+   {
+    "kind": "CO",
+    "code": "CE F311",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CE F343",
+    "any": false
+   }
+  ],
+  "CE F421": [
+   {
+    "kind": "CO",
+    "code": "CE F311",
+    "any": false
+   }
+  ],
+  "CE F426": [
+   {
+    "kind": "PRE",
+    "code": "CE F243",
+    "any": false
+   }
+  ],
+  "CE F428": [
+   {
+    "kind": "CO",
+    "code": "CE F320",
+    "any": false
+   }
+  ],
+  "CE F429": [
+   {
+    "kind": "PRE",
+    "code": "CE F243",
+    "any": false
+   }
+  ],
+  "CE F430": [
+   {
+    "kind": "PRE",
+    "code": "CE F311",
+    "any": false
+   }
+  ],
+  "CE F432": [
+   {
+    "kind": "PRE",
+    "code": "CE F241",
+    "any": false
+   }
+  ],
+  "CE F435": [
+   {
+    "kind": "PRE",
+    "code": "CE F241",
+    "any": false
+   }
+  ],
+  "CE G564": [
+   {
+    "kind": "PRE",
+    "code": "CE F311",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CE F343",
+    "any": false
+   }
+  ],
+  "CE G576": [
+   {
+    "kind": "PRE",
+    "code": "CE F435",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CE G619",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ME G512",
+    "any": false
+   }
+  ],
+  "CHE F213": [
+   {
+    "kind": "PRE",
+    "code": "BITS F111",
+    "any": false
+   }
+  ],
+  "CHE F214": [
+   {
+    "kind": "PRE",
+    "code": "CHEM F111",
+    "any": false
+   }
+  ],
+  "CHE F242": [
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   }
+  ],
+  "CHE F312": [
+   {
+    "kind": "CO",
+    "code": "CHE F212",
+    "any": false
+   },
+   {
+    "kind": "CO",
+    "code": "CHE F241",
+    "any": true
+   },
+   {
+    "kind": "CO",
+    "code": "CHE F244",
+    "any": false
+   }
+  ],
+  "CHE F313": [
+   {
+    "kind": "PRE",
+    "code": "CHE F244",
+    "any": false
+   }
+  ],
+  "CHE F315": [
+   {
+    "kind": "PRE",
+    "code": "CHE F242",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F313",
+    "any": false
+   }
+  ],
+  "CHE F341": [
+   {
+    "kind": "CO",
+    "code": "CHE F311",
+    "any": false
+   },
+   {
+    "kind": "CO",
+    "code": "CHE F342",
+    "any": false
+   },
+   {
+    "kind": "CO",
+    "code": "CHE F313",
+    "any": false
+   }
+  ],
+  "CHE F343": [
+   {
+    "kind": "PRE",
+    "code": "CHE F314",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CHE F313",
+    "any": false
+   }
+  ],
+  "CHE F411": [
+   {
+    "kind": "PRE",
+    "code": "CHE F244",
+    "any": false
+   }
+  ],
+  "CHE F412": [
+   {
+    "kind": "CO",
+    "code": "CHE F341",
+    "any": false
+   }
+  ],
+  "CHE F413": [
+   {
+    "kind": "CO",
+    "code": "CHE F341",
+    "any": false
+   }
+  ],
+  "CHE F414": [
+   {
+    "kind": "PRE",
+    "code": "CHE F212",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CHE F241",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CHE F244",
+    "any": false
+   }
+  ],
+  "CHE F415": [
+   {
+    "kind": "PRE",
+    "code": "CHE F213",
+    "any": false
+   }
+  ],
+  "CHE F416": [
+   {
+    "kind": "PRE",
+    "code": "CHE F312",
+    "any": false
+   }
+  ],
+  "CHE F417": [
+   {
+    "kind": "PRE",
+    "code": "CHE F341",
+    "any": false
+   }
+  ],
+  "CHE F419": [
+   {
+    "kind": "CO",
+    "code": "CHE F341",
+    "any": false
+   }
+  ],
+  "CHE F421": [
+   {
+    "kind": "CO",
+    "code": "CHE F311",
+    "any": false
+   }
+  ],
+  "CHE F422": [
+   {
+    "kind": "PRE",
+    "code": "CHE F244",
+    "any": false
+   }
+  ],
+  "CHE F471": [
+   {
+    "kind": "PRE",
+    "code": "CHE F342",
+    "any": false
+   }
+  ],
+  "CHE G511": [
+   {
+    "kind": "PRE",
+    "code": "CHE F311",
+    "any": false
+   }
+  ],
+  "CHE G512": [
+   {
+    "kind": "PRE",
+    "code": "CHE F312",
+    "any": false
+   }
+  ],
+  "CHE G522": [
+   {
+    "kind": "PRE",
+    "code": "CHE F311",
+    "any": false
+   }
+  ],
+  "CHE G523": [
+   {
+    "kind": "PRE",
+    "code": "CHE F312",
+    "any": false
+   }
+  ],
+  "CHE G524": [
+   {
+    "kind": "PRE",
+    "code": "CHE F414",
+    "any": false
+   }
+  ],
+  "CHE G526": [
+   {
+    "kind": "PRE",
+    "code": "CHE F312",
+    "any": false
+   }
+  ],
+  "CHE G528": [
+   {
+    "kind": "PRE",
+    "code": "CHE F243",
+    "any": false
+   }
+  ],
+  "CHE G529": [
+   {
+    "kind": "PRE",
+    "code": "CHE F314",
+    "any": false
+   }
+  ],
+  "CHE G533": [
+   {
+    "kind": "PRE",
+    "code": "CHE F312",
+    "any": false
+   }
+  ],
+  "CHE G551": [
+   {
+    "kind": "PRE",
+    "code": "CHE F313",
+    "any": false
+   }
+  ],
+  "CHE G613": [
+   {
+    "kind": "PRE",
+    "code": "CHE F244",
+    "any": false
+   }
+  ],
+  "CHE G614": [
+   {
+    "kind": "PRE",
+    "code": "CHE F312",
+    "any": false
+   }
+  ],
+  "CHE G617": [
+   {
+    "kind": "PRE",
+    "code": "CHE F341",
+    "any": false
+   }
+  ],
+  "CHE G618": [
+   {
+    "kind": "PRE",
+    "code": "CHE F314",
+    "any": false
+   }
+  ],
+  "CHE G619": [
+   {
+    "kind": "PRE",
+    "code": "CHE F343",
+    "any": false
+   }
+  ],
+  "CHE G620": [
+   {
+    "kind": "PRE",
+    "code": "CHE F343",
+    "any": false
+   }
+  ],
+  "CHE G622": [
+   {
+    "kind": "PRE",
+    "code": "CHE F213",
+    "any": false
+   }
+  ],
+  "CHE G641": [
+   {
+    "kind": "PRE",
+    "code": "CHE F311",
+    "any": false
+   }
+  ],
+  "CHEM F244": [
+   {
+    "kind": "PRE",
+    "code": "CHEM F213",
+    "any": false
+   }
+  ],
+  "CHEM F311": [
+   {
+    "kind": "PRE",
+    "code": "CHEM F212",
+    "any": false
+   }
+  ],
+  "CHEM F330": [
+   {
+    "kind": "PRE",
+    "code": "CHEM F213",
+    "any": false
+   }
+  ],
+  "CHEM F334": [
+   {
+    "kind": "PRE",
+    "code": "CHEM F213",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F212",
+    "any": false
+   }
+  ],
+  "CHEM F335": [
+   {
+    "kind": "PRE",
+    "code": "CHEM F311",
+    "any": false
+   }
+  ],
+  "CHEM F412": [
+   {
+    "kind": "PRE",
+    "code": "CHEM F213",
+    "any": false
+   }
+  ],
+  "CHEM F413": [
+   {
+    "kind": "PRE",
+    "code": "CHEM F244",
+    "any": false
+   }
+  ],
+  "CHEM F415": [
+   {
+    "kind": "PRE",
+    "code": "CHEM F311",
+    "any": false
+   }
+  ],
+  "CHEM F422": [
+   {
+    "kind": "PRE",
+    "code": "CHEM F211",
+    "any": false
+   }
+  ],
+  "CS F211": [
+   {
+    "kind": "PRE",
+    "code": "CS F222",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F213",
+    "any": false
+   }
+  ],
+  "CS F213": [
+   {
+    "kind": "PRE",
+    "code": "CS F111",
+    "any": false
+   }
+  ],
+  "CS F301": [
+   {
+    "kind": "PRE",
+    "code": "CS F211",
+    "any": false
+   }
+  ],
+  "CS F303": [
+   {
+    "kind": "PRE",
+    "code": "CS F372",
+    "any": false
+   }
+  ],
+  "CS F316": [
+   {
+    "kind": "PRE",
+    "code": "CS F215",
+    "any": false
+   }
+  ],
+  "CS F342": [
+   {
+    "kind": "PRE",
+    "code": "CS F241",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CS F215",
+    "any": false
+   }
+  ],
+  "CS F351": [
+   {
+    "kind": "PRE",
+    "code": "CS F222",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CS F214",
+    "any": false
+   }
+  ],
+  "CS F363": [
+   {
+    "kind": "PRE",
+    "code": "CS F351",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CS F301",
+    "any": false
+   }
+  ],
+  "CS F364": [
+   {
+    "kind": "PRE",
+    "code": "CS F211",
+    "any": false
+   }
+  ],
+  "CS F402": [
+   {
+    "kind": "PRE",
+    "code": "CS F111",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CS F211",
+    "any": false
+   }
+  ],
+  "CS F426": [
+   {
+    "kind": "PRE",
+    "code": "CS F211",
+    "any": false
+   }
+  ],
+  "CS F427": [
+   {
+    "kind": "PRE",
+    "code": "CS F303",
+    "any": false
+   }
+  ],
+  "CS F430": [
+   {
+    "kind": "PRE",
+    "code": "CS F364",
+    "any": false
+   }
+  ],
+  "CS F431": [
+   {
+    "kind": "PRE",
+    "code": "CS F211",
+    "any": false
+   }
+  ],
+  "CS F435": [
+   {
+    "kind": "PRE",
+    "code": "CS F303",
+    "any": false
+   }
+  ],
+  "CS F437": [
+   {
+    "kind": "PRE",
+    "code": "CS F429",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "BITS F464",
+    "any": false
+   }
+  ],
+  "CS G518": [
+   {
+    "kind": "PRE",
+    "code": "CS F303",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "EEE F414",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F414",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "EEE F346",
+    "any": false
+   }
+  ],
+  "ECE F211": [
+   {
+    "kind": "PRE",
+    "code": "EEE F111",
+    "any": false
+   }
+  ],
+  "ECE F214": [
+   {
+    "kind": "PRE",
+    "code": "EEE F111",
+    "any": false
+   }
+  ],
+  "ECE F311": [
+   {
+    "kind": "PRE",
+    "code": "ECE F243",
+    "any": false
+   }
+  ],
+  "ECE F331": [
+   {
+    "kind": "PRE",
+    "code": "ECE F212",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "EEE F212",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F212",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F212",
+    "any": false
+   }
+  ],
+  "ECE F341": [
+   {
+    "kind": "PRE",
+    "code": "ECE F244",
+    "any": false
+   }
+  ],
+  "ECE F344": [
+   {
+    "kind": "PRE",
+    "code": "EEE F243",
+    "any": false
+   }
+  ],
+  "ECE F418": [
+   {
+    "kind": "PRE",
+    "code": "ECE F243",
+    "any": false
+   }
+  ],
+  "ECE F423": [
+   {
+    "kind": "PRE",
+    "code": "EEE F214",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F214",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F214",
+    "any": false
+   }
+  ],
+  "ECE F424": [
+   {
+    "kind": "PRE",
+    "code": "EEE F242",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F242",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F242",
+    "any": false
+   }
+  ],
+  "ECE F431": [
+   {
+    "kind": "PRE",
+    "code": "ECE F243",
+    "any": false
+   }
+  ],
+  "ECE F434": [
+   {
+    "kind": "PRE",
+    "code": "ECE F243",
+    "any": false
+   }
+  ],
+  "ECE F438": [
+   {
+    "kind": "PRE",
+    "code": "ECE F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F242",
+    "any": false
+   }
+  ],
+  "ECE F472": [
+   {
+    "kind": "PRE",
+    "code": "ECE F243",
+    "any": false
+   }
+  ],
+  "ECOM F321": [
+   {
+    "kind": "PRE",
+    "code": "CS F111",
+    "any": false
+   }
+  ],
+  "ECON F242": [
+   {
+    "kind": "PRE",
+    "code": "ECON F211",
+    "any": false
+   }
+  ],
+  "ECON F243": [
+   {
+    "kind": "PRE",
+    "code": "ECON F211",
+    "any": false
+   }
+  ],
+  "ECON F244": [
+   {
+    "kind": "PRE",
+    "code": "ECON F211",
+    "any": false
+   }
+  ],
+  "ECON F311": [
+   {
+    "kind": "PRE",
+    "code": "ECON F211",
+    "any": false
+   }
+  ],
+  "ECON F312": [
+   {
+    "kind": "PRE",
+    "code": "ECON F211",
+    "any": false
+   }
+  ],
+  "ECON F313": [
+   {
+    "kind": "PRE",
+    "code": "ECON F211",
+    "any": false
+   }
+  ],
+  "ECON F341": [
+   {
+    "kind": "PRE",
+    "code": "ECON F211",
+    "any": false
+   }
+  ],
+  "ECON F342": [
+   {
+    "kind": "PRE",
+    "code": "ECON F241",
+    "any": false
+   }
+  ],
+  "ECON F413": [
+   {
+    "kind": "PRE",
+    "code": "ECON F354",
+    "any": false
+   }
+  ],
+  "ECON F419": [
+   {
+    "kind": "PRE",
+    "code": "ECON F242",
+    "any": false
+   }
+  ],
+  "EEE F211": [
+   {
+    "kind": "PRE",
+    "code": "EEE F111",
+    "any": false
+   }
+  ],
+  "EEE F214": [
+   {
+    "kind": "PRE",
+    "code": "EEE F111",
+    "any": false
+   }
+  ],
+  "EEE F216": [
+   {
+    "kind": "PRE",
+    "code": "EEE F214",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F214",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F214",
+    "any": false
+   }
+  ],
+  "EEE F245": [
+   {
+    "kind": "PRE",
+    "code": "EEE F242",
+    "any": true
+   }
+  ],
+  "EEE F246": [
+   {
+    "kind": "PRE",
+    "code": "EEE F243",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "EEE F244",
+    "any": false
+   }
+  ],
+  "EEE F311": [
+   {
+    "kind": "PRE",
+    "code": "EEE F243",
+    "any": false
+   }
+  ],
+  "EEE F313": [
+   {
+    "kind": "PRE",
+    "code": "ECE F244",
+    "any": false
+   }
+  ],
+  "EEE F341": [
+   {
+    "kind": "PRE",
+    "code": "EEE F244",
+    "any": false
+   }
+  ],
+  "EEE F345": [
+   {
+    "kind": "PRE",
+    "code": "EEE F211",
+    "any": false
+   }
+  ],
+  "EEE F348": [
+   {
+    "kind": "PRE",
+    "code": "EEE F215",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "EEE F243",
+    "any": false
+   }
+  ],
+  "EEE F416": [
+   {
+    "kind": "PRE",
+    "code": "EEE F311",
+    "any": false
+   }
+  ],
+  "EEE F418": [
+   {
+    "kind": "PRE",
+    "code": "INSTR F243",
+    "any": false
+   }
+  ],
+  "EEE F419": [
+   {
+    "kind": "PRE",
+    "code": "EEE F214",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F214",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F214",
+    "any": false
+   }
+  ],
+  "EEE F420": [
+   {
+    "kind": "PRE",
+    "code": "EEE F434",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F434",
+    "any": false
+   }
+  ],
+  "EEE F422": [
+   {
+    "kind": "PRE",
+    "code": "EEE F242",
+    "any": false
+   }
+  ],
+  "EEE F423": [
+   {
+    "kind": "PRE",
+    "code": "EEE F214",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F214",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F214",
+    "any": false
+   }
+  ],
+  "EEE F424": [
+   {
+    "kind": "PRE",
+    "code": "EEE F242",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F242",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F242",
+    "any": false
+   }
+  ],
+  "EEE F430": [
+   {
+    "kind": "PRE",
+    "code": "EEE F311",
+    "any": false
+   }
+  ],
+  "EEE F431": [
+   {
+    "kind": "PRE",
+    "code": "INSTR F243",
+    "any": false
+   }
+  ],
+  "EEE F433": [
+   {
+    "kind": "PRE",
+    "code": "INSTR F212",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F212",
+    "any": false
+   }
+  ],
+  "EEE F434": [
+   {
+    "kind": "PRE",
+    "code": "EEE F243",
+    "any": false
+   }
+  ],
+  "EEE F437": [
+   {
+    "kind": "PRE",
+    "code": "ECE F214",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "ECOM F214",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "EEE F214",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F214",
+    "any": false
+   }
+  ],
+  "EEE F472": [
+   {
+    "kind": "PRE",
+    "code": "INSTR F243",
+    "any": false
+   }
+  ],
+  "EEE F478": [
+   {
+    "kind": "PRE",
+    "code": "EEE F312",
+    "any": false
+   }
+  ],
+  "EEE G512": [
+   {
+    "kind": "PRE",
+    "code": "ECE F241",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "EEE F241",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F241",
+    "any": false
+   }
+  ],
+  "EEE G514": [
+   {
+    "kind": "PRE",
+    "code": "EEE F214",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "EEE F313",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "MEL G621",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "MEL G631",
+    "any": false
+   }
+  ],
+  "EEE G614": [
+   {
+    "kind": "PRE",
+    "code": "EEE F311",
+    "any": false
+   }
+  ],
+  "FIN F315": [
+   {
+    "kind": "PRE",
+    "code": "FIN F212",
+    "any": false
+   }
+  ],
+  "FIN F414": [
+   {
+    "kind": "PRE",
+    "code": "FIN F311",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "ECON F354",
+    "any": false
+   }
+  ],
+  "INSTR F211": [
+   {
+    "kind": "PRE",
+    "code": "EEE F111",
+    "any": false
+   }
+  ],
+  "INSTR F214": [
+   {
+    "kind": "PRE",
+    "code": "EEE F111",
+    "any": false
+   }
+  ],
+  "INSTR F216": [
+   {
+    "kind": "PRE",
+    "code": "EEE F214",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F214",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F214",
+    "any": false
+   }
+  ],
+  "INSTR F313": [
+   {
+    "kind": "PRE",
+    "code": "INSTR F244",
+    "any": false
+   }
+  ],
+  "INSTR F341": [
+   {
+    "kind": "PRE",
+    "code": "INSTR F244",
+    "any": false
+   }
+  ],
+  "INSTR F412": [
+   {
+    "kind": "PRE",
+    "code": "EEE F111",
+    "any": false
+   }
+  ],
+  "INSTR F413": [
+   {
+    "kind": "PRE",
+    "code": "INSTR F343",
+    "any": false
+   }
+  ],
+  "INSTR F414": [
+   {
+    "kind": "PRE",
+    "code": "INSTR F243",
+    "any": false
+   }
+  ],
+  "INSTR F415": [
+   {
+    "kind": "PRE",
+    "code": "INSTR F242",
+    "any": false
+   }
+  ],
+  "INSTR F423": [
+   {
+    "kind": "PRE",
+    "code": "EEE F214",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F214",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F214",
+    "any": false
+   }
+  ],
+  "INSTR F424": [
+   {
+    "kind": "PRE",
+    "code": "EEE F242",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F242",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F242",
+    "any": false
+   }
+  ],
+  "INSTR F438": [
+   {
+    "kind": "PRE",
+    "code": "INSTR F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F242",
+    "any": false
+   }
+  ],
+  "IS F211": [
+   {
+    "kind": "PRE",
+    "code": "IS F222",
+    "any": false
+   }
+  ],
+  "IS F213": [
+   {
+    "kind": "PRE",
+    "code": "CS F111",
+    "any": false
+   }
+  ],
+  "IS F241": [
+   {
+    "kind": "PRE",
+    "code": "EEE F111",
+    "any": false
+   }
+  ],
+  "IS F242": [
+   {
+    "kind": "PRE",
+    "code": "IS F241",
+    "any": false
+   }
+  ],
+  "IS F301": [
+   {
+    "kind": "PRE",
+    "code": "IS F211",
+    "any": false
+   }
+  ],
+  "IS F303": [
+   {
+    "kind": "PRE",
+    "code": "IS F372",
+    "any": false
+   }
+  ],
+  "IS F322": [
+   {
+    "kind": "PRE",
+    "code": "IS F341",
+    "any": false
+   }
+  ],
+  "IS F341": [
+   {
+    "kind": "PRE",
+    "code": "IS F213",
+    "any": false
+   }
+  ],
+  "IS F342": [
+   {
+    "kind": "PRE",
+    "code": "IS F301",
+    "any": false
+   }
+  ],
+  "MAC F211": [
+   {
+    "kind": "PRE",
+    "code": "MATH F112",
+    "any": false
+   }
+  ],
+  "MAC F243": [
+   {
+    "kind": "PRE",
+    "code": "MATH F112",
+    "any": false
+   }
+  ],
+  "MAC F244": [
+   {
+    "kind": "PRE",
+    "code": "MATH F113",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F214",
+    "any": false
+   }
+  ],
+  "MAC F313": [
+   {
+    "kind": "PRE",
+    "code": "MATH F113",
+    "any": false
+   }
+  ],
+  "MAC F314": [
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   }
+  ],
+  "MATH F212": [
+   {
+    "kind": "PRE",
+    "code": "MATH F111",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F112",
+    "any": false
+   }
+  ],
+  "MATH F242": [
+   {
+    "kind": "PRE",
+    "code": "MATH F113",
+    "any": false
+   }
+  ],
+  "MATH F244": [
+   {
+    "kind": "PRE",
+    "code": "MATH F214",
+    "any": false
+   }
+  ],
+  "MATH F312": [
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   }
+  ],
+  "MATH F313": [
+   {
+    "kind": "PRE",
+    "code": "MATH F111",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F112",
+    "any": false
+   }
+  ],
+  "MATH F314": [
+   {
+    "kind": "PRE",
+    "code": "MATH F215",
+    "any": false
+   }
+  ],
+  "MATH F341": [
+   {
+    "kind": "PRE",
+    "code": "MATH F214",
+    "any": false
+   }
+  ],
+  "MATH F342": [
+   {
+    "kind": "PRE",
+    "code": "MATH F214",
+    "any": false
+   }
+  ],
+  "MATH F343": [
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   }
+  ],
+  "MATH F353": [
+   {
+    "kind": "PRE",
+    "code": "MATH F113",
+    "any": false
+   }
+  ],
+  "MATH F354": [
+   {
+    "kind": "PRE",
+    "code": "MATH F112",
+    "any": false
+   }
+  ],
+  "MATH F378": [
+   {
+    "kind": "PRE",
+    "code": "MATH F113",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F244",
+    "any": false
+   }
+  ],
+  "MATH F420": [
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   }
+  ],
+  "MATH F425": [
+   {
+    "kind": "PRE",
+    "code": "MATH F112",
+    "any": false
+   }
+  ],
+  "MATH F429": [
+   {
+    "kind": "PRE",
+    "code": "MATH F341",
+    "any": false
+   }
+  ],
+  "MATH F444": [
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F313",
+    "any": false
+   }
+  ],
+  "MATH F481": [
+   {
+    "kind": "PRE",
+    "code": "MATH F215",
+    "any": false
+   }
+  ],
+  "MATH F492": [
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   }
+  ],
+  "MBA G538": [
+   {
+    "kind": "PRE",
+    "code": "MBA G518",
+    "any": false
+   }
+  ],
+  "MBA G578": [
+   {
+    "kind": "PRE",
+    "code": "MBA G513",
+    "any": false
+   }
+  ],
+  "ME F214": [
+   {
+    "kind": "PRE",
+    "code": "BITS F111",
+    "any": false
+   }
+  ],
+  "ME F241": [
+   {
+    "kind": "PRE",
+    "code": "BITS F110",
+    "any": false
+   }
+  ],
+  "ME F242": [
+   {
+    "kind": "PRE",
+    "code": "BITS F111",
+    "any": false
+   }
+  ],
+  "ME F243": [
+   {
+    "kind": "PRE",
+    "code": "ME F110",
+    "any": false
+   }
+  ],
+  "ME F311": [
+   {
+    "kind": "PRE",
+    "code": "ME F212",
+    "any": false
+   }
+  ],
+  "ME F312": [
+   {
+    "kind": "PRE",
+    "code": "ME F211",
+    "any": false
+   }
+  ],
+  "ME F313": [
+   {
+    "kind": "PRE",
+    "code": "ME F110",
+    "any": false
+   }
+  ],
+  "ME F341": [
+   {
+    "kind": "PRE",
+    "code": "ME F212",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "ME F214",
+    "any": false
+   }
+  ],
+  "ME F428": [
+   {
+    "kind": "PRE",
+    "code": "MF F216",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "CHE F243",
+    "any": false
+   }
+  ],
+  "ME F429": [
+   {
+    "kind": "PRE",
+    "code": "CHE F241",
+    "any": false
+   }
+  ],
+  "ME F430": [
+   {
+    "kind": "PRE",
+    "code": "ME F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "ME F212",
+    "any": false
+   }
+  ],
+  "ME G613": [
+   {
+    "kind": "PRE",
+    "code": "CE F435",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "CE G619",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ME G512",
+    "any": false
+   }
+  ],
+  "MEL G514": [
+   {
+    "kind": "PRE",
+    "code": "EEE F214",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "EEE F313",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "MEL G621",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "MEL G631",
+    "any": false
+   }
+  ],
+  "MF F214": [
+   {
+    "kind": "PRE",
+    "code": "BITS F111",
+    "any": false
+   }
+  ],
+  "MF F241": [
+   {
+    "kind": "PRE",
+    "code": "BITS F110",
+    "any": false
+   }
+  ],
+  "MF F243": [
+   {
+    "kind": "PRE",
+    "code": "ME F110",
+    "any": false
+   }
+  ],
+  "MF F312": [
+   {
+    "kind": "PRE",
+    "code": "ME F110",
+    "any": false
+   }
+  ],
+  "MF F313": [
+   {
+    "kind": "PRE",
+    "code": "ME F110",
+    "any": false
+   }
+  ],
+  "MPBA G537": [
+   {
+    "kind": "PRE",
+    "code": "MPBA G507",
+    "any": false
+   }
+  ],
+  "PHA F311": [
+   {
+    "kind": "PRE",
+    "code": "PHA F214",
+    "any": false
+   }
+  ],
+  "PHA F315": [
+   {
+    "kind": "PRE",
+    "code": "PHA F216",
+    "any": false
+   }
+  ],
+  "PHA F317": [
+   {
+    "kind": "PRE",
+    "code": "PHA F311",
+    "any": false
+   }
+  ],
+  "PHA F341": [
+   {
+    "kind": "PRE",
+    "code": "PHA F311",
+    "any": false
+   }
+  ],
+  "PHA F342": [
+   {
+    "kind": "PRE",
+    "code": "PHA F312",
+    "any": false
+   }
+  ],
+  "PHA F414": [
+   {
+    "kind": "PRE",
+    "code": "PHA F314",
+    "any": false
+   }
+  ],
+  "PHA F415": [
+   {
+    "kind": "PRE",
+    "code": "PHA F214",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHA F242",
+    "any": false
+   }
+  ],
+  "PHA F416": [
+   {
+    "kind": "PRE",
+    "code": "PHA F241",
+    "any": false
+   }
+  ],
+  "PHA F419": [
+   {
+    "kind": "PRE",
+    "code": "PHA F344",
+    "any": false
+   }
+  ],
+  "PHA F441": [
+   {
+    "kind": "PRE",
+    "code": "PHA F242",
+    "any": false
+   }
+  ],
+  "PHA F442": [
+   {
+    "kind": "PRE",
+    "code": "PHA F241",
+    "any": false
+   }
+  ],
+  "PHA F461": [
+   {
+    "kind": "PRE",
+    "code": "PHA F344",
+    "any": false
+   }
+  ],
+  "PHY F211": [
+   {
+    "kind": "PRE",
+    "code": "PHY F111",
+    "any": false
+   }
+  ],
+  "PHY F212": [
+   {
+    "kind": "PRE",
+    "code": "PHY F111",
+    "any": false
+   }
+  ],
+  "PHY F213": [
+   {
+    "kind": "PRE",
+    "code": "PHY F111",
+    "any": false
+   }
+  ],
+  "PHY F215": [
+   {
+    "kind": "PRE",
+    "code": "PHY F111",
+    "any": false
+   }
+  ],
+  "PHY F241": [
+   {
+    "kind": "PRE",
+    "code": "PHY F212",
+    "any": false
+   }
+  ],
+  "PHY F242": [
+   {
+    "kind": "PRE",
+    "code": "PHY F111",
+    "any": false
+   }
+  ],
+  "PHY F243": [
+   {
+    "kind": "PRE",
+    "code": "MATH F111",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F112",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   }
+  ],
+  "PHY F311": [
+   {
+    "kind": "PRE",
+    "code": "PHY F242",
+    "any": false
+   }
+  ],
+  "PHY F312": [
+   {
+    "kind": "PRE",
+    "code": "PHY F242",
+    "any": false
+   }
+  ],
+  "PHY F313": [
+   {
+    "kind": "PRE",
+    "code": "MATH F111",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F112",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   }
+  ],
+  "PHY F315": [
+   {
+    "kind": "PRE",
+    "code": "PHY F111",
+    "any": false
+   }
+  ],
+  "PHY F316": [
+   {
+    "kind": "PRE",
+    "code": "PHY F111",
+    "any": false
+   }
+  ],
+  "PHY F317": [
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F212",
+    "any": false
+   }
+  ],
+  "PHY F318": [
+   {
+    "kind": "PRE",
+    "code": "PHY F242",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F345",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "CHEM F213",
+    "any": false
+   }
+  ],
+  "PHY F341": [
+   {
+    "kind": "PRE",
+    "code": "PHY F312",
+    "any": false
+   }
+  ],
+  "PHY F342": [
+   {
+    "kind": "PRE",
+    "code": "PHY F242",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F311",
+    "any": false
+   }
+  ],
+  "PHY F343": [
+   {
+    "kind": "PRE",
+    "code": "PHY F242",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F311",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F212",
+    "any": false
+   }
+  ],
+  "PHY F346": [
+   {
+    "kind": "PRE",
+    "code": "PHY F212",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "EEE F212",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "INSTR F212",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "ECE F212",
+    "any": false
+   }
+  ],
+  "PHY F412": [
+   {
+    "kind": "PRE",
+    "code": "PHY F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F242",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F311",
+    "any": false
+   }
+  ],
+  "PHY F413": [
+   {
+    "kind": "PRE",
+    "code": "PHY F242",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F311",
+    "any": false
+   }
+  ],
+  "PHY F415": [
+   {
+    "kind": "PRE",
+    "code": "MATH F211",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F315",
+    "any": true
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F241",
+    "any": false
+   }
+  ],
+  "PHY F418": [
+   {
+    "kind": "PRE",
+    "code": "PHY F242",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F212",
+    "any": false
+   }
+  ],
+  "PHY F419": [
+   {
+    "kind": "PRE",
+    "code": "PHY F311",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F341",
+    "any": false
+   }
+  ],
+  "PHY F420": [
+   {
+    "kind": "PRE",
+    "code": "PHY F242",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F311",
+    "any": false
+   }
+  ],
+  "PHY F421": [
+   {
+    "kind": "PRE",
+    "code": "PHY F311",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F241",
+    "any": false
+   }
+  ],
+  "PHY F423": [
+   {
+    "kind": "PRE",
+    "code": "PHY F312",
+    "any": false
+   }
+  ],
+  "PHY F424": [
+   {
+    "kind": "PRE",
+    "code": "PHY F243",
+    "any": false
+   }
+  ],
+  "PHY F425": [
+   {
+    "kind": "PRE",
+    "code": "PHY F243",
+    "any": false
+   }
+  ],
+  "PHY F427": [
+   {
+    "kind": "PRE",
+    "code": "PHY F111",
+    "any": false
+   }
+  ],
+  "PHY F428": [
+   {
+    "kind": "PRE",
+    "code": "BITS F386",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F242",
+    "any": false
+   }
+  ],
+  "PHY F432": [
+   {
+    "kind": "PRE",
+    "code": "PHY F311",
+    "any": false
+   }
+  ],
+  "PHY F433": [
+   {
+    "kind": "PRE",
+    "code": "PHY F212",
+    "any": false
+   },
+   {
+    "kind": "PRE",
+    "code": "PHY F213",
+    "any": false
+   }
+  ],
+  "PHY F434": [
+   {
+    "kind": "PRE",
+    "code": "PHY F242",
+    "any": false
+   }
+  ],
+  "PHY F435": [
+   {
+    "kind": "PRE",
+    "code": "PHY F313",
+    "any": false
+   }
+  ],
+  "PHY F438": [
+   {
+    "kind": "PRE",
+    "code": "PHY F311",
+    "any": false
+   }
+  ],
+  "SNS F343": [
+   {
+    "kind": "PRE",
+    "code": "SNS F244",
+    "any": false
+   }
+  ]
+ }
+}

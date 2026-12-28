@@ -1,0 +1,32 @@
+{
+ "note": "Programme codes as the bulletin lists them (page III-55); the code sits in the ID after the year.",
+ "codes": {
+  "A1": "B.E. Chemical",
+  "A2": "B.E. Civil",
+  "A3": "B.E. Electrical & Electronics",
+  "A4": "B.E. Mechanical",
+  "A5": "B.Pharm.",
+  "A7": "B.E. Computer Science",
+  "A8": "B.E. Electronics and Instrumentation",
+  "A9": "B.E. Biotechnology",
+  "AA": "B.E. Electronics and Communication",
+  "AB": "B.E. Manufacturing",
+  "AC": "B.E. Electronics and Computer Engineering",
+  "AD": "B.E. Mathematics and Computing",
+  "AE": "B.E. Architectural and Urban Engineering",
+  "AF": "B.E. Chemical with specialization in Energy, Environment and Sustainability",
+  "AG": "B.E. Mechanical with specialization in Aerospace",
+  "AH": "B.E. Biotechnology with specialization in Applied Molecular Biology",
+  "AI": "B.E. Biomedical Sciences and Engineering",
+  "AJ": "B.E. Environmental and Sustainability Engineering",
+  "B1": "M.Sc. Biological Sciences",
+  "B2": "M.Sc. Chemistry",
+  "B3": "M.Sc. Economics",
+  "B4": "M.Sc. Mathematics",
+  "B5": "M.Sc. Physics",
+  "B6": "M.Sc. Physics with specialization in Space Science and Technology",
+  "B7": "M.Sc. Semiconductor and Nanoscience",
+  "C2": "M.Sc. General Studies",
+  "C8": "Bachelor of Business Administration (Honours)"
+ }
+}

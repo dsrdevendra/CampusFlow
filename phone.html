@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!--
+  A phone, on the laptop.
+
+  The app decides it is on a phone by how wide its viewport is, and inside a frame
+  that viewport is the frame's own width -- so a frame 390 points wide gets the real
+  phone layout, media queries, dock and all, with no devtools and no window dragging.
+  It is the running app in there, not a picture of it: taps, typing and saved courses
+  all work, and it shares a browser with the app's own tab.
+
+  This page is for working on the app, not for students: tools/build.sh copies
+  index.html by name, so nothing here is ever deployed.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone preview — Timetable Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#23263a; --panel:#2e3142; --line:#4a4f68; --line-2:#6a7090;
+    --text:#eef0f7; --muted:#a3a9c0; --accent:#f2df85; --accent-ink:#2a2d3c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+    font:500 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display:flex; flex-direction:column; align-items:center; gap:18px; padding:22px 16px 40px;
+  }
+  h1{margin:0; font-size:17px; font-weight:800; letter-spacing:.2px}
+  .sub{margin:-12px 0 0; color:var(--muted); font-size:12.5px}
+
+  .bar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center}
+  .seg{display:flex; gap:3px; padding:3px; border-radius:11px; background:rgba(0,0,0,.3)}
+  .seg button{
+    padding:7px 13px; border:0; border-radius:8px; background:transparent; color:var(--muted);
+    font:700 12.5px/1 inherit; cursor:pointer; transition:background .13s, color .13s;
+  }
+  .seg button:hover{color:var(--text)}
+  .seg button.on{background:var(--accent); color:var(--accent-ink)}
+  .ghost{
+    padding:8px 13px; border:1px solid var(--line-2); border-radius:10px;
+    background:transparent; color:var(--muted); font:700 12.5px/1 inherit; cursor:pointer;
+  }
+  .ghost:hover{color:var(--text); border-color:var(--accent)}
+
+  /* The phone itself: a bezel round a frame of exactly the size being tested, so what
+     is inside is the real number of points a phone would give the page. */
+  /* A tall phone is taller than a laptop's browser window, so the whole thing is
+     drawn smaller to fit. Only the drawing shrinks: the frame inside is still the
+     real number of points, so the app's own breakpoints are untouched. */
+  .stage{display:flex; justify-content:center}
+  .phone{
+    padding:11px; border-radius:38px; background:#15172099;
+    border:1px solid var(--line); box-shadow:0 18px 50px rgba(0,0,0,.45);
+    transform-origin:top center;
+  }
+  iframe{display:block; border:0; border-radius:28px; background:#000; width:390px; height:844px}
+  .size{color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+  code{
+    background:rgba(255,255,255,.07); border:1px solid var(--line);
+    padding:2px 6px; border-radius:6px; font-size:12px;
+  }
+</style>
+</head>
+<body>
+  <h1>Phone preview</h1>
+  <p class="sub">The real app, in a frame the size of a phone. Everything in it works.</p>
+
+  <div class="bar">
+    <div class="seg" id="sizes"></div>
+    <button class="ghost" id="reload">Reload</button>
+    <button class="ghost" id="wipe">Clear saved data</button>
+  </div>
+  <div class="size" id="readout"></div>
+
+  <div class="stage" id="stage">
+    <div class="phone" id="frame"><iframe id="app" src="index.html" title="Timetable Generator"></iframe></div>
+  </div>
+
+  <p class="sub">Open <code>index.html</code> directly for the laptop layout.</p>
+
+<script>
+  /* Widths that matter: 360 is the narrowest worth designing for, 390 and 412 are
+     where most phones actually sit, 430 is the largest. Heights come with them so the
+     dock lands where it would on that phone. */
+  const SIZES = [
+    ['Small',  360, 780, 'Galaxy A / older Android'],
+    ['Common', 390, 844, 'iPhone 14 / Pixel'],
+    ['Large',  412, 892, 'Pixel Pro / Galaxy S Ultra'],
+    ['Max',    430, 932, 'iPhone Pro Max']
+  ];
+
+  const app = document.getElementById('app');
+  const readout = document.getElementById('readout');
+  const seg = document.getElementById('sizes');
+
+  const stage = document.getElementById('stage');
+  const frame = document.getElementById('frame');
+  let current = 1;
+
+  /* Scaled to whatever room is left below the controls, never past 1:1 -- a phone
+     blown up larger than itself would flatter the layout and hide what is tight. */
+  function fit() {
+    const [, w, h] = SIZES[current];
+    const tall = h + 22, wide = w + 22;
+    const room = window.innerHeight - stage.getBoundingClientRect().top - 54;
+    const scale = Math.min(1, room / tall, (stage.clientWidth - 8) / wide);
+    frame.style.transform = `scale(${scale})`;
+    stage.style.height = Math.ceil(tall * scale) + 'px';
+    readout.textContent = `${w} × ${h}${scale < 1 ? ` — shown at ${Math.round(scale * 100)}%` : ''} — ${SIZES[current][3]}`;
+  }
+
+  function pick(i) {
+    current = i;
+    const [, w, h] = SIZES[i];
+    app.style.width = w + 'px';
+    app.style.height = h + 'px';
+    [...seg.children].forEach((b, n) => b.classList.toggle('on', n === i));
+    localStorage.setItem('phonepreview:size', i);
+    fit();
+  }
+
+  addEventListener('resize', fit);
+
+  SIZES.forEach(([name], i) => {
+    const b = document.createElement('button');
+    b.textContent = name;
+    b.onclick = () => pick(i);
+    seg.append(b);
+  });
+
+  document.getElementById('reload').onclick = () => {
+    // eslint-disable-next-line no-self-assign
+    app.contentWindow.location.reload();
+  };
+
+  /* The app keeps a student's courses in localStorage. Same origin, so this page can
+     clear them and hand back a first run -- which is the state most worth looking at
+     and the hardest to get back to by hand. */
+  document.getElementById('wipe').onclick = () => {
+    for (const k of Object.keys(localStorage)) {
+      if (k.startsWith('ttgen:')) localStorage.removeItem(k);
+    }
+    app.contentWindow.location.replace('index.html');
+  };
+
+  pick(Number(localStorage.getItem('phonepreview:size') ?? 1));
+</script>
+</body>
+</html>
