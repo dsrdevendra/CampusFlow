@@ -192,5 +192,9 @@ function body(code, kind, actions) {
   /* Tabs and the course's relations share the top line, which is what puts the two
      tabs beside something rather than alone above a grid, and gives the panel a place
      that does not push the sections down the dialog. */
-  return el('div', {}, [head, sub, el('div', { class: 'secttop' }, [tabs, rel]), grid, foot]);
+  /* The wrapper is named so a phone can reorder these. There the prerequisite drops
+     below the sections: on a narrow screen it sat between the tabs and the cards, so
+     every tap on Practicals pushed what you came to read further down the page. */
+  return el('div', { class: 'sectwrap' },
+    [head, sub, el('div', { class: 'secttop' }, [tabs, rel]), grid, foot]);
 }

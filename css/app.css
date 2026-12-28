@@ -1676,9 +1676,15 @@ hr{border:0}
   .rel__row{grid-template-columns:90px 1fr}
   /* No room for two columns, so the panel goes back under the tabs, and the footer
      line takes its own full-width row rather than squeezing against Done. */
-  .secttop{display:block}
-  .secttop .kindtabs{margin-bottom:12px}
-  .secttop .rel{margin-bottom:2px}
+  /* Tabs, then the sections, then the prerequisite underneath. display:contents lifts
+     the tabs and the panel out of their row so all four can be ordered as one column;
+     head and sub keep the default order of 0 and stay on top. */
+  .sectwrap{display:flex; flex-direction:column}
+  .secttop{display:contents}
+  .secttop .kindtabs{order:1; margin-bottom:12px}
+  .sections{order:2}
+  .secttop .rel{order:3; margin-top:16px; margin-bottom:2px}
+  .sectfoot{order:4}
   .secttop .rel__row{grid-template-columns:90px 1fr}
   .sectsay{margin:0; flex:1 1 140px; text-align:left}
   /* Narrower labels and days, so more than one day of the exam week is in view at a
