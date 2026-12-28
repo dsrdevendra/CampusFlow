@@ -26,7 +26,6 @@ const LINE = 'Choose the ERP-allotted sections of your core courses first.';
 
 function openGuide() {
   openModal(close => el('div', {}, [
-    el('h3', { class: 'clash__title' }, 'How this works'),
     el('p', { class: 'guide__line' }, LINE),
     el('div', { class: 'modal__foot' },
       el('button', { class: 'btn btn--primary', type: 'button', onclick: close }, 'OK'))
