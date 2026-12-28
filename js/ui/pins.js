@@ -61,7 +61,7 @@ export function blockedByPins() {
        and the list below says exactly which courses are holding them. The wording is
        the first-run window's, so the instruction a student met on arriving is the one
        they meet again here. */
-    el('p', {}, 'Choose the ERP-allotted lectures and practicals for core courses.'),
+    el('p', {}, 'Choose the ERP-allotted lectures and practicals for CORE courses.'),
     el('div', { class: 'pins' }, waiting.map(w => el('div', { class: 'pins__row' }, [
       el('span', { class: 'pins__code' }, w.code),
       el('span', { class: 'pins__title' }, w.title),
