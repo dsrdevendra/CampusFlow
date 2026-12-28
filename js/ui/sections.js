@@ -123,7 +123,16 @@ function body(code, kind, actions) {
         s.id
       ]),
       s.instructors.length ? el('div', { class: 'sect__who' }, s.instructors.join(', ')) : null,
-      el('div', { class: 'sect__when' }, slotLabel(s) + (s.room ? ` \u00b7 ${s.room}` : ''))
+      /* "T34 Th2 · Room 226". The number alone sat in a row of other numbers and read
+         as more hours; the word says which one it is. Every room in the file suits it,
+         the seven lettered ones (MG1, 219A) included. The word is its own span because
+         the phone hides it: the cards are two across there and the line is full. */
+      el('div', { class: 'sect__when' }, [
+        slotLabel(s),
+        s.room ? el('span', {}, [
+          ' \u00b7 ', el('span', { class: 'sect__roomw' }, 'Room '), s.room
+        ]) : null
+      ])
     ]);
   }));
 

@@ -1688,8 +1688,10 @@ hr{border:0}
   .sections{grid-template-columns:1fr 1fr; gap:10px}
   .sect{padding:12px 11px; gap:5px}
   .sect__id{font-size:15px}
-  /* The wider word space is the laptop's; here the line has nothing to spare. */
+  /* The wider word space is the laptop's, and so is the word "Room": here the line
+     has nothing to spare, so the number stands on its own after the dot. */
   .sect__when{font-size:12.5px; word-spacing:normal}
+  .sect__roomw{display:none}
   .rel__row{grid-template-columns:90px 1fr}
   /* No room for two columns, so the panel goes back under the tabs, and the footer
      line takes its own full-width row rather than squeezing against Done. */
