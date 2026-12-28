@@ -4,13 +4,13 @@
    add their electives first, tap Add More Courses, and find it shut: the picker cannot
    say which electives fit until the core courses have stopped moving. That rule is
    sound, but met cold it reads as the app being broken. So it is explained before it
-   is enforced, in three steps, in the order they happen.
+   is enforced, in the order it happens.
 
    Shown once per browser rather than at every visit: it is an introduction, and a
    student who already knows the order should not have to dismiss it each time they
    come back during registration. Resetting saved data brings it back, since that is
-   the one moment someone is deliberately starting over. The same three steps also live
-   in Help, under "Getting a timetable", for anyone who wants them again. */
+   the one moment someone is deliberately starting over. Help carries its own fuller
+   account under "Getting a timetable", for anyone who wants it again. */
 
 import { el, openModal } from '../dom.js';
 
@@ -32,16 +32,11 @@ const STEPS = [
    'Add More Courses opens once your core is settled. It shows the electives that '
    + 'still fit your week, and sinks the ones that cannot to the bottom.',
    'Add More Courses opens once your core is settled.'],
-  ['Generate your timetable',
-   'The grid is built without clashes. Where two classes truly cannot be separated, '
-   + 'the hour is marked rather than one of them quietly dropped.',
-   'The grid comes out clash-free.']
 ];
 
-export function openGuide() {
+function openGuide() {
   openModal(close => el('div', {}, [
     el('h3', { class: 'clash__title' }, 'How this works'),
-    el('p', { class: 'guide__lead' }, 'Three steps, and they have to happen in this order.'),
 
     /* Both are in the page and CSS picks one, rather than JS reading the width: this
        window opens once, at startup, and a width measured then would be wrong for
@@ -55,13 +50,6 @@ export function openGuide() {
           el('span', { class: 'guide__body guide__body--brief' }, brief)
         ])
       ]))),
-
-    el('p', { class: 'guide__note' }, [
-      el('span', { class: 'guide__body' },
-        'You can read this again at any time under Help and shortcuts.'),
-      el('span', { class: 'guide__body guide__body--brief' },
-        'It is under Help any time.')
-    ]),
 
     el('div', { class: 'modal__foot' },
       el('button', { class: 'btn btn--primary', type: 'button', onclick: close }, 'OK'))

@@ -768,7 +768,6 @@ hr{border:0}
 /* ============ the first-run walkthrough ============ */
 /* Numbered because the order is the whole point: a student who adds electives before
    settling their core sections finds the picker shut and no reason given. */
-.guide__lead{color:var(--muted); font-size:14px; margin-bottom:18px}
 .guide__steps{
   list-style:none; margin:0; padding:0; text-align:left;
   display:flex; flex-direction:column; gap:12px;
@@ -788,11 +787,6 @@ hr{border:0}
 /* The phone's one-liners, carried in the page beside the full text; the media query
    at the foot of this file swaps which of the pair is drawn. */
 .guide__body--brief{display:none}
-.guide__note .guide__body{display:inline; color:inherit; font-size:inherit}
-/* The brief span carries both classes, so the rule above matches it too and would
-   put it back on screen. Same two-class weight, written after, so it wins. */
-.guide__note .guide__body--brief{display:none}
-.guide__note{margin-top:14px; color:var(--muted-2); font-size:12.5px}
 
 /* The instruction above the bar, where the bar itself is too narrow to hold it and the
    example together. Off the wide screens, where the placeholder says both. */
@@ -1715,12 +1709,6 @@ hr{border:0}
      before they have seen the app work, and this window is in front of it. */
   .guide__body{display:none}
   .guide__body--brief{display:block}
-  /* Both selectors carry the descendant the base rule does, because a media query adds
-     no specificity: .guide__note .guide__body wins over a bare .guide__body wherever it
-     is written, and the long note stayed on screen beside the short one. */
-  .guide__note .guide__body{display:none}
-  .guide__note .guide__body--brief{display:inline}
-  .guide__lead{font-size:13px; margin-bottom:14px}
   /* The wider word space is the laptop's, and so is the word "Room": here the line
      has nothing to spare, so the number stands on its own after the dot. */
   .sect__when{font-size:12.5px; word-spacing:normal}
