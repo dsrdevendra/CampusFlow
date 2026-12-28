@@ -974,8 +974,17 @@ hr{border:0}
   .clash__title{padding-right:34px; font-size:23px}
   .dots{top:12px; right:10px; width:42px; height:42px}
   .menu{top:62px; right:10px; left:10px; width:auto}
-  .req__row{flex-direction:column; gap:2px}
-  .req__name{flex-wrap:wrap}
+  /* Label and figure on one line. Stacked, the four rows alone ran to 200px and the
+     dialog to 562px of an 812px screen, for text that fits across easily: the longest
+     value in the bulletin is "4 (at least) \u00b7 15 units", and even beside the longest
+     label it leaves room to spare. wrap is the safety net, so a longer pattern in some
+     future bulletin drops its figure to the next line rather than losing it. */
+  .req__row{flex-direction:row; flex-wrap:wrap; gap:3px 14px; padding:8px 0}
+  .req__name{flex-wrap:wrap; margin-bottom:8px}
+  .req__card{padding:13px 15px}
+  .req__intro{margin-bottom:12px; font-size:13px}
+  .req__held{margin-top:10px}
+  .req__source{margin-top:11px}
 }
 
 /* The core courses still waiting on a section choice, listed in the gate that holds
