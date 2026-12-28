@@ -314,6 +314,9 @@ hr{border:0}
 .bot__row:last-child{border-bottom:0}
 .bot__rowname{font-size:12.5px; color:var(--text)}
 .bot__rownum{font-size:13px; font-weight:700; color:var(--accent)}
+/* The same table, used again to list what was actually added: name on the left,
+   code on the right where the count sits in the other one. */
+.bot__rowcode{font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap}
 
 /* Takes the box's place along the bottom once there is nothing left to answer.
    Both of these carry their own display, which outranks what the hidden attribute

@@ -11,15 +11,15 @@
    topmost thing always closes first. */
 
 import { el, $ } from '../dom.js';
+import { db, course, delsFor, unitsOf } from '../data.js';
+import { state, takenCodes, addCourse, unitsTaken, LIMIT } from '../state.js';
+import { fitOf } from '../fit.js';
 
-/* Asked in this order, and the order matters: humanities and discipline come from
-   pools the bulletin names, so they are the answerable ones. Open electives are
-   whatever is left over, so that question reads more easily once the other two have
-   been settled. */
+/* The two pools the bulletin actually names, which is what makes them choosable:
+   humanities is one shared list, discipline is the student's own branch. */
 const QUESTIONS = [
   { key: 'huel', ask: 'How many humanities electives do you want to take this semester?' },
-  { key: 'del',  ask: 'How many discipline electives do you want to take this semester?' },
-  { key: 'open', ask: 'How many open electives do you want to take this semester?' }
+  { key: 'del',  ask: 'How many discipline electives do you want to take this semester?' }
 ];
 
 const CHIPS = [0, 1, 2, 3, 4];
@@ -28,12 +28,13 @@ const CHIPS = [0, 1, 2, 3, 4];
    typed box is there for the student who means it. */
 const MOST = 8;
 
-const WORD = { huel: 'humanities', del: 'discipline', open: 'open' };
+const WORD = { huel: 'humanities', del: 'discipline' };
 
 let panel = null;      // the panel on screen, or null when it is closed
 let step = 0;          // which question is being asked, 0-2, or 3 once done
 let answers = {};      // key -> number, as they come in
 let nudge = '';        // a correction to show under the current question, if any
+let report = null;     // what choosing managed and what it could not, once tried
 
 const robot = (px, cls) => el('span', {
   class: cls,
@@ -79,13 +80,13 @@ function restart() {
   step = 0;
   answers = {};
   nudge = '';
+  report = null;
   draw();
 }
 
 const LABEL = {
   huel: 'Humanities electives',
-  del:  'Discipline electives',
-  open: 'Open electives'
+  del:  'Discipline electives'
 };
 
 /* What the student asked for, read back as a table rather than a sentence. Three
@@ -97,11 +98,113 @@ const summaryCard = () => el('div', { class: 'bot__sum' },
     el('span', { class: 'bot__rownum' }, String(answers[q.key]))
   ])));
 
-/* Nothing is chosen yet. This is where the picker will hook in: it has the three
-   counts in `answers` and the branch on hand, and everything else it needs -- the
-   pools, what fits, the cap -- the app already knows. */
+/* Discipline places are filled before humanities ones. Both are drawn from the same
+   week, so every course taken narrows what is left for the other, and the scarcer
+   pool should get first refusal: a branch has a handful of its own electives running
+   against a couple of dozen humanities ones, so a humanities pick taking the one hour
+   a discipline elective could have used is the mistake worth avoiding.
+
+   Which particular course gets picked is not yet a considered choice -- any one that
+   fits will do. Ordering them easiest-first is the next piece of work. */
+const FILL = ['del', 'huel'];
+
+/** Everything of one kind the student could still take: not already held, not a core
+ *  course they set aside, and actually taught this semester. Courses with no hours --
+ *  study projects, lab projects, seminars -- are left out on purpose: they are
+ *  arranged with a supervisor, not handed to someone automatically. */
+function candidates(kind) {
+  const mine = kind === 'del' ? delsFor(state.branches ?? []) : null;
+  const held = new Set(takenCodes());
+  return db.courses.filter(c =>
+    !held.has(c.code) &&
+    !state.dropped.includes(c.code) &&
+    c.sections.some(s => s.slots.length) &&
+    (mine ? mine.has(c.code) : c.tags.includes('HUEL')));
+}
+
+/* addCourse does not know about the cap, so it is checked here. A course that pushed
+   the student past eight courses or twenty-five units would be refused at Generate,
+   which is far too late for something the app chose on their behalf. */
+function roomFor(c) {
+  const held = takenCodes().filter(x => course(x)).length;
+  return held + 1 <= LIMIT.courses && unitsTaken() + unitsOf(c) <= LIMIT.units;
+}
+
+/** Take the counts that were asked for and put real courses in the elective list.
+ *  Taken in turns rather than one kind then the other: a request that runs out of
+ *  room should come up short on both sides evenly, not give one kind everything it
+ *  asked for and the other whatever was left. Discipline goes first in each round
+ *  because that pool is the smaller one.
+ *
+ *  Each course is re-checked against the week as it stands, so one is only added
+ *  when it still fits after everything added before it. */
 function choose() {
-  /* deliberately empty until the picker exists */
+  const need = { del: answers.del ?? 0, huel: answers.huel ?? 0 };
+  const got = [];
+  const stuck = {};
+
+  while (FILL.some(k => need[k] > 0 && !stuck[k])) {
+    for (const kind of FILL) {
+      if (need[kind] <= 0 || stuck[kind]) continue;
+      // Recomputed every pass: the last course added changed both lists.
+      const left = candidates(kind);
+      const pick = left.find(c => roomFor(c) && fitOf(c.code).ok);
+      if (!pick || !addCourse(pick.code)) {
+        /* Why it stopped decides what the student is told, and the two reasons call
+           for opposite remedies -- drop something, or accept fewer -- so guessing
+           between them would send them after the wrong one. Nothing added of this
+           kind can ever free the way for more of it, so stuck stays stuck. */
+        stuck[kind] = !left.length ? 'none'
+          : left.some(c => fitOf(c.code).ok) ? 'cap'
+          : 'clash';
+        continue;
+      }
+      got.push({ code: pick.code, title: pick.title, kind });
+      need[kind] -= 1;
+    }
+  }
+
+  const missed = {};
+  for (const k of FILL) if (need[k] > 0) missed[k] = { n: need[k], why: stuck[k] };
+
+  // The course screen redraws off this, the same as every other way of adding one.
+  if (got.length) document.dispatchEvent(new CustomEvent('courses:changed'));
+
+  /* Asked for and got: nothing to say, so it gets out of the way. Anything short and
+     it stays up and says so -- closing on a half-done job would leave the student to
+     notice the gap themselves. */
+  if (!Object.keys(missed).length) { closeBot(); return; }
+  report = { got, missed };
+  draw();
+}
+
+/* What came of choosing, said plainly. Only ever shown when something was asked for
+   and could not be had -- a clean run closes instead of congratulating itself. */
+function told() {
+  const out = [];
+  const { got, missed } = report;
+
+  if (got.length) {
+    out.push(el('p', { class: 'bot__ask' },
+      got.length === 1 ? 'I added this one:' : `I added these ${got.length}:`));
+    out.push(el('div', { class: 'bot__sum' }, got.map(g =>
+      el('div', { class: 'bot__row' }, [
+        el('span', { class: 'bot__rowname' }, g.title || g.code),
+        el('span', { class: 'bot__rowcode' }, g.code)
+      ]))));
+  }
+
+  const BECAUSE = {
+    cap:   `that would take you past the ${LIMIT.courses} courses and ${LIMIT.units} units `
+         + 'a semester allows',
+    clash: 'every one still on offer wants an hour you are already in class',
+    none:  'there are no more of them running this semester'
+  };
+  for (const [k, { n, why }] of Object.entries(missed)) {
+    out.push(el('p', { class: 'bot__ask' },
+      `I could not add ${n} more ${WORD[k]} — ${BECAUSE[why] ?? BECAUSE.clash}.`));
+  }
+  return out;
 }
 
 function draw() {
@@ -116,7 +219,7 @@ function draw() {
     el('div', { class: 'bot__intro' }, [
       robot(26, 'bot__face'),
       el('p', { class: 'bot__title' }, "Let's plan your electives"),
-      el('p', { class: 'bot__sub' }, '3 quick questions, one at a time')
+      el('p', { class: 'bot__sub' }, `${QUESTIONS.length} quick questions, one at a time`)
     ])
   ];
 
@@ -129,6 +232,7 @@ function draw() {
   if (done()) {
     rows.push(el('p', { class: 'bot__ask' }, "All set! Here's what you want this semester:"));
     rows.push(summaryCard());
+    if (report) rows.push(...told());
   } else {
     if (nudge) rows.push(el('p', { class: 'bot__nudge' }, nudge));
     rows.push(el('div', { class: 'bot__chips' },
@@ -147,9 +251,14 @@ function draw() {
     b.classList.toggle('is-on', done() || i <= step));
 
   /* One or the other along the bottom: the box while there is a question standing,
-     the two actions once there is not. */
+     the two actions once there is not, and a single way out once it has had its go. */
   panel.querySelector('.bot__foot').hidden = done();
-  panel.querySelector('.bot__acts').hidden = !done();
+  const acts = panel.querySelector('.bot__acts');
+  acts.hidden = !done();
+  if (done()) acts.replaceChildren(...(report
+    ? [el('button', { class: 'bot__pick', type: 'button', onclick: closeBot }, 'Close')]
+    : [el('button', { class: 'bot__change', type: 'button', onclick: restart }, 'Change'),
+       el('button', { class: 'bot__pick', type: 'button', onclick: choose }, 'Choose my electives')]));
 }
 
 function onKey(e) {
@@ -175,6 +284,7 @@ export function openBot() {
   step = 0;
   answers = {};
   nudge = '';
+  report = null;
 
   const foot = el('form', {
     class: 'bot__foot',
@@ -206,7 +316,7 @@ export function openBot() {
       robot(19, 'bot__badge'),
       el('div', { class: 'bot__id' }, [
         el('p', { class: 'bot__name' }, 'Elective Assistant'),
-        el('p', { class: 'bot__step' }, 'Question 1 of 3')
+        el('p', { class: 'bot__step' }, `Question 1 of ${QUESTIONS.length}`)
       ]),
       el('button', {
         class: 'bot__x', type: 'button', 'aria-label': 'Close', onclick: closeBot,
