@@ -622,21 +622,24 @@ hr{border:0}
 .secthead .nav{width:26px; height:26px; border-radius:50%; border:0; background:var(--accent); color:var(--accent-ink); cursor:pointer; font-size:13px; line-height:1}
 .secthead .nav[disabled]{opacity:.3; cursor:not-allowed}
 .sectsub{color:var(--muted); font-size:12.5px; letter-spacing:.4px; text-transform:uppercase; margin:6px 0 16px}
-.kindtabs{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px}
-.kindtab{padding:7px 16px; border-radius:8px; border:0; background:var(--panel); cursor:pointer; font-size:14px; font-weight:600}
+/* One frame holding both, so the pair reads as two places to be rather than two
+   loose buttons with a gap -- a student skipped the second one when it looked like a
+   label sitting beside the first. */
+.kindtabs{display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap;
+  background:rgba(0,0,0,.3); border-radius:12px; padding:4px; margin-bottom:16px}
+.kindtab{padding:7px 17px; border-radius:9px; border:0; background:transparent;
+  color:var(--text); cursor:pointer; font-size:14px; font-weight:600; font-family:inherit}
+.kindtab:hover{background:rgba(255,255,255,.07)}
 .kindtab.is-on{background:var(--accent); color:var(--accent-ink)}
 /* A tab that has settled reads "\2713 Lecture L2" and steps back in weight; the one
    still wanting an answer keeps the count, so an unanswered tab is the loud one. */
-.kindtab__n{display:inline-block; min-width:18px; padding:1px 5px; margin-left:2px;
-  border-radius:6px; background:rgba(255,255,255,.12); font-size:12.5px; text-align:center}
-.kindtab.is-on .kindtab__n{background:rgba(0,0,0,.18)}
-.kindtab.is-set{background:rgba(127,209,166,.16); color:var(--ok)}
+.kindtab.is-set{color:var(--ok)}
 .kindtab.is-set.is-on{background:var(--accent); color:var(--accent-ink)}
 .kindtab__tick{margin-right:6px; font-weight:800}
 /* Tabs on the left, what the course needs on the right, so neither pushes the sections
    further down the dialog than they were. */
-.secttop{display:flex; align-items:flex-start; gap:18px; margin-bottom:16px}
-.secttop .kindtabs{flex:1 1 auto; margin-bottom:0}
+.secttop{display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:16px}
+.secttop .kindtabs{flex:0 0 auto; margin-bottom:0}
 .secttop .rel{flex:0 0 clamp(240px, 32%, 330px); margin-top:0; padding:11px 14px; gap:7px}
 .secttop .rel__row{grid-template-columns:92px 1fr; font-size:13px}
 /* The footer says where the course stands, next to the button that closes on it. */
@@ -653,17 +656,18 @@ hr{border:0}
 .sect.is-on .sect__pick{border-color:var(--accent-ink); background:radial-gradient(circle, var(--accent-ink) 0 4px, transparent 4px)}
 .sect__who{font-size:12.5px; line-height:1.35; opacity:.85}
 .sect__when{font-size:13px; font-weight:600}
-.sect__days{display:flex; gap:4px; flex-wrap:wrap}
-.day{font-size:10.5px; padding:3px 7px; border-radius:5px; background:rgba(255,255,255,.12); color:var(--muted)}
-.day.is-on{background:#4e9e74; color:#fff}
-.sect.is-on .day{background:rgba(0,0,0,.12); color:rgba(0,0,0,.45)}
-.sect.is-on .day.is-on{background:#4e9e74; color:#fff}
 .rel{margin-top:22px; background:rgba(255,255,255,.05); border-radius:var(--radius-sm); padding:14px 16px; display:grid; gap:10px}
 .rel__row{display:grid; grid-template-columns:110px 1fr; gap:12px; align-items:center; font-size:14px}
 .rel__k{color:var(--muted)}
-.tagcode{display:inline-block; font-size:12px; padding:3px 9px; border-radius:6px; background:rgba(255,255,255,.12); margin:2px 4px 2px 0}
+.tagcode{display:inline-block; font-size:12px; padding:3px 9px; border-radius:6px; background:rgba(255,255,255,.12); margin:2px 4px 2px 0; white-space:nowrap}
 .tagcode--ok{background:rgba(127,209,166,.2); color:#9fe3c0}
 .rel__note{font-size:11.5px; color:var(--muted)}
+/* Code first, because that is what a student checks against their transcript, then the
+   name so they do not have to look it up. Several stack rather than running on. */
+.relone{display:flex; align-items:baseline; gap:7px; margin-bottom:3px}
+.relone .tagcode{flex:0 0 auto}
+.relone:last-child{margin-bottom:0}
+.relone__t{color:var(--muted); font-size:12px; line-height:1.3}
 .sectfoot{display:flex; justify-content:flex-start; align-items:center; gap:14px; margin-top:20px; flex-wrap:wrap}
 
 /* exam calendar */

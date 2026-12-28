@@ -1,7 +1,8 @@
 /* Per-course section picker: choose which L / T / P sections you would accept. */
 
 import { el, openModal } from '../dom.js';
-import { course as getCourse, sectionsOfKind, unitsLabel, db, KIND_NAME } from '../data.js';
+import { course as getCourse, sectionsOfKind, unitsLabel, db, KIND_NAME,
+         prereqsOf } from '../data.js';
 import { allowedFor, setAllowed, clearAllowed, takenCodes } from '../state.js';
 
 /** A section's hours the way the campus prints them: "T12 F12", "Th34", "M9 W1". */
@@ -80,15 +81,13 @@ function body(code, kind, actions) {
 
   const sub = el('p', { class: 'sectsub' }, `${c.title} \u00b7 ${unitsLabel(c)}`);
 
-  /* The tab says how many sections it holds, and once one is settled it says which,
-     with a tick. Both halves answer the thing that was going wrong: a student picked a
-     lecture and left, never seeing that "Practicals" was a second tab with three more
-     choices behind it. A count makes the tab look like it holds something; a tick makes
-     the one still outstanding the only one without. */
+  /* The two sit in one frame, so they read as a pair of places to be rather than two
+     loose buttons -- which is what a student skipped past when they picked a lecture
+     and left. Once a kind is settled its tab says which section, with a tick, leaving
+     the one still wanting an answer as the only tab without one. */
   const tabs = el('div', { class: 'kindtabs' },
     c.kinds.map(k => {
       const id = settledId(c, code, k);
-      const n = sectionsOfKind(c, k).length;
       return el('button', {
         class: 'kindtab' + (k === kind ? ' is-on' : '') + (id ? ' is-set' : ''),
         type: 'button',
@@ -96,7 +95,7 @@ function body(code, kind, actions) {
       }, id
         ? [el('span', { class: 'kindtab__tick', 'aria-hidden': 'true' }, '\u2713'),
            `${KIND_ONE[k] ?? k} ${id}`]
-        : [`${KIND_NAME[k] ?? k} `, el('span', { class: 'kindtab__n' }, String(n))]);
+        : KIND_NAME[k] ?? k);
     }));
 
   const pool = kind ? sectionsOfKind(c, kind) : [];
@@ -124,9 +123,7 @@ function body(code, kind, actions) {
         s.id
       ]),
       s.instructors.length ? el('div', { class: 'sect__who' }, s.instructors.join(', ')) : null,
-      el('div', { class: 'sect__when' }, slotLabel(s) + (s.room ? ` \u00b7 ${s.room}` : '')),
-      el('div', { class: 'sect__days' }, db.meta.days.map(d =>
-        el('span', { class: 'day' + (s.slots.some(x => x.day === d.key) ? ' is-on' : '') }, d.key)))
+      el('div', { class: 'sect__when' }, slotLabel(s) + (s.room ? ` \u00b7 ${s.room}` : ''))
     ]);
   }));
 
@@ -154,20 +151,27 @@ function body(code, kind, actions) {
     : waiting.length ? ['Nothing picked? The generator will choose.']
     : ['Nothing picked? The generator will choose.'];
 
-  const codes = list => list.length
-    ? list.map(x => el('span', { class: 'tagcode' + (takenCodes().includes(x) ? ' tagcode--ok' : '') }, x))
-    : 'None.';
+  /* From the bulletin, not the timetable file. The timetable file carries no
+     prerequisites at all -- requires, alongside and unlocks are empty on all 197
+     courses -- so reading it meant every course in this dialog claimed to have none,
+     Compiler Construction and Computer Networks included. prereqsOf reads the
+     catalogue the picker's \u24d8 already reads, so the two now agree. */
+  const reqs = prereqsOf(code);
+  const pre = reqs.filter(r => r.kind !== 'CO');
+  const co = reqs.filter(r => r.kind === 'CO');
 
-  /* The prerequisite is always stated, because "None." is the answer a student came to
-     check. Alongside and Unlocks appear only when there is something in them: three rows
-     of "None." stood taller than the tabs beside them and pushed the sections down the
-     dialog to say nothing. */
+  const named = list => list.map(r => el('span', { class: 'relone' }, [
+    el('span', { class: 'tagcode' + (takenCodes().includes(r.code) ? ' tagcode--ok' : '') }, r.code),
+    r.title ? el('span', { class: 'relone__t' }, r.title) : null
+  ]));
+
   const row = (k, v) => el('div', { class: 'rel__row' }, [el('span', { class: 'rel__k' }, k), el('span', {}, v)]);
+  /* Stated even when there is none, because "None." is the answer a student opened this
+     to get. The catalogue marks alternatives, where any one of them clears the way. */
   const rel = el('div', { class: 'rel' }, [
-    row('Prerequisite', codes(c.requires)),
-    c.alongside.length ? row('Alongside', codes(c.alongside)) : null,
-    c.unlocks.length ? row('Unlocks', codes(c.unlocks)) : null,
-    c.requires.length ? el('p', { class: 'rel__note' }, 'As printed in the bulletin: ' + c.requires.join(', ')) : null
+    row(pre.length > 1 && pre.every(r => r.any) ? 'Any one of' : 'Prerequisite',
+        pre.length ? named(pre) : 'None.'),
+    co.length ? row('Alongside', named(co)) : null
   ]);
 
   const foot = el('div', { class: 'sectfoot' }, [
