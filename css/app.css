@@ -640,10 +640,12 @@ hr{border:0}
    further down the dialog than they were. */
 .secttop{display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:16px}
 .secttop .kindtabs{flex:0 0 auto; margin-bottom:0}
-.secttop .rel{flex:0 0 clamp(240px, 32%, 330px); margin-top:0; padding:11px 14px; gap:7px}
-.secttop .rel__row{grid-template-columns:92px 1fr; font-size:13px}
+/* Wide enough that three codes still sit on one line, which is the common worst case:
+   only four courses this semester ask for more than three. */
+.secttop .rel{flex:0 1 clamp(240px, 38%, 400px); margin-top:0; padding:11px 14px; gap:7px}
+.secttop .rel__row{grid-template-columns:auto 1fr; gap:10px; font-size:13px}
 /* The footer says where the course stands, next to the button that closes on it. */
-.sectsay{margin:0 0 0 auto; text-align:right; color:var(--muted); font-size:13.5px}
+.sectsay{margin:0; text-align:right; color:var(--muted); font-size:13.5px}
 .sectsay__hit{color:var(--accent); font-weight:650}
 .sections{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; justify-content:center}
 .sect{
@@ -658,17 +660,16 @@ hr{border:0}
 .sect__when{font-size:13px; font-weight:600}
 .rel{margin-top:22px; background:rgba(255,255,255,.05); border-radius:var(--radius-sm); padding:14px 16px; display:grid; gap:10px}
 .rel__row{display:grid; grid-template-columns:110px 1fr; gap:12px; align-items:center; font-size:14px}
+.rel__row > span:last-child{display:block; line-height:1.9}
 .rel__k{color:var(--muted)}
 .tagcode{display:inline-block; font-size:12px; padding:3px 9px; border-radius:6px; background:rgba(255,255,255,.12); margin:2px 4px 2px 0; white-space:nowrap}
 .tagcode--ok{background:rgba(127,209,166,.2); color:#9fe3c0}
 .rel__note{font-size:11.5px; color:var(--muted)}
 /* Code first, because that is what a student checks against their transcript, then the
-   name so they do not have to look it up. Several stack rather than running on. */
-.relone{display:flex; align-items:baseline; gap:7px; margin-bottom:3px}
-.relone .tagcode{flex:0 0 auto}
-.relone:last-child{margin-bottom:0}
-.relone__t{color:var(--muted); font-size:12px; line-height:1.3}
-.sectfoot{display:flex; justify-content:flex-start; align-items:center; gap:14px; margin-top:20px; flex-wrap:wrap}
+   name so they do not have to look it up. They run along one line and only drop to the
+   next when the line will not hold them, rather than taking a row each by default. */
+
+.sectfoot{display:flex; justify-content:flex-end; align-items:center; gap:14px; margin-top:20px; flex-wrap:wrap}
 
 /* exam calendar */
 /* The exam window as a grid: a column a day, a row for each half of the day the
@@ -1673,7 +1674,7 @@ hr{border:0}
   .secttop .kindtabs{margin-bottom:12px}
   .secttop .rel{margin-bottom:2px}
   .secttop .rel__row{grid-template-columns:90px 1fr}
-  .sectsay{margin:0; order:3; flex-basis:100%; text-align:left}
+  .sectsay{margin:0; flex:1 1 140px; text-align:left}
   /* Narrower labels and days, so more than one day of the exam week is in view at a
      time; the row titles stay pinned while the rest scrolls. */
   .excode{display:none}

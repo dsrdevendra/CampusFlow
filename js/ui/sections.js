@@ -3,7 +3,7 @@
 import { el, openModal } from '../dom.js';
 import { course as getCourse, sectionsOfKind, unitsLabel, db, KIND_NAME,
          prereqsOf } from '../data.js';
-import { allowedFor, setAllowed, clearAllowed, takenCodes } from '../state.js';
+import { allowedFor, setAllowed, takenCodes } from '../state.js';
 
 /** A section's hours the way the campus prints them: "T12 F12", "Th34", "M9 W1". */
 export function slotLabel(section) {
@@ -143,13 +143,14 @@ function body(code, kind, actions) {
   /* "Picked" is only said of a section the student chose. A course with one section on
      offer settles without them, and telling them they picked it would be untrue of the
      one case where they did nothing at all. */
+  /* Only said once there is something to say. Before a single section is chosen the
+     footer stays empty: the tabs already show nothing is settled, and a standing line
+     about what the generator would do was noise in front of that. */
   const say = !c.kinds.length ? ['No sections listed for this course.']
     : chose.length && waiting.length ? [hit(`${chose.join(' and ')} picked.`), next()]
     : chose.length ? [hit(`${chose.join(' and ')} picked.`), ' You are all set.']
-    : forced.length && !waiting.length
-      ? [`Only one section runs, so this is the one you get.`]
-    : waiting.length ? ['Nothing picked? The generator will choose.']
-    : ['Nothing picked? The generator will choose.'];
+    : forced.length && !waiting.length ? ['Only one section runs, so this is the one you get.']
+    : null;
 
   /* From the bulletin, not the timetable file. The timetable file carries no
      prerequisites at all -- requires, alongside and unlocks are empty on all 197
@@ -160,26 +161,31 @@ function body(code, kind, actions) {
   const pre = reqs.filter(r => r.kind !== 'CO');
   const co = reqs.filter(r => r.kind === 'CO');
 
-  const named = list => list.map(r => el('span', { class: 'relone' }, [
-    el('span', { class: 'tagcode' + (takenCodes().includes(r.code) ? ' tagcode--ok' : '') }, r.code),
-    r.title ? el('span', { class: 'relone__t' }, r.title) : null
-  ]));
+  /* Codes alone, so a row of them stays on one line. The name rides along as the
+     chip's tooltip where the course runs this semester and therefore has one; the
+     picker's \u24d8 sheet spells them out in full for anyone who wants that. */
+  const named = list => list.map(r => el('span', {
+    class: 'tagcode' + (takenCodes().includes(r.code) ? ' tagcode--ok' : ''),
+    ...(r.title ? { title: r.title } : {})
+  }, r.code));
 
   const row = (k, v) => el('div', { class: 'rel__row' }, [el('span', { class: 'rel__k' }, k), el('span', {}, v)]);
   /* Stated even when there is none, because "None." is the answer a student opened this
      to get. The catalogue marks alternatives, where any one of them clears the way. */
   const rel = el('div', { class: 'rel' }, [
-    row(pre.length > 1 && pre.every(r => r.any) ? 'Any one of' : 'Prerequisite',
+    /* The catalogue flags alternatives one entry at a time; the picker reads a single
+       flagged entry as making the whole list a choice, and this says the same, so a
+       course cannot read "Any one of" on the picker's sheet and "Prerequisite" here. */
+    row(pre.some(r => r.any) ? 'Any one of' : 'Prerequisite',
         pre.length ? named(pre) : 'None.'),
     co.length ? row('Alongside', named(co)) : null
   ]);
 
+  /* No "Clear my picks": tapping a chosen section lets it go again, which is where a
+     student's hand already is, and the link sat under the sections claiming a place of
+     its own for something they rarely want. */
   const foot = el('div', { class: 'sectfoot' }, [
-    el('button', {
-      class: 'linkish', type: 'button',
-      onclick: () => { clearAllowed(code); actions.redraw(); }
-    }, 'Clear my picks'),
-    el('p', { class: 'sectsay' }, say),
+    say ? el('p', { class: 'sectsay' }, say) : null,
     el('button', { class: 'btn btn--primary', type: 'button', onclick: actions.close }, 'Done')
   ]);
 
