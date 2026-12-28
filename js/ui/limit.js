@@ -47,15 +47,10 @@ export function blockedByRoom() {
   const fullUnits = units >= LIMIT.units;
   if (!fullCourses && !fullUnits) return false;
 
-  const at = [];
-  if (fullCourses) at.push(`${courses} courses`);
-  if (fullUnits) at.push(`${units} units`);
-
   openModal(close => el('div', {}, [
     el('h3', { class: 'clash__title' }, 'Your semester is full'),
-    el('p', {}, `You cannot take more than ${LIMIT.courses} courses and ${LIMIT.units} `
-      + `units in a semester, and you are at ${at.join(' and ')}. Remove a course you do `
-      + 'not need and you can add another in its place.'),
+    el('p', {}, `A semester allows at most ${LIMIT.courses} courses and ${LIMIT.units} `
+      + 'units. Remove one you do not need to make room.'),
     el('div', { class: 'limit__rows' }, [
       row('Courses', courses, LIMIT.courses, fullCourses),
       row('Units', units, LIMIT.units, fullUnits)

@@ -1681,12 +1681,18 @@ hr{border:0}
      head and sub keep the default order of 0 and stay on top. */
   .sectwrap{display:flex; flex-direction:column}
   .secttop{display:contents}
-  .secttop .kindtabs{order:1; margin-bottom:12px}
+  /* align-self, because a flex column stretches its items by default: that is what made
+     a single Lectures tab, and a bare "None.", each claim the full width of the dialog.
+     The sections keep stretching -- they are a two-column grid and want the room. */
+  .secttop .kindtabs{order:1; margin-bottom:12px; align-self:flex-start}
   .sections{order:2}
-  .secttop .rel{order:3; margin-top:16px; margin-bottom:2px}
+  .secttop .rel{order:3; margin-top:16px; margin-bottom:2px; align-self:flex-start; max-width:100%}
   .sectfoot{order:4}
   .secttop .rel__row{grid-template-columns:90px 1fr}
   .sectsay{margin:0; flex:1 1 140px; text-align:left}
+  /* A dialog's footer button is the one thing in it a finger has to hit, and at 15px
+     type with 12px of padding it was under the size a thumb reliably finds. */
+  .modal__foot .btn{padding:14px 30px; font-size:16.5px; min-height:50px; border-radius:12px}
   /* Narrower labels and days, so more than one day of the exam week is in view at a
      time; the row titles stay pinned while the rest scrolls. */
   .excode{display:none}
