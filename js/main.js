@@ -12,6 +12,7 @@ import { viewLink, copyText, unpackSelection, unpackView, linkInAddress,
 import { wireMenu } from './ui/menu.js';
 import { runGenerate, drawGrid, clashCellsOf, wireShowSwitches } from './ui/timetable.js';
 import { downloadTimetableImage } from './ui/snapshot.js';
+import { openBot } from './ui/bot.js';
 import { maybeOpenGuide } from './ui/guide.js';
 
 /** Which timetable file this is, said on every screen a student may screenshot. */
@@ -159,6 +160,9 @@ function wire() {
   $('#btn-add-dock').addEventListener('click', () => openPicker(renderCourses));
   $('#btn-addcourse').addEventListener('click', () => openPicker(() => runGenerate({ bestEffort: true })));
   $('#btn-generate').addEventListener('click', () => runGenerate());
+  // Asks what mix of electives the student wants. It only collects the three
+  // numbers for now; acting on them is the next piece of work.
+  $('#btn-bot').addEventListener('click', openBot);
   $('#btn-exams').addEventListener('click', () => openExams('midsem'));
   $('#btn-exams-2').addEventListener('click', () => openExams('midsem'));
 
